@@ -10,9 +10,8 @@ Photos d'Ephraïm OTTRO :
   ephraim.jpg (page d'accueil), ephraim-bureau.jpg, ephraim-chantier.jpg, ephraim-portrait.jpg (section « Qui sommes-nous »)
 
 À ajouter :
-  video-livre.mp4  → la vidéo « Qui est Rapide BTP ? » (le livre)
+  (vidéo du livre en place : video-livre.mp4)
 
 Simulateur de devis (vignettes des types de construction) :
   type-plainpied.jpg, type-villa.jpg, type-renovation.jpg (en place)
-  type-duplex.jpg   → à ajouter : une vue d'un duplex R+1
-  type-immeuble.jpg → à ajouter : une vue d'un immeuble R+2 ou plus
+  type-duplex.jpg, type-immeuble.jpg (images d illustration fournies par Rapide BTP)

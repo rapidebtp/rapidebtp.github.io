@@ -174,11 +174,12 @@ header{position:sticky;top:0;z-index:50;background:var(--card);box-shadow:0 2px 
 .q span{width:26px;height:26px;border-radius:50%;background:var(--ye);color:var(--sl);display:grid;place-items:center;font-size:13px}
 .types{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
 .types button{padding:0!important;overflow:hidden}
-.ti{position:relative;display:grid;place-items:center;aspect-ratio:4/3;background:linear-gradient(135deg,#2c2c2c,#3d3d3d)}
+.ti{position:relative;display:grid;place-items:center;aspect-ratio:1/1;background:linear-gradient(135deg,#2c2c2c,#3d3d3d)}
 .ti b{font:900 26px Poppins,sans-serif;color:rgb(255 255 255/.35)}
 .ti img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .types button:hover .ti img{transform:scale(1.07)}
 .tn{display:block;padding:9px 12px}
+.tnote{font-size:12px;color:#9a9a9a;margin:8px 0 0}
 .types button[aria-pressed=true] .ti{outline:3px solid var(--ye);outline-offset:-3px}
 .types button,.std button{background:rgb(255 255 255/.04);color:#fff;border:1.5px solid rgb(255 255 255/.25);border-radius:8px;padding:12px;cursor:pointer;text-align:left;font:600 14px Inter,sans-serif;transition:.2s;min-height:48px}
 .types button[aria-pressed=true],.std button[aria-pressed=true]{background:var(--ye);color:var(--sl);border-color:var(--ye)}
@@ -446,6 +447,7 @@ section{padding:56px 0}
       <p class="lead">Répondez à ces questions : le prix se met à jour en direct.</p>
       <div class="q"><span>1</span>Type de construction</div>
       <div class="types" id="types"></div>
+      <p class="tnote">Images d’illustration des types de construction.</p>
       <div class="q"><span>2</span>Surface habitable</div>
       <div class="surf">
         <input type="range" id="sr" min="30" max="1000" step="5" value="150" aria-label="Surface en mètres carrés">
@@ -622,7 +624,7 @@ const TYPES=[
  {id:'pp',n:'Plain-pied',k:1,img:'type-plainpied.jpg',lab:'RDC'},
  {id:'r1',n:'Duplex R+1',k:1.08,img:'type-duplex.jpg',lab:'R+1'},
  {id:'villa',n:'Villa moderne',k:1.15,img:'type-villa.jpg',lab:'Villa'},
- {id:'r2',n:'Immeuble R+2+',k:1.12,img:'type-immeuble.jpg',lab:'R+2'},
+ {id:'r2',n:'Immeuble R+2+',k:1.12,img:'type-immeuble.jpg',lab:'R+2',pos:'center bottom'},
  {id:'reno',n:'Rénovation',k:.55,img:'type-renovation.jpg',lab:'Réno'}
 ];
 const k=n=>Math.round(n/1000)+' 000';
@@ -631,7 +633,7 @@ STD.forEach(x=>{const p=CFG.prixM2[x.id];x.d=(x.d?x.d+' · ':'')+(p.max?`${k(p.m
 const OPTS=[{id:'plans',n:'Plans et permis'},{id:'sol',n:'Terrain difficile'},{id:'clot',n:'Clôture et portail'},{id:'pisc',n:'Piscine'},{id:'solaire',n:'Kit solaire'}];
 const PARTS=[{n:'Gros œuvre',p:.45,c:'#f5a800'},{n:'Second œuvre',p:.32,c:'#ffffff'},{n:'Finitions',p:.23,c:'#25d366'}];
 const st={type:'r1',std:'eco',s:150,opts:new Set(),plan:null};
-$('#types').innerHTML=TYPES.map(t=>`<button type="button" data-t="${t.id}"><span class="ti"><b>${t.lab}</b><img src="images/${t.img}" alt="${t.n}" loading="lazy"></span><span class="tn">${t.n}</span></button>`).join('');
+$('#types').innerHTML=TYPES.map(t=>`<button type="button" data-t="${t.id}"><span class="ti"><b>${t.lab}</b><img src="images/${t.img}" alt="${t.n}" loading="lazy"${t.pos?` style="object-position:${t.pos}"`:''}></span><span class="tn">${t.n}</span></button>`).join('');
 document.querySelectorAll('.ti img').forEach(i=>{const rm=()=>i.remove();if(i.complete&&!i.naturalWidth)rm();else i.addEventListener('error',rm)});
 $('#std').innerHTML=STD.map(s=>`<button type="button" data-s="${s.id}"><b>${s.n}</b><small>${s.d}</small></button>`).join('');
 $('#opts').innerHTML=OPTS.map(o=>`<label><input type="checkbox" value="${o.id}">${o.n}</label>`).join('');
@@ -668,7 +670,7 @@ dz.addEventListener('drop',e=>setFile(e.dataTransfer.files[0]));
 $('#prm').addEventListener('click',()=>{st.plan=null;$('#file').value='';$('#prev').style.display='none';calc()});
 
 /* vidéos */
-const VID=[{k:'Présentation vidéo',t:'Mini-cité 4 logements',img:'video-minicite-apercu.jpg',file:'video-minicite.mp4'},{k:'Le livre Rapide BTP',t:'Qui est Rapide BTP ?',img:'villa-3d-nuit.jpg',file:'video-livre.mp4'}];
+const VID=[{k:'Le livre Rapide BTP',t:'Qui est Rapide BTP ?',img:'video-livre-apercu.jpg',file:'video-livre.mp4'},{k:'Présentation vidéo',t:'Mini-cité 4 logements',img:'video-minicite-apercu.jpg',file:'video-minicite.mp4'}];
 $('#vlist').innerHTML=VID.map((v,i)=>`<button data-v="${i}"><i class="fa-solid fa-play"></i><span><small style="display:block;opacity:.75">${v.k}</small>${v.t}</span></button>`).join('');
 let vcur=0,vEl=null;
 function showV(i){vcur=i;const v=VID[i];document.querySelectorAll('#vlist button').forEach((b,j)=>b.classList.toggle('on',j===i));
