@@ -433,6 +433,13 @@ footer{padding:24px 0;font-size:12px}
 @media(max-width:1180px){.thm{margin-left:auto}.burger{margin-left:0!important}}
 @media(max-width:600px){.thm{padding:0 11px}.thm span{display:none}}
 html{transition:background-color .4s}
+
+.lbadge{background:none!important;box-shadow:none!important;padding:0!important}
+.lbadge img{height:46px!important;width:auto}
+.lg-s{display:none!important}
+:root[data-theme=dark] header .lg-c{display:none!important}
+:root[data-theme=dark] header .lg-s{display:block!important}
+@media(max-width:600px){.lbadge img{height:40px!important}}
 </style>
 </head>
 <body>
@@ -447,7 +454,7 @@ html{transition:background-color .4s}
 
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#top"><span class="lbadge"><img src="images/embleme-120.png" srcset="images/embleme-120.png 1x, images/embleme-180.png 1.5x, images/embleme-180.png 2x" alt="Logo Rapide BTP" width="58" height="40"></span><span><b>Rapide BTP</b><small>Bien construire dans les délais</small></span></a>
+    <a class="logo" href="#top"><span class="lbadge"><img class="lg-c" src="images/embleme-clair-120.png" srcset="images/embleme-clair-120.png 1x, images/embleme-clair-180.png 1.5x" alt="Logo Rapide BTP" height="44"><img class="lg-s" src="images/embleme-sombre-120.png" srcset="images/embleme-sombre-120.png 1x, images/embleme-sombre-180.png 1.5x" alt="" height="44"></span><span><b>Rapide BTP</b><small>Bien construire dans les délais</small></span></a>
     <nav class="links" id="links">
       <a href="#top">Accueil</a><a href="#equipe">Qui sommes-nous</a><a href="#promotions">Promotions</a><a href="#domaines">Services</a><a href="#videos">Vidéos</a><a href="#realisations">Réalisations</a><a href="#contact">Contact</a>
     </nav>
@@ -670,7 +677,7 @@ html{transition:background-color .4s}
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="#top"><span class="lbadge"><img src="images/embleme-120.png" srcset="images/embleme-120.png 1x, images/embleme-180.png 1.5x, images/embleme-180.png 2x" alt="Logo Rapide BTP" width="58" height="40"></span><span><b>Rapide BTP</b><small>Bien construire dans les délais</small></span></a>
+    <a class="logo" href="#top"><span class="lbadge"><img src="images/embleme-sombre-120.png" srcset="images/embleme-sombre-120.png 1x, images/embleme-sombre-180.png 1.5x" alt="Logo Rapide BTP" height="44"></span><span><b>Rapide BTP</b><small>Bien construire dans les délais</small></span></a>
     <span>© <span id="yr"></span> RAPIDE BTP SARL · Bureau d’études et de conception de bâtiments · Cocody Riviera Jardin, Abidjan</span>
   </div>
 </footer>
