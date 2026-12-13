@@ -48,7 +48,8 @@ header{position:sticky;top:0;z-index:50;background:var(--card);box-shadow:0 2px 
 .nav{display:flex;align-items:center;gap:26px;height:76px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;line-height:1}
 .logo i{display:grid;place-items:center;width:44px;height:44px;border-radius:8px;background:var(--ye);color:var(--sl);font-size:20px}
-.logo b{font:900 24px Poppins,sans-serif;text-transform:uppercase;display:block}
+.logo b{font:900 24px Poppins,sans-serif;text-transform:uppercase;display:block;white-space:nowrap}
+@media(max-width:420px){.logo b{font-size:19px}.logo img{height:46px}}
 .logo small{font-size:12px;color:var(--soft)}
 .links{display:flex;gap:4px;margin-left:auto}
 .links a{text-decoration:none;font:700 13px Poppins,sans-serif;text-transform:uppercase;padding:10px 9px;border-radius:6px;color:var(--ink);white-space:nowrap}
@@ -71,8 +72,9 @@ header{position:sticky;top:0;z-index:50;background:var(--card);box-shadow:0 2px 
 .slide .ph{position:absolute;inset:0}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(18 18 18/.93) 0%,rgb(18 18 18/.72) 45%,rgb(18 18 18/.15) 100%);pointer-events:none}
 .hero .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center}
-.eyebrow{display:flex;align-items:center;gap:12px;font:600 14px Inter,sans-serif;color:var(--ye);margin-bottom:22px}
-.eyebrow::before{content:"";width:40px;height:2px;background:var(--ye)}
+.eyebrow{align-self:flex-start;display:inline-flex;flex-wrap:wrap;align-items:center;column-gap:10px;row-gap:2px;font:600 15px/1.4 Inter,sans-serif;color:#fff;background:rgb(18 18 18/.72);border-left:4px solid var(--ye);border-radius:6px;padding:8px 14px;margin-bottom:22px;backdrop-filter:blur(4px)}
+.eyebrow b{color:var(--ye);font-weight:700}
+.eyebrow i{color:var(--ye);margin-right:4px}
 .hero p.lead{color:#dfe6ea;font-size:19px}
 .checks{list-style:none;padding:0;margin:0 0 30px;display:grid;gap:8px}
 .checks li{display:flex;align-items:center;gap:12px;font-size:17px}
@@ -322,7 +324,7 @@ footer .logo b{color:#fff}
 <section class="hero" id="top" style="padding:0">
   <div id="slides"></div>
   <div class="wrap">
-    <div class="eyebrow">Bureau d’études · Cocody Riviera Jardin, Abidjan</div>
+    <div class="eyebrow"><b>Bureau d’études</b><span><i class="fa-solid fa-location-dot"></i>Cocody Riviera Jardin, Abidjan</span></div>
     <h1>Votre projet de construction,<br><span class="y">de l’idée au chantier.</span></h1>
     <p class="lead">Plans sur mesure, devis ligne par ligne, projet en 3D, construction ou suivi de vos travaux. Estimez votre projet ici en une minute, un conseiller prend le relais sur WhatsApp.</p>
     <ul class="checks">
