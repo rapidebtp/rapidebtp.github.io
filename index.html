@@ -298,6 +298,37 @@ footer .logo b{color:#fff}
 @keyframes wa{0%{box-shadow:0 0 0 0 rgb(37 211 102/.6)}70%{box-shadow:0 0 0 20px rgb(37 211 102/0)}100%{box-shadow:0 0 0 0 rgb(37 211 102/0)}}
 .rv{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+a.tel{color:inherit;text-decoration:none;white-space:nowrap}a.tel:hover{text-decoration:underline}
+/* version compacte sur ordinateur */
+@media(min-width:901px){
+h1{font-size:clamp(34px,4.4vw,58px)}
+.hero.has-boss h1{font-size:clamp(32px,3.8vw,52px)}
+h2{font-size:clamp(26px,2.8vw,38px)}
+h3{font-size:17px}
+section{padding:56px 0}
+.lead,.hero p.lead{font-size:16px}
+.checks{margin-bottom:22px}.checks li{font-size:15px}
+.hero{height:min(72vh,620px);min-height:520px}
+.eyebrow{margin-bottom:16px}
+.nav{height:66px}
+.btn{min-height:46px;padding:0 20px}
+.dom{gap:16px;margin-top:24px}.dcard .ph{aspect-ratio:16/10}.dcard .cap{padding:12px 16px}.dcard p{font-size:14px;padding:10px 16px 14px}
+.about{gap:36px}.collage{height:min(440px,90vw)}
+.terrain{margin-top:24px}.terrain img{height:210px}
+.feat{gap:28px;padding:18px;margin-top:22px}.feat h3{font-size:clamp(20px,2vw,26px)}
+.price{margin:12px 0}.price b{font-size:clamp(26px,2.8vw,34px)}
+.camp-head{margin-top:36px}.poster{flex-basis:230px}.poster b{font-size:15px}
+.dform,.dres{padding-top:52px;padding-bottom:52px}
+.q{margin:18px 0 8px}
+.big{font-size:clamp(28px,3.2vw,42px)}
+.vtxt{padding-top:52px;padding-bottom:52px}.vtxt h2{font-size:clamp(28px,3.2vw,42px)}.vstage{min-height:420px}
+.real{flex-basis:290px}
+.how{margin-top:24px}
+.soc{min-height:140px;gap:18px}.soc i{font-size:32px}
+.sgrid{margin-top:24px}
+.offer b{font-size:18px}
+}
 </style>
 </head>
 <body>
@@ -305,7 +336,7 @@ footer .logo b{color:#fff}
 <div class="top">
   <div class="wrap">
     <span><i class="fa-regular fa-clock"></i><span id="hours">Du mardi au samedi · 9 h – 21 h</span></span>
-    <span class="hide"><i class="fa-solid fa-phone"></i>07 48 89 36 04</span><span class="hide"><i class="fa-regular fa-envelope"></i>rapidebtp@gmail.com</span>
+    <span class="hide"><i class="fa-solid fa-phone"></i><a class="tel" href="tel:+2250504941363">+225 05 04 94 13 63</a> · <a class="tel" href="tel:+2250748893604">+225 07 48 89 36 04</a></span><span class="hide"><i class="fa-regular fa-envelope"></i>rapidebtp@gmail.com</span>
     <div class="soc-mini" id="socmini"></div>
   </div>
 </div>
@@ -350,7 +381,7 @@ footer .logo b{color:#fff}
 
 <section class="promo" id="offres">
   <div class="wrap">
-    <a class="offer" id="offer1" href="#" target="_blank" rel="noopener"><i class="fa-solid fa-gift"></i><div><b>Offre des fêtes : plans + devis sur mesure dès 30 000 F CFA</b><span>Envoyez votre croquis ou votre idée, un conseiller étudie votre projet.</span></div></a>
+    <a class="offer" id="offer1" href="#" target="_blank" rel="noopener"><i class="fa-solid fa-gift"></i><div><b>Offre des fêtes : plans + devis sur mesure dès 30 000 F CFA</b><span>Envoyez votre croquis ou votre idée, un conseiller étudie votre projet.</span></div></a>
     <a class="offer" href="https://xnqckite.mychariow.com/minicite" target="_blank" rel="noopener"><i class="fa-solid fa-city"></i><div><b>Mini-cité 4 logements : 50 000 F <s>200 000 F</s></b><span>Dossier prêt : 21 planches de plans, APS, 2 devis, maquette et vidéo 3D.</span></div></a>
   </div>
 </section>
@@ -509,8 +540,8 @@ footer .logo b{color:#fff}
   <div class="wrap cgrid">
     <div class="ecoute rv">
       <h3>À votre écoute</h3>
-      <div class="row"><i class="fa-brands fa-whatsapp"></i><div><small>WhatsApp</small><b class="telshow"></b></div></div>
-      <div class="row"><i class="fa-solid fa-phone"></i><div><small>Appels</small><b>07 48 89 36 04 · 05 04 94 13 63</b></div></div>
+      <div class="row"><i class="fa-brands fa-whatsapp"></i><div><small>WhatsApp</small><b><a class="tel wa" href="#" target="_blank" rel="noopener"><span class="telshow"></span></a></b></div></div>
+      <div class="row"><i class="fa-solid fa-phone"></i><div><small>Appels</small><b><a class="tel" href="tel:+2250504941363">+225 05 04 94 13 63</a><br><a class="tel" href="tel:+2250748893604">+225 07 48 89 36 04</a></b></div></div>
       <div class="row"><i class="fa-regular fa-envelope"></i><div><small>E-mail</small><b>rapidebtp@gmail.com</b></div></div>
       <div class="row"><i class="fa-solid fa-location-dot"></i><div><small>Adresse</small><b>Cocody Riviera Jardin, Abidjan</b></div></div>
       <div class="row"><i class="fa-regular fa-clock"></i><div><small>Un conseiller vous répond</small><b>Du mardi au samedi, 9 h – 21 h</b></div></div>
