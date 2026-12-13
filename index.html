@@ -87,6 +87,9 @@ header{position:sticky;top:0;z-index:50;background:var(--card);box-shadow:0 2px 
 .badge b{width:74px;height:74px;border-radius:50%;background:var(--ye);color:var(--sl);display:grid;place-items:center;font-size:26px;transition:.3s}
 .badge:hover b{scale:1.1}
 @keyframes spin{to{transform:rotate(360deg)}}
+.boss{position:absolute;right:3%;bottom:0;height:92%;max-width:42%;object-fit:contain;object-position:bottom;z-index:2;filter:drop-shadow(0 20px 40px rgb(0 0 0/.5))}
+.hero.has-boss .badge{right:auto;left:52%;bottom:8%}
+@media(max-width:1000px){.boss{display:none}}
 @media(max-width:760px){.badge{display:none}.harr{display:none}.hero{height:auto;min-height:640px;padding:70px 0 90px}}
 .chev{display:inline-flex;gap:2px;margin-left:6px}
 .chev i{color:var(--ye);animation:ch 1.6s infinite}
@@ -186,7 +189,7 @@ footer .logo img{height:64px;background:#fff;border-radius:10px;padding:4px}
 .vlist button.on i{background:var(--ye);color:var(--sl)}
 .vstage{position:relative;min-height:520px}
 .vstage .ph{position:absolute;inset:0}
-.vstage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.vstage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 .vplay{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:2;width:90px;height:90px;border-radius:50%;border:0;background:var(--ye);color:var(--sl);font-size:28px;cursor:pointer;animation:pulse 2.2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgb(246 184 0/.7)}70%{box-shadow:0 0 0 26px rgb(246 184 0/0)}100%{box-shadow:0 0 0 0 rgb(246 184 0/0)}}
 .vcap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:22px 26px;color:#fff;background:linear-gradient(transparent,rgb(0 0 0/.75))}
@@ -285,6 +288,7 @@ footer .logo b{color:#fff}
   <button class="harr" id="hp" aria-label="Image précédente"><i class="fa-solid fa-chevron-left"></i></button>
   <button class="harr" id="hn" aria-label="Image suivante"><i class="fa-solid fa-chevron-right"></i></button>
   <div class="dots" id="dots"></div>
+  <img class="boss" id="boss" src="images/ephraim.jpg" alt="Le directeur technique de Rapide BTP en tenue de chantier">
   <a class="badge" href="#devis" aria-label="Devis gratuit en une minute">
     <svg viewBox="0 0 150 150"><defs><path id="c1" d="M75 75m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0"/></defs><text fill="#fff" font-family="Poppins" font-weight="800" font-size="13" letter-spacing="3"><textPath href="#c1">DEVIS GRATUIT • EN 1 MINUTE • DEVIS GRATUIT •</textPath></text></svg>
     <b><i class="fa-solid fa-arrow-down"></i></b>
@@ -379,7 +383,7 @@ footer .logo b{color:#fff}
     <div class="arrows"><button id="pv" aria-label="Projet précédent"><i class="fa-solid fa-arrow-left"></i></button><button id="nx" aria-label="Projet suivant"><i class="fa-solid fa-arrow-right"></i></button></div>
   </div>
   <div class="track" id="track" tabindex="0" aria-label="Galerie des réalisations"></div>
-  <div class="wrap"><p class="prov">Illustrations provisoires : vos photos de chantier les remplaceront.</p></div>
+  <div class="wrap"><p class="prov">Projets conçus par Rapide BTP, présentés en perspective 3D.</p></div>
 </section>
 
 <section id="reseaux" style="padding-top:40px">
@@ -436,49 +440,18 @@ const CFG = {
   prixM2: {basique:{min:45000,max:120000}, eco:{min:121000,max:200000}, standing:{min:201000,max:null}},
   social: {facebook:"https://www.facebook.com/entrepriserapidebtp", tiktok:"https://www.tiktok.com/@rapidebtp.ci", boutique:"https://xnqckite.mychariow.com", avis:"https://g.page/r/CVh6GhwoapRgEBM/review"}
 };
-/* Photos et vidéos : déposez-les dans le dossier images/ avec ces noms :
-   hero-1.jpg hero-2.jpg hero-3.jpg · dom-neuf.jpg dom-reno.jpg dom-vrd.jpg dom-plans.jpg
-   real-1.jpg … real-6.jpg · video-1.mp4 video-2.mp4 video-3.mp4 (+ video-1.jpg … pour l'aperçu) */
+/* Photos et vidéos : dossier images/ (voir images/LISEZ-MOI.txt) */
 /* ========================================================================== */
 
 const $=s=>document.querySelector(s);
 const money=n=>(Math.round(n/10000)*10000).toLocaleString('fr-FR')+' '+CFG.devise;
 const wa=t=>'https://wa.me/'+CFG.whatsapp+(t?'?text='+encodeURIComponent(t):'');
 
-/* Illustrations de secours (tant que les vraies photos ne sont pas là) */
-const SKY={day:['#7f9fb5','#c9d6de'],dusk:['#1c1c1c','#d98a4a'],dawn:['#3a3a3a','#f2c98a']};
-function scene(k,sky='day',w=800,h=600){
-  const [a,b]=SKY[sky];let s=`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${k}${sky}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#g${k}${sky})"/>`;
-  const gy=h*.82;
-  // ville au loin
-  s+=`<g fill="#1c1c1c" opacity=".35">`;for(let i=0;i<14;i++){const bw=40+(i*37%50),bh=60+(i*53%120);s+=`<rect x="${i*w/13-20}" y="${gy-bh}" width="${bw}" height="${bh}"/>`}s+=`</g>`;
-  if(k==='crane'||k==='frame'){
-    const x0=w*.45,fl=6,fh=(gy-h*.25)/fl;
-    for(let f=0;f<fl;f++){const y=gy-(f+1)*fh;s+=`<rect x="${x0}" y="${y}" width="${w*.42}" height="8" fill="#8e9aa3"/>`;for(let c=0;c<6;c++)s+=`<rect x="${x0+c*w*.083}" y="${y}" width="7" height="${fh}" fill="#9aa5ad"/>`;
-      if(f<4)s+=`<g stroke="#f5a800" stroke-width="2" opacity=".85"><line x1="${x0-10}" y1="${y}" x2="${x0-10}" y2="${y+fh}"/><line x1="${x0-10}" y1="${y+fh/2}" x2="${x0+w*.42+10}" y2="${y+fh/2}"/></g>`}
-    const cx=w*.32;s+=`<rect x="${cx}" y="${h*.12}" width="12" height="${gy-h*.12}" fill="#f5a800"/><g stroke="#f5a800" stroke-width="2">`;for(let y=h*.14;y<gy;y+=26)s+=`<line x1="${cx}" y1="${y}" x2="${cx+12}" y2="${y+26}"/>`;s+=`</g><rect x="${cx-w*.18}" y="${h*.12}" width="${w*.62}" height="10" fill="#f5a800"/><rect x="${cx-w*.18}" y="${h*.12+10}" width="${w*.06}" height="26" fill="#1c1c1c"/><line x1="${cx+w*.36}" y1="${h*.13}" x2="${cx+w*.36}" y2="${h*.38}" stroke="#1c1c1c" stroke-width="2"/><rect x="${cx+w*.33}" y="${h*.38}" width="${w*.06}" height="14" fill="#1c1c1c"/>`;
-  }
-  if(k==='house'||k==='villa'){
-    const x=w*.18,bw=w*.64,bh=h*.26;s+=`<rect x="${x}" y="${gy-bh}" width="${bw}" height="${bh}" fill="#f3f1ec"/>`;
-    if(k==='villa'){s+=`<rect x="${x+bw*.3}" y="${gy-bh*2}" width="${bw*.7}" height="${bh}" fill="#e2ddd4"/><rect x="${x+bw*.26}" y="${gy-bh*2-12}" width="${bw*.78}" height="14" fill="#1c1c1c"/><rect x="${x-10}" y="${gy-bh-10}" width="${bw*.36}" height="12" fill="#1c1c1c"/>`;for(let i=0;i<3;i++)s+=`<rect x="${x+bw*.36+i*bw*.2}" y="${gy-bh*1.8}" width="${bw*.12}" height="${bh*.55}" fill="#3a3a3a"/>`;s+=`<rect x="${x-w*.1}" y="${gy+6}" width="${w*.35}" height="16" rx="4" fill="#58b8e0"/>`}
-    else s+=`<path d="M${x-20} ${gy-bh+2}L${x+bw/2} ${gy-bh*2}L${x+bw+20} ${gy-bh+2}Z" fill="#9a4a2a"/>`;
-    for(let i=0;i<4;i++)s+=`<rect x="${x+bw*.08+i*bw*.23}" y="${gy-bh*.75}" width="${bw*.12}" height="${bh*.45}" fill="#3a3a3a"/>`;
-    s+=`<rect x="${x+bw*.44}" y="${gy-bh*.6}" width="${bw*.1}" height="${bh*.6}" fill="#1c1c1c"/>`;
-  }
-  if(k==='dig'){
-    const x=w*.3;s+=`<path d="M0 ${gy}Q${w*.2} ${gy-70} ${w*.38} ${gy}Z" fill="#a0764e"/><rect x="${x}" y="${gy-90}" width="${w*.26}" height="60" rx="6" fill="#f5a800"/><rect x="${x+w*.13}" y="${gy-150}" width="${w*.12}" height="64" rx="6" fill="#f5a800"/><rect x="${x+w*.15}" y="${gy-140}" width="${w*.07}" height="32" fill="#1c1c1c" opacity=".7"/><rect x="${x-6}" y="${gy-34}" width="${w*.28}" height="30" rx="15" fill="#1c1c1c"/><path d="M${x+20} ${gy-80}L${x-w*.12} ${gy-200}L${x-w*.2} ${gy-70}" stroke="#f5a800" stroke-width="18" fill="none" stroke-linejoin="round"/><path d="M${x-w*.22} ${gy-72}l40 0l-10 34l-40 0z" fill="#1c1c1c"/>`;
-  }
-  if(k==='plan'){
-    s=`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="${w}" height="${h}" fill="#1d4f8c"/><g stroke="#fff" stroke-opacity=".12">`;for(let i=0;i<w;i+=30)s+=`<line x1="${i}" y1="0" x2="${i}" y2="${h}"/>`;for(let i=0;i<h;i+=30)s+=`<line x1="0" y1="${i}" x2="${w}" y2="${i}"/>`;
-    s+=`</g><g fill="none" stroke="#fff" stroke-width="5"><rect x="${w*.15}" y="${h*.18}" width="${w*.7}" height="${h*.62}"/><line x1="${w*.5}" y1="${h*.18}" x2="${w*.5}" y2="${h*.55}"/><line x1="${w*.15}" y1="${h*.55}" x2="${w*.7}" y2="${h*.55}"/></g><g fill="#f5a800" font-family="Poppins" font-weight="800" font-size="${w*.03}"><text x="${w*.22}" y="${h*.38}">SÉJOUR</text><text x="${w*.57}" y="${h*.38}">CHAMBRE</text><text x="${w*.22}" y="${h*.7}">CUISINE</text></g></svg>`;return s;
-  }
-  s+=`<rect y="${gy}" width="${w}" height="${h-gy}" fill="#3a3f42"/><g fill="#f5a800" opacity=".6">`;for(let i=0;i<w;i+=90)s+=`<rect x="${i}" y="${gy+(h-gy)/2}" width="44" height="5"/>`;return s+`</g></svg>`;
-}
-const ph=(img,k,sky)=>`<div class="ph">${scene(k,sky)}<img src="images/${img}" alt="" loading="lazy"></div>`;
+const ph=(img,k,sky,alt='')=>`<div class="ph"><img src="images/${img}" alt="${alt}" loading="lazy"></div>`;
 const fixImgs=()=>document.querySelectorAll('.ph img').forEach(i=>{const rm=()=>i.remove();if(i.complete&&!i.naturalWidth)rm();else i.addEventListener('error',rm)});
 
 /* héros */
-const HERO=[['hero-1.jpg','crane','dusk'],['hero-2.jpg','villa','dawn'],['hero-3.jpg','frame','day']];
+const HERO=[['villa-3d-aerienne.jpg'],['minicite-3d-aerienne.jpg'],['villa-3d-nuit.jpg']];
 $('#slides').innerHTML=HERO.map((h,i)=>`<div class="slide${i?'':' on'}">${ph(...h)}</div>`).join('');
 $('#dots').innerHTML=HERO.map((_,i)=>`<button aria-label="Image ${i+1}" class="${i?'':'on'}"></button>`).join('');
 let cur=0,timer;
@@ -488,7 +461,7 @@ $('#dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 go(0);
 
 /* domaines */
-const DOM=[['dom-plans.jpg','plan','day','Plans sur mesure','Distribution, façades, coupes, fondations, électricité, plomberie et toiture.'],['dom-devis.jpg','frame','dawn','Devis détaillé','Devis quantitatif et estimatif, ligne par ligne, pour préparer votre budget.'],['dom-3d.jpg','villa','dawn','Projet en 3D','Visualisez votre bâtiment avant le début du chantier.'],['dom-chantier.jpg','crane','dusk','Construction et suivi','Nous construisons pour vous ou nous suivons vos travaux.'],['dom-immo.jpg','house','day','Programmes immobiliers','Villas, logements locatifs et mini-cités.'],['dom-formation.jpg','dig','day','Formation BTP','Formation et accompagnement à l’entrepreneuriat dans le BTP.']];
+const DOM=[['minicite-3d-dessus.jpg','plan','day','Plans sur mesure','Distribution, façades, coupes, fondations, électricité, plomberie et toiture.'],['villa-3d-amenagement.jpg','frame','dawn','Devis détaillé','Devis quantitatif et estimatif, ligne par ligne, pour préparer votre budget.'],['villa-3d-aerienne.jpg','villa','dawn','Projet en 3D','Visualisez votre bâtiment avant le début du chantier.'],['villa-3d-ecorche.jpg','crane','dusk','Construction et suivi','Nous construisons pour vous ou nous suivons vos travaux.'],['minicite-3d-aerienne.jpg','house','day','Programmes immobiliers','Villas, logements locatifs et mini-cités.'],['villa-3d-arriere.jpg','dig','day','Formation BTP','Formation et accompagnement à l’entrepreneuriat dans le BTP.']];
 $('#dom').innerHTML=DOM.map((d,i)=>`<a class="dcard rv" style="transition-delay:${i*.1}s" href="#devis">${ph(d[0],d[1],d[2])}<div class="cap"><h3>${d[3]}</h3><i class="fa-solid fa-arrow-right"></i></div><p>${d[4]}</p></a>`).join('');
 
 /* simulateur */
@@ -541,11 +514,11 @@ dz.addEventListener('drop',e=>setFile(e.dataTransfer.files[0]));
 $('#prm').addEventListener('click',()=>{st.plan=null;$('#file').value='';$('#prev').style.display='none';calc()});
 
 /* vidéos */
-const VID=[{k:'Le livre Rapide BTP',t:'Qui est Rapide BTP ?',s:'crane',sky:'dusk'},{k:'Présentation 3D',t:'Mini-cité 4 logements',s:'villa',sky:'dawn'},{k:'Sur le terrain',t:'Nos chantiers',s:'frame',sky:'day'}];
+const VID=[{k:'Présentation vidéo',t:'Mini-cité 4 logements',img:'minicite-3d-aerienne.jpg',file:'video-minicite.mp4'},{k:'Le livre Rapide BTP',t:'Qui est Rapide BTP ?',img:'villa-3d-nuit.jpg',file:'video-livre.mp4'}];
 $('#vlist').innerHTML=VID.map((v,i)=>`<button data-v="${i}"><i class="fa-solid fa-play"></i><span><small style="display:block;opacity:.75">${v.k}</small>${v.t}</span></button>`).join('');
 function showV(i,play){const v=VID[i];document.querySelectorAll('#vlist button').forEach((b,j)=>b.classList.toggle('on',j===i));
-  $('#vstage').innerHTML=`${ph(['video-livre.jpg','video-minicite.jpg','video-chantier.jpg'][i],v.s,v.sky)}<button class="vplay" id="vplay" aria-label="Lire la vidéo"><i class="fa-solid fa-play"></i></button><div class="vcap"><small>${v.k}</small><b>${v.t}</b></div>`;fixImgs();
-  $('#vplay').addEventListener('click',()=>{const el=document.createElement('video');el.src='images/'+['video-livre.mp4','video-minicite.mp4','video-chantier.mp4'][i];el.controls=true;el.playsInline=true;
+  $('#vstage').innerHTML=`${ph(v.img)}<button class="vplay" id="vplay" aria-label="Lire la vidéo"><i class="fa-solid fa-play"></i></button><div class="vcap"><small>${v.k}</small><b>${v.t}</b></div>`;fixImgs();
+  $('#vplay').addEventListener('click',()=>{const el=document.createElement('video');el.src='images/'+v.file;el.controls=true;el.playsInline=true;
     el.addEventListener('error',()=>{el.remove();$('#vstage .vcap b').textContent='Vidéo bientôt disponible';});
     $('#vstage').prepend(el);$('#vplay').remove();el.play().catch(()=>{})});
 }
@@ -553,8 +526,8 @@ $('#vlist').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if
 showV(0);
 
 /* réalisations */
-const REAL=[['real-1.jpg','villa','dawn','Villa R+2','Villa contemporaine'],['real-2.jpg','frame','day','Duplex R+1','Duplex familial'],['real-3.jpg','house','day','4 logements','Mini-cité locative'],['real-4.jpg','crane','dusk','En cours','Démarrage de chantier'],['real-5.jpg','villa','day','Villa basse','Villa 4 pièces'],['real-6.jpg','dig','dawn','Fondations','Semelles et fondations']];
-$('#track').innerHTML=REAL.map(r=>`<article class="real">${ph(r[0],r[1],r[2])}<div class="in"><small>${r[3]}</small><h3>${r[4]}</h3></div></article>`).join('');
+const REAL=[['villa-3d-aerienne.jpg','Villa basse + 2 logements','Vue aérienne 3D'],['villa-3d-nuit.jpg','Villa basse + 2 logements','Ambiance de nuit'],['minicite-3d-dessus.jpg','Mini-cité 4 logements','Vue de dessus aménagée'],['villa-3d-ecorche.jpg','Villa 3 pièces','Aménagement intérieur'],['minicite-3d-aerienne.jpg','Mini-cité 4 logements','Vue aérienne 3D'],['villa-3d-amenagement.jpg','Villa + logements 2 pièces','Plan 3D d’aménagement'],['villa-3d-arriere.jpg','Logements de 2 pièces','Vue arrière']];
+$('#track').innerHTML=REAL.map(r=>`<article class="real">${ph(r[0],0,0,r[1]+' – '+r[2])}<div class="in"><small>${r[2]}</small><h3>${r[1]}</h3></div></article>`).join('');
 const tr=$('#track'),stp=d=>tr.scrollBy({left:d*(tr.querySelector('.real').offsetWidth+18),behavior:'smooth'});
 $('#pv').addEventListener('click',()=>stp(-1));$('#nx').addEventListener('click',()=>stp(1));
 tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight')stp(1);if(e.key==='ArrowLeft')stp(-1)});
@@ -580,6 +553,7 @@ $('#yr').textContent=new Date().getFullYear();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 fixImgs();calc();
+{const b=$('#boss');const ok=()=>b.closest('.hero').classList.add('has-boss');if(b.complete&&b.naturalWidth)ok();else if(b.complete)b.remove();else{b.addEventListener('load',ok);b.addEventListener('error',()=>b.remove())}}
 }
 </script>
 </body>
