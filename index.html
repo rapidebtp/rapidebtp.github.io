@@ -103,6 +103,35 @@ header{position:sticky;top:0;z-index:50;background:var(--card);box-shadow:0 2px 
 .collage img:first-child{grid-row:span 2}
 .collage .c2{object-position:center 30%}
 .sign{display:flex;align-items:center;gap:14px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.promos{background:#1c1c1c;color:#fff}
+.promos .tag{color:#cfcfcf}
+.feat{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:36px;align-items:center;margin-top:34px;background:#262626;border-radius:16px;padding:22px}
+.feat img{width:100%;border-radius:12px;display:block}
+.feat h3{font-size:clamp(22px,2.6vw,30px);margin:10px 0}
+.feat p{color:#cfcfcf}
+.pill{display:inline-block;background:var(--ye);color:#1c1c1c;font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px}
+.price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:20px 0}
+.price b{font:900 clamp(30px,4vw,42px) Poppins,sans-serif;color:var(--ye)}
+.price s{color:#9a9a9a;font-size:18px}.price span{color:#cfcfcf;font-size:14px}
+.cta2{display:flex;flex-wrap:wrap;gap:10px}
+.b-line2{border:2px solid #fff;color:#fff;background:transparent}
+.note2{font-size:13px;color:#9a9a9a;margin-top:14px}
+.feat .vals i{background:var(--ye)}
+@media(max-width:900px){.feat{grid-template-columns:1fr}}
+.camp-head{margin-top:60px}.camp-head h3{font-size:26px;margin:0 0 6px}.camp-head p{color:#cfcfcf;margin:0}
+.camp{padding:24px 0 6px}
+.poster{flex:0 0 min(280px,74vw);scroll-snap-align:start;background:#262626;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.poster button.zoom{border:0;padding:0;background:none;cursor:zoom-in;display:block}
+.poster img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;transition:transform .5s}
+.poster:hover img{transform:scale(1.03)}
+.poster div{padding:14px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.poster small{color:var(--ye);font-weight:700}
+.poster b{font:800 17px Poppins,sans-serif;line-height:1.25}
+.poster .btn{min-height:42px;padding:0 14px;font-size:14px;margin-top:auto;justify-content:center}
+.promos .arrows button{border-color:#fff;color:#fff}
+.lb{position:fixed;inset:0;z-index:100;background:rgb(0 0 0/.88);display:none;place-items:center;padding:20px}
+.lb.on{display:grid}.lb img{max-width:100%;max-height:92vh;border-radius:10px}
+.lb button{position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;font-size:26px;cursor:pointer}
 .terrain{display:grid;grid-template-columns:.8fr 1.2fr 1.2fr;gap:14px;margin-top:40px}
 .terrain img{width:100%;height:300px;object-fit:cover;border-radius:14px;display:block}
 @media(max-width:700px){.terrain{grid-template-columns:1fr 1fr}.terrain img{height:200px}.terrain img:first-child{grid-row:span 2;height:414px}}
@@ -216,6 +245,7 @@ footer .logo img{height:64px;background:#fff;border-radius:10px;padding:4px}
 .vcap small{color:var(--ye);font-weight:700}.vcap b{display:block;font:800 22px Poppins,sans-serif}
 @media(max-width:940px){.vtxt{padding:56px 20px}.vstage{min-height:340px}}
 
+
 /* réalisations */
 .arrows{display:flex;gap:10px}
 .arrows button{width:50px;height:50px;border-radius:6px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;font-size:16px}
@@ -282,7 +312,7 @@ footer .logo b{color:#fff}
   <div class="wrap nav">
     <a class="logo" href="#top"><img src="images/logo.png" alt="Rapide BTP"><span><b>Rapide BTP</b><small>Bien construire dans les délais</small></span></a>
     <nav class="links" id="links">
-      <a href="#top">Accueil</a><a href="#equipe">Qui sommes-nous</a><a href="#domaines">Services</a><a href="#offres">Offres</a><a href="#realisations">Réalisations</a><a href="#videos">Vidéos</a><a href="#contact">Contact</a>
+      <a href="#top">Accueil</a><a href="#equipe">Qui sommes-nous</a><a href="#domaines">Services</a><a href="#promotions">Promotions</a><a href="#realisations">Réalisations</a><a href="#videos">Vidéos</a><a href="#contact">Contact</a>
     </nav>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
     <a class="btn b-ye cta-h" href="#devis"><i class="fa-solid fa-calculator"></i><span>Demander un devis</span></a>
@@ -322,6 +352,39 @@ footer .logo b{color:#fff}
     <a class="offer" href="https://xnqckite.mychariow.com/minicite" target="_blank" rel="noopener"><i class="fa-solid fa-city"></i><div><b>Mini-cité 4 logements : 50 000 F <s>200 000 F</s></b><span>Dossier prêt : 21 planches de plans, APS, 2 devis, maquette et vidéo 3D.</span></div></a>
   </div>
 </section>
+
+<section id="promotions" class="promos">
+  <div class="wrap">
+    <div class="tag rv">Nos promotions</div>
+    <h2 class="rv">Les offres <span class="y">du moment</span></h2>
+    <div class="feat rv">
+      <img src="images/chariow-minicite.jpg" alt="Mini-cité 4 logements, dossier prêt à construire" loading="lazy">
+      <div>
+        <small class="pill">En vente sur Chariow</small>
+        <h3>Mini-cité 4 logements, prête à construire</h3>
+        <p>4 logements « chambre-salon » autour d’une cour commune, en rez-de-chaussée, sur une parcelle d’environ 20 × 21 m. Le dossier se télécharge tout de suite après l’achat.</p>
+        <ul class="vals">
+          <li><i class="fa-solid fa-check"></i><span>21 planches de plans (PDF A2) : distribution, fondation, toiture, électricité, plomberie, façades</span></li>
+          <li><i class="fa-solid fa-check"></i><span>Dossier APS illustré de 26 pages</span></li>
+          <li><i class="fa-solid fa-check"></i><span>2 devis au choix, standing ou social (Excel + PDF)</span></li>
+          <li><i class="fa-solid fa-check"></i><span>Maquette 3D et vidéo de présentation 3D</span></li>
+        </ul>
+        <div class="price"><b>50 000 F CFA</b><s>200 000 F</s><span>offre de lancement</span></div>
+        <div class="cta2">
+          <a class="btn b-ye" href="https://xnqckite.mychariow.com/minicite" target="_blank" rel="noopener"><i class="fa-solid fa-cart-shopping"></i>Acheter sur Chariow</a>
+          <a class="btn b-line2" href="#videos"><i class="fa-solid fa-play"></i>Voir la vidéo</a>
+        </div>
+        <p class="note2">En option, sur demande : plans AutoCAD modifiables (DXF), facturés à part.</p>
+      </div>
+    </div>
+    <div class="camp-head rv">
+      <div><h3>Campagne des fêtes</h3><p>Du 13 au 19 décembre 2026, sur Facebook, TikTok, Instagram et WhatsApp. Touchez une affiche pour l’agrandir.</p></div>
+    </div>
+    <div class="track camp" id="camp" tabindex="0" aria-label="Affiches de la campagne des fêtes"></div>
+    <div class="arrows" style="justify-content:flex-end;margin-top:8px"><button id="cpv" aria-label="Affiche précédente"><i class="fa-solid fa-arrow-left"></i></button><button id="cnx" aria-label="Affiche suivante"><i class="fa-solid fa-arrow-right"></i></button></div>
+  </div>
+</section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Affiche agrandie"><button id="lbx" aria-label="Fermer">&times;</button><img id="lbimg" alt=""></div>
 
 <section id="domaines">
   <div class="wrap">
@@ -570,6 +633,26 @@ function showV(i,play){const v=VID[i];document.querySelectorAll('#vlist button')
 }
 $('#vlist').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)showV(+b.dataset.v)});
 showV(0);
+
+/* campagne */
+const CH='https://xnqckite.mychariow.com/minicite';
+const CAMP=[
+ {d:'13 déc.',t:'Votre terrain dort ? Réveillez-le !',img:'promo-1-minicite.jpg',a:'Voir la mini-cité',u:CH},
+ {d:'14 déc.',t:'La maison de vos rêves mérite un plan',img:'promo-2-plans.jpg',a:'Demander mon plan',w:'PLAN – Bonjour Rapide BTP, je veux des plans sur mesure (offre à partir de 30 000 F).'},
+ {d:'15 déc.',t:'« Ça va coûter combien ? »',img:'promo-3-devis.jpg',a:'Demander mon devis',w:'DEVIS – Bonjour Rapide BTP, je veux un devis détaillé.'},
+ {d:'16 déc.',t:'Achetez le plan. Pas les problèmes.',img:'promo-4-dossier.jpg',a:'Acheter le dossier',u:CH},
+ {d:'17 déc.',t:'Votre banquier aime les dossiers bien faits',img:'promo-5-entreprises.jpg',a:'Parler de mon projet',w:'DEVIS – Bonjour Rapide BTP, j’ai un projet d’entreprise (bureau, boutique ou résidence).'},
+ {d:'18 déc.',t:'« Maman, la maison a commencé. »',img:'promo-6-diaspora.jpg',a:'Je vis à l’étranger',w:'DEVIS – Bonjour Rapide BTP, je vis à l’étranger et je veux construire au pays.'},
+ {d:'19 déc.',t:'2027 : le loyer, recevez-le',img:'promo-7-2027.jpg',a:'Écrire PLAN',w:'PLAN – Bonjour Rapide BTP, je veux construire en 2027.'}
+];
+$('#camp').innerHTML=CAMP.map((c,i)=>`<article class="poster"><button class="zoom" data-z="${i}" aria-label="Agrandir l’affiche : ${c.t}"><img src="images/${c.img}" alt="Affiche Rapide BTP : ${c.t}" loading="lazy"></button><div><small>${c.d} 2026</small><b>${c.t}</b><a class="btn ${c.u?'b-ye':'b-wa'}" href="${c.u||wa(c.w)}" target="_blank" rel="noopener"><i class="${c.u?'fa-solid fa-cart-shopping':'fa-brands fa-whatsapp'}"></i>${c.a}</a></div></article>`).join('');
+const cp=$('#camp'),cstep=d=>cp.scrollBy({left:d*(cp.querySelector('.poster').offsetWidth+18),behavior:'smooth'});
+$('#cpv').addEventListener('click',()=>cstep(-1));$('#cnx').addEventListener('click',()=>cstep(1));
+cp.addEventListener('keydown',e=>{if(e.key==='ArrowRight')cstep(1);if(e.key==='ArrowLeft')cstep(-1)});
+const lb=$('#lb'),closeLb=()=>lb.classList.remove('on');
+cp.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;const c=CAMP[+b.dataset.z];$('#lbimg').src='images/'+c.img;$('#lbimg').alt=c.t;lb.classList.add('on');$('#lbx').focus()});
+$('#lbx').addEventListener('click',closeLb);lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
 
 /* réalisations */
 const REAL=[['villa-3d-aerienne.jpg','Villa basse + 2 logements','Vue aérienne 3D'],['villa-3d-nuit.jpg','Villa basse + 2 logements','Ambiance de nuit'],['minicite-3d-dessus.jpg','Mini-cité 4 logements','Vue de dessus aménagée'],['villa-3d-ecorche.jpg','Villa 3 pièces','Aménagement intérieur'],['minicite-3d-aerienne.jpg','Mini-cité 4 logements','Vue aérienne 3D'],['villa-3d-amenagement.jpg','Villa + logements 2 pièces','Plan 3D d’aménagement'],['villa-3d-arriere.jpg','Logements de 2 pièces','Vue arrière']];
