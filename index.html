@@ -30,8 +30,10 @@ document.documentElement.setAttribute('data-theme',t());})();</script>
 <meta name="geo.region" content="CI-AB"><meta name="geo.placename" content="Cocody, Abidjan">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "GeneralContractor", "@id": "https://rapidebtp.github.io/#entreprise", "name": "Rapide BTP", "legalName": "RAPIDE BTP SARL", "slogan": "Bien construire dans les délais", "description": "Bureau d’études et de conception de bâtiments à Abidjan : plans sur mesure, devis détaillé, projet en 3D, construction et suivi de travaux, programmes immobiliers et formation BTP.", "url": "https://rapidebtp.github.io/", "logo": "https://rapidebtp.github.io/images/logo.png", "image": ["https://rapidebtp.github.io/images/partage.jpg", "https://rapidebtp.github.io/images/villa-3d-aerienne.jpg", "https://rapidebtp.github.io/images/minicite-3d-aerienne.jpg"], "telephone": "+225 05 04 94 13 63", "email": "rapidebtp@gmail.com", "contactPoint": [{"@type": "ContactPoint", "telephone": "+225 05 04 94 13 63", "contactType": "customer service", "availableLanguage": "French"}, {"@type": "ContactPoint", "telephone": "+225 07 48 89 36 04", "contactType": "sales", "availableLanguage": "French"}, {"@type": "ContactPoint", "telephone": "+225 07 03 78 55 25", "contactType": "customer service", "contactOption": "WhatsApp", "availableLanguage": "French"}], "address": {"@type": "PostalAddress", "streetAddress": "Riviera Jardin", "addressLocality": "Cocody, Abidjan", "addressCountry": "CI"}, "areaServed": ["Abidjan", "Côte d’Ivoire"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:00", "closes": "21:00"}], "sameAs": ["https://www.facebook.com/entrepriserapidebtp", "https://www.tiktok.com/@rapidebtp.ci", "https://xnqckite.mychariow.com"], "makesOffer": [{"@type": "Offer", "name": "Plans + devis sur mesure", "priceCurrency": "XOF", "price": "30000", "description": "Offre des fêtes, à partir de 30 000 F CFA"}, {"@type": "Offer", "name": "Dossier mini-cité 4 logements", "priceCurrency": "XOF", "price": "50000", "url": "https://xnqckite.mychariow.com/minicite"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preload" as="image" href="images/villa-3d-aerienne.jpg" imagesrcset="images/villa-3d-aerienne-800.jpg 800w, images/villa-3d-aerienne.jpg 1400w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f3f1ec,#15191d);--ink:light-dark(#1b2329,#eef0f1);--soft:light-dark(#5d6870,#a7b1b8);
@@ -440,6 +442,50 @@ html{transition:background-color .4s}
 :root[data-theme=dark] header .lg-c{display:none!important}
 :root[data-theme=dark] header .lg-s{display:block!important}
 @media(max-width:600px){.lbadge img{height:40px!important}}
+
+/* ===== logo officiel ===== */
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.logo{gap:10px}
+.lword{display:flex;align-items:center}.lword img{height:40px;width:auto;display:block}
+:root[data-theme=dark] header .lword .lg-c,:root[data-theme=dark] .about .lg-c{display:none!important}
+:root[data-theme=dark] header .lword .lg-s,:root[data-theme=dark] .about .lg-s{display:block!important}
+footer .logo img{background:none!important;padding:0!important;border-radius:0!important;box-shadow:none!important}footer .lbadge img{height:46px!important}footer .lword img{height:40px!important}
+@media(max-width:600px){.lword img{height:34px}.lbadge img{height:38px!important}}
+@media(max-width:370px){.lword img{height:28px}}
+.tag{color:var(--soft)}
+.how i{color:var(--ye)}
+/* ===== mode clair : toutes les sections suivent ===== */
+:root[data-theme=light] .top{background:#efece6;color:#3a3f44}
+:root[data-theme=light] .top .soc-mini a{color:#3a3f44}
+:root[data-theme=light] .offer{background:#fff;color:#1b2329;box-shadow:0 6px 18px rgb(0 0 0/.08)}
+:root[data-theme=light] .offer span{color:#4a5157}
+:root[data-theme=light] .offer s{color:#8a8f94}
+:root[data-theme=light] .promos{background:#fff;color:#1b2329}
+:root[data-theme=light] .promos .tag,:root[data-theme=light] .camp-head p,:root[data-theme=light] .feat p,:root[data-theme=light] .price span{color:#4a5157}
+:root[data-theme=light] .feat,:root[data-theme=light] .poster{background:#f3f1ec;color:#1b2329}
+:root[data-theme=light] .price s,:root[data-theme=light] .note2,:root[data-theme=light] .tnote{color:#6b7177}
+:root[data-theme=light] .price b,:root[data-theme=light] .big,:root[data-theme=light] .promos .y,:root[data-theme=light] .devis .y,:root[data-theme=light] .contact .y{color:#b06f00}
+:root[data-theme=light] .poster small,:root[data-theme=light] .q{color:#9a6100}
+:root[data-theme=light] .b-line2,:root[data-theme=light] .promos .arrows button{border-color:#1b2329;color:#1b2329}
+:root[data-theme=light] .devis{background:#fff;color:#1b2329}
+:root[data-theme=light] .dform .lead,:root[data-theme=light] .rk,:root[data-theme=light] .rng,:root[data-theme=light] .note,:root[data-theme=light] .drop small{color:#4a5157}
+:root[data-theme=light] .devis .tag{color:#4a5157!important}
+:root[data-theme=light] .dres{background:#f3f1ec}
+:root[data-theme=light] .types button,:root[data-theme=light] .std button{background:#fff;color:#1b2329;border-color:#d6d1c8}
+:root[data-theme=light] .types button[aria-pressed=true],:root[data-theme=light] .std button[aria-pressed=true]{background:var(--ye);border-color:var(--ye);color:#1c1c1c}
+:root[data-theme=light] .ti{background:linear-gradient(135deg,#e9e5de,#d9d4cb)}:root[data-theme=light] .ti b{color:rgb(0 0 0/.3)}
+:root[data-theme=light] .opts label{border-color:#d6d1c8;background:#fff}
+:root[data-theme=light] .drop{border-color:#c9c3b8}:root[data-theme=light] .drop i{color:#b06f00}
+:root[data-theme=light] .num{border:1.5px solid #d6d1c8}
+:root[data-theme=light] #prev .x{color:#1b2329}
+:root[data-theme=light] .bars .t{background:#e2ded6}
+:root[data-theme=light] .bars div:nth-child(2) .t span{background:#1c1c1c!important}
+:root[data-theme=light] .meta div{background:#fff}
+:root[data-theme=light] .contact{background:#f3f1ec;color:#1b2329}
+:root[data-theme=light] .contact .lead,:root[data-theme=light] .contact .tag{color:#4a5157!important}
+:root[data-theme=light] form.c label{color:#2c3238}
+:root[data-theme=light] form.c input,:root[data-theme=light] form.c textarea,:root[data-theme=light] form.c select{background:#fff;color:#1b2329;border-color:#d0cabf}
+:root[data-theme=light] .links a.on{background:#1c1c1c}
 </style>
 </head>
 <body>
@@ -454,18 +500,18 @@ html{transition:background-color .4s}
 
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#top"><span class="lbadge"><img class="lg-c" src="images/embleme-clair-120.png" srcset="images/embleme-clair-120.png 1x, images/embleme-clair-180.png 1.5x" alt="Logo Rapide BTP" height="44"><img class="lg-s" src="images/embleme-sombre-120.png" srcset="images/embleme-sombre-120.png 1x, images/embleme-sombre-180.png 1.5x" alt="" height="44"></span><span><b>Rapide BTP</b><small>Bien construire dans les délais</small></span></a>
+    <a class="logo" href="#top"><span class="lbadge"><img class="lg-c" src="images/embleme-clair-120.png" srcset="images/embleme-clair-120.png 1x, images/embleme-clair-180.png 1.5x" alt="Logo Rapide BTP" width="70" height="46"><img class="lg-s" src="images/embleme-sombre-120.png" srcset="images/embleme-sombre-120.png 1x, images/embleme-sombre-180.png 1.5x" alt="" width="70" height="46"></span><span class="lword"><img class="lg-c" src="images/mot-clair-96.png" srcset="images/mot-clair-96.png 1x, images/mot-clair-144.png 1.5x" alt="" width="173" height="40"><img class="lg-s" src="images/mot-sombre-96.png" srcset="images/mot-sombre-96.png 1x, images/mot-sombre-144.png 1.5x" alt="" width="173" height="40"></span><span class="sr">Rapide BTP – Bien construire dans les délais</span></a>
     <nav class="links" id="links">
       <a href="#top">Accueil</a><a href="#equipe">Qui sommes-nous</a><a href="#promotions">Promotions</a><a href="#domaines">Services</a><a href="#videos">Vidéos</a><a href="#realisations">Réalisations</a><a href="#contact">Contact</a>
     </nav>
     <button class="thm" id="thm" type="button" aria-label="Luminosité : automatique" title="Luminosité : automatique (téléphone et heure)"><i class="fa-solid fa-circle-half-stroke"></i><span>Auto</span></button>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
-    <a class="btn b-ye cta-h" id="ctah" href="#devis"><i class="fa-solid fa-calculator"></i><span>Demander un devis</span></a>
+    <a class="btn b-ye cta-h" id="ctah" href="#devis" aria-label="Demander un devis"><i class="fa-solid fa-calculator"></i><span>Demander un devis</span></a>
   </div>
 </header>
 
 <section class="hero" id="top" style="padding:0">
-  <div id="slides"></div>
+  <div id="slides"><div class="slide on"><div class="ph"><img src="images/villa-3d-aerienne.jpg" srcset="images/villa-3d-aerienne-800.jpg 800w, images/villa-3d-aerienne.jpg 1400w" sizes="100vw" alt="" fetchpriority="high" decoding="async"></div></div><div class="slide"><div class="ph"><img src="images/minicite-3d-aerienne.jpg" srcset="images/minicite-3d-aerienne-800.jpg 800w, images/minicite-3d-aerienne.jpg 1400w" sizes="100vw" alt="" loading="lazy" decoding="async"></div></div><div class="slide"><div class="ph"><img src="images/villa-3d-nuit.jpg" srcset="images/villa-3d-nuit-800.jpg 800w, images/villa-3d-nuit.jpg 1400w" sizes="100vw" alt="" loading="lazy" decoding="async"></div></div></div>
   <div class="wrap">
     <div class="eyebrow"><b>Bureau d’études</b><span><i class="fa-solid fa-location-dot"></i>Cocody Riviera Jardin, Abidjan</span></div>
     <h1>Votre projet de construction,<br><span class="y">de l’idée au chantier.</span></h1>
@@ -514,7 +560,7 @@ html{transition:background-color .4s}
         <li><i class="fa-solid fa-check"></i><span>Un budget connu avant la première brique, ligne par ligne</span></li>
         <li><i class="fa-solid fa-check"></i><span>Un suivi sur place : qualité, normes et délais</span></li>
       </ul>
-      <div class="sign"><img src="images/logo.png" alt="" style="height:56px"><div><b>Ephraïm OTTRO</b><span>Directeur technique · Rapide BTP</span></div></div>
+      <div class="sign"><img src="images/embleme-clair-120.png" alt="" class="lg-c" style="height:46px"><img src="images/embleme-sombre-120.png" alt="" class="lg-s" style="height:46px"><div><b>Ephraïm OTTRO</b><span>Directeur technique · Rapide BTP</span></div></div>
     </div>
   </div>
   <div class="wrap terrain rv">
@@ -677,7 +723,7 @@ html{transition:background-color .4s}
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="#top"><span class="lbadge"><img src="images/embleme-sombre-120.png" srcset="images/embleme-sombre-120.png 1x, images/embleme-sombre-180.png 1.5x" alt="Logo Rapide BTP" height="44"></span><span><b>Rapide BTP</b><small>Bien construire dans les délais</small></span></a>
+    <a class="logo" href="#top"><span class="lbadge"><img src="images/embleme-sombre-120.png" srcset="images/embleme-sombre-120.png 1x, images/embleme-sombre-180.png 1.5x" alt="Logo Rapide BTP" width="70" height="46"></span><span class="lword"><img src="images/mot-sombre-96.png" srcset="images/mot-sombre-96.png 1x, images/mot-sombre-144.png 1.5x" alt="" width="173" height="40"></span><span class="sr">Rapide BTP – Bien construire dans les délais</span></a>
     <span>© <span id="yr"></span> RAPIDE BTP SARL · Bureau d’études et de conception de bâtiments · Cocody Riviera Jardin, Abidjan</span>
   </div>
 </footer>
@@ -702,12 +748,12 @@ const $=s=>document.querySelector(s);
 const money=n=>(Math.round(n/10000)*10000).toLocaleString('fr-FR')+' '+CFG.devise;
 const wa=t=>'https://wa.me/'+CFG.whatsapp+(t?'?text='+encodeURIComponent(t):'');
 
-const ph=(img,k,sky,alt='')=>`<div class="ph"><img src="images/${img}" alt="${alt}" loading="lazy"></div>`;
+const ph=(img,k,sky,alt='',eager)=>`<div class="ph"><img src="images/${img}" alt="${alt}" ${eager?'fetchpriority="high"':'loading="lazy"'} decoding="async"></div>`;
 const fixImgs=()=>document.querySelectorAll('.ph img').forEach(i=>{const rm=()=>i.remove();if(i.complete&&!i.naturalWidth)rm();else i.addEventListener('error',rm)});
 
 /* héros */
 const HERO=[['villa-3d-aerienne.jpg'],['minicite-3d-aerienne.jpg'],['villa-3d-nuit.jpg']];
-$('#slides').innerHTML=HERO.map((h,i)=>`<div class="slide${i?'':' on'}">${ph(...h)}</div>`).join('');
+if(!$('#slides').children.length)$('#slides').innerHTML=HERO.map((h,i)=>`<div class="slide${i?'':' on'}">${ph(h[0],0,0,'',i===0)}</div>`).join('');
 $('#dots').innerHTML=HERO.map((_,i)=>`<button aria-label="Image ${i+1}" class="${i?'':'on'}"></button>`).join('');
 let cur=0,timer;
 const go=n=>{cur=(n+HERO.length)%HERO.length;document.querySelectorAll('.slide').forEach((s,i)=>s.classList.toggle('on',i===cur));document.querySelectorAll('#dots button').forEach((d,i)=>d.classList.toggle('on',i===cur));clearInterval(timer);timer=setInterval(()=>go(cur+1),6500)};
@@ -717,7 +763,7 @@ go(0);
 
 /* domaines */
 const DOM=[['minicite-3d-dessus.jpg','plan','day','Plans sur mesure','Distribution, façades, coupes, fondations, électricité, plomberie et toiture.'],['villa-3d-amenagement.jpg','frame','dawn','Devis détaillé','Devis quantitatif et estimatif, ligne par ligne, pour préparer votre budget.'],['villa-3d-aerienne.jpg','villa','dawn','Projet en 3D','Visualisez votre bâtiment avant le début du chantier.'],['equipe-implantation.jpg','crane','dusk','Construction et suivi','Nous construisons pour vous ou nous suivons vos travaux.'],['minicite-3d-aerienne.jpg','house','day','Programmes immobiliers','Villas, logements locatifs et mini-cités.'],['equipe-groupe.jpg','dig','day','Formation BTP','Formation et accompagnement à l’entrepreneuriat dans le BTP.']];
-$('#dom').innerHTML=DOM.map((d,i)=>`<a class="dcard rv" style="transition-delay:${i*.1}s" href="#devis">${ph(d[0],d[1],d[2])}<div class="cap"><h3>${d[3]}</h3><i class="fa-solid fa-arrow-right"></i></div><p>${d[4]}</p></a>`).join('');
+$('#dom').innerHTML=DOM.map((d,i)=>`<a class="dcard rv" style="transition-delay:${i*.1}s" href="#devis">${ph(d[0],0,0,d[3])}<div class="cap"><h3>${d[3]}</h3><i class="fa-solid fa-arrow-right"></i></div><p>${d[4]}</p></a>`).join('');
 
 /* simulateur */
 const TYPES=[
@@ -772,10 +818,10 @@ $('#prm').addEventListener('click',()=>{st.plan=null;$('#file').value='';$('#pre
 /* vidéos */
 const VID=[{k:'Le livre Rapide BTP',t:'Qui est Rapide BTP ?',img:'video-livre-apercu.jpg',file:'video-livre.mp4'},{k:'Présentation vidéo',t:'Mini-cité 4 logements',img:'video-minicite-apercu.jpg',file:'video-minicite.mp4'}];
 $('#vlist').innerHTML=VID.map((v,i)=>`<button data-v="${i}"><i class="fa-solid fa-play"></i><span><small style="display:block;opacity:.75">${v.k}</small>${v.t}</span></button>`).join('');
-let vcur=0,vEl=null;
+let vcur=0,vEl=null,vVisible=false;
 function showV(i){vcur=i;const v=VID[i];document.querySelectorAll('#vlist button').forEach((b,j)=>b.classList.toggle('on',j===i));
   const st=$('#vstage');st.innerHTML=`<div class="vbg" style="background-image:url(images/${v.img})"></div><button class="vtap" id="vtap" aria-label="Lire la vidéo"><i class="fa-solid fa-play"></i></button><button class="vsound" id="vsound" aria-label="Activer le son"><i class="fa-solid fa-volume-xmark"></i><span>Activer le son</span></button><div class="vcap"><small>${v.k}</small><b>${v.t}</b></div>`;
-  const el=document.createElement('video');el.muted=true;el.defaultMuted=true;el.setAttribute('muted','');el.playsInline=true;el.setAttribute('playsinline','');el.setAttribute('webkit-playsinline','');el.loop=true;el.autoplay=true;el.preload='auto';el.poster='images/'+v.img;
+  const el=document.createElement('video');el.muted=true;el.defaultMuted=true;el.setAttribute('muted','');el.playsInline=true;el.setAttribute('playsinline','');el.setAttribute('webkit-playsinline','');el.loop=true;el.preload='none';el.poster='images/'+v.img;
   const so=document.createElement('source');so.src='images/'+v.file;so.type='video/mp4';el.appendChild(so);
   st.insertBefore(el,st.children[1]);vEl=el;
   const tap=$('#vtap'),showTap=()=>tap.classList.toggle('show',el.paused);
@@ -784,11 +830,11 @@ function showV(i){vcur=i;const v=VID[i];document.querySelectorAll('#vlist button
   tap.addEventListener('click',go);el.addEventListener('click',()=>el.paused?go():el.pause());
   so.addEventListener('error',()=>{el.remove();vEl=null;tap.remove();$('#vsound').remove();st.insertAdjacentHTML('beforeend','<img class="vposter" src="images/'+v.img+'" alt="">');$('#vstage .vcap b').textContent=v.t+' : bientôt disponible';});
   $('#vsound').addEventListener('click',()=>{el.muted=!el.muted;go();$('#vsound').innerHTML=el.muted?'<i class="fa-solid fa-volume-xmark"></i><span>Activer le son</span>':'<i class="fa-solid fa-volume-high"></i><span>Couper le son</span>'});
-  go();setTimeout(showTap,1500);
+  if(vVisible)go();else showTap();
 }
-$('#vlist').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)showV(+b.dataset.v)});
+$('#vlist').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){vVisible=true;showV(+b.dataset.v)}});
 showV(0);
-const vio=new IntersectionObserver(es=>es.forEach(e=>{if(!vEl)return;e.isIntersecting?vEl.play().catch(()=>{}):vEl.pause()}),{threshold:.3});vio.observe($('#vstage'));
+const vio=new IntersectionObserver(es=>es.forEach(e=>{vVisible=e.isIntersecting;if(!vEl)return;vVisible?vEl.play().then(()=>$('#vtap')?.classList.remove('show')).catch(()=>{}):vEl.pause()}),{threshold:.3});vio.observe($('#vstage'));
 
 /* campagne */
 const CH='https://xnqckite.mychariow.com/minicite';
