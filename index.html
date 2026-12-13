@@ -341,6 +341,13 @@ section{padding:56px 0}
 .sgrid{margin-top:24px}
 .offer b{font-size:18px}
 }
+.links a{position:relative;transition:background .35s,color .35s}
+.links a.on{background:#1c1c1c;color:var(--ye)}
+.links a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:3px;border-radius:2px;background:var(--ye);animation:grow .35s ease-out}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.cta-h.on{box-shadow:0 0 0 3px #1c1c1c,0 0 0 6px var(--ye)}
+.vtap{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:3;width:86px;height:86px;border-radius:50%;border:0;background:var(--ye);color:#1c1c1c;font-size:28px;cursor:pointer;display:none;box-shadow:0 0 0 12px rgb(245 168 0/.25)}
+.vtap.show{display:grid;place-items:center}
 </style>
 </head>
 <body>
@@ -357,10 +364,10 @@ section{padding:56px 0}
   <div class="wrap nav">
     <a class="logo" href="#top"><img src="images/logo.png" alt="Rapide BTP"><span><b>Rapide BTP</b><small>Bien construire dans les délais</small></span></a>
     <nav class="links" id="links">
-      <a href="#top">Accueil</a><a href="#equipe">Qui sommes-nous</a><a href="#domaines">Services</a><a href="#promotions">Promotions</a><a href="#realisations">Réalisations</a><a href="#videos">Vidéos</a><a href="#contact">Contact</a>
+      <a href="#top">Accueil</a><a href="#equipe">Qui sommes-nous</a><a href="#promotions">Promotions</a><a href="#domaines">Services</a><a href="#videos">Vidéos</a><a href="#realisations">Réalisations</a><a href="#contact">Contact</a>
     </nav>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
-    <a class="btn b-ye cta-h" href="#devis"><i class="fa-solid fa-calculator"></i><span>Demander un devis</span></a>
+    <a class="btn b-ye cta-h" id="ctah" href="#devis"><i class="fa-solid fa-calculator"></i><span>Demander un devis</span></a>
   </div>
 </header>
 
@@ -395,6 +402,32 @@ section{padding:56px 0}
   <div class="wrap">
     <a class="offer" id="offer1" href="#" target="_blank" rel="noopener"><i class="fa-solid fa-gift"></i><div><b>Offre des fêtes : plans + devis sur mesure dès 30 000 F CFA</b><span>Envoyez votre croquis ou votre idée, un conseiller étudie votre projet.</span></div></a>
     <a class="offer" href="https://xnqckite.mychariow.com/minicite" target="_blank" rel="noopener"><i class="fa-solid fa-city"></i><div><b>Mini-cité 4 logements : 50 000 F <s>200 000 F</s></b><span>Dossier prêt : 21 planches de plans, APS, 2 devis, maquette et vidéo 3D.</span></div></a>
+  </div>
+</section>
+
+<section id="equipe">
+  <div class="wrap about">
+    <div class="collage rv">
+      <img src="images/ephraim-bureau.jpg" alt="Ephraïm OTTRO au bureau, en gilet Rapide BTP" loading="lazy">
+      <img class="c2" src="images/ephraim-chantier.jpg" alt="Ephraïm OTTRO sur un chantier de logements" loading="lazy">
+      <img class="c2" src="images/ephraim-portrait.jpg" alt="Ephraïm OTTRO en gilet de chantier" loading="lazy">
+    </div>
+    <div class="rv">
+      <div class="tag">Qui sommes-nous</div>
+      <h2>Un bureau d’études <span class="y">sur le terrain</span></h2>
+      <p class="lead">Rapide BTP conçoit vos bâtiments à Abidjan et vous accompagne de l’idée au chantier : plans, devis, 3D, puis construction ou suivi des travaux. Un interlocuteur unique, qui connaît votre projet de bout en bout.</p>
+      <ul class="vals">
+        <li><i class="fa-solid fa-check"></i><span>Des plans pensés pour votre terrain, vos besoins et votre budget</span></li>
+        <li><i class="fa-solid fa-check"></i><span>Un budget connu avant la première brique, ligne par ligne</span></li>
+        <li><i class="fa-solid fa-check"></i><span>Un suivi sur place : qualité, normes et délais</span></li>
+      </ul>
+      <div class="sign"><img src="images/logo.png" alt="" style="height:56px"><div><b>Ephraïm OTTRO</b><span>Directeur technique · Rapide BTP</span></div></div>
+    </div>
+  </div>
+  <div class="wrap terrain rv">
+    <img src="images/equipe-implantation.jpg" alt="Implantation d’un ouvrage sur le terrain" loading="lazy">
+    <img src="images/equipe-groupe.jpg" alt="L’équipe Rapide BTP sur un chantier" loading="lazy">
+    <img src="images/equipe-selfie.jpg" alt="L’équipe Rapide BTP en gilets de chantier" loading="lazy">
   </div>
 </section>
 
@@ -478,32 +511,6 @@ section{padding:56px 0}
       <a class="btn b-wa" id="sendwa" href="#" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i>Recevoir le devis détaillé sur WhatsApp</a>
       <p class="note">Montant indicatif, hors terrain et hors options (chiffrées par le technicien). Répartition par poste et durée données à titre indicatif. Le prix final dépend du sol, de l'accès au chantier et des matériaux. <span id="plannote"></span></p>
     </aside>
-  </div>
-</section>
-
-<section id="equipe">
-  <div class="wrap about">
-    <div class="collage rv">
-      <img src="images/ephraim-bureau.jpg" alt="Ephraïm OTTRO au bureau, en gilet Rapide BTP" loading="lazy">
-      <img class="c2" src="images/ephraim-chantier.jpg" alt="Ephraïm OTTRO sur un chantier de logements" loading="lazy">
-      <img class="c2" src="images/ephraim-portrait.jpg" alt="Ephraïm OTTRO en gilet de chantier" loading="lazy">
-    </div>
-    <div class="rv">
-      <div class="tag">Qui sommes-nous</div>
-      <h2>Un bureau d’études <span class="y">sur le terrain</span></h2>
-      <p class="lead">Rapide BTP conçoit vos bâtiments à Abidjan et vous accompagne de l’idée au chantier : plans, devis, 3D, puis construction ou suivi des travaux. Un interlocuteur unique, qui connaît votre projet de bout en bout.</p>
-      <ul class="vals">
-        <li><i class="fa-solid fa-check"></i><span>Des plans pensés pour votre terrain, vos besoins et votre budget</span></li>
-        <li><i class="fa-solid fa-check"></i><span>Un budget connu avant la première brique, ligne par ligne</span></li>
-        <li><i class="fa-solid fa-check"></i><span>Un suivi sur place : qualité, normes et délais</span></li>
-      </ul>
-      <div class="sign"><img src="images/logo.png" alt="" style="height:56px"><div><b>Ephraïm OTTRO</b><span>Directeur technique · Rapide BTP</span></div></div>
-    </div>
-  </div>
-  <div class="wrap terrain rv">
-    <img src="images/equipe-implantation.jpg" alt="Implantation d’un ouvrage sur le terrain" loading="lazy">
-    <img src="images/equipe-groupe.jpg" alt="L’équipe Rapide BTP sur un chantier" loading="lazy">
-    <img src="images/equipe-selfie.jpg" alt="L’équipe Rapide BTP en gilets de chantier" loading="lazy">
   </div>
 </section>
 
@@ -674,11 +681,17 @@ const VID=[{k:'Le livre Rapide BTP',t:'Qui est Rapide BTP ?',img:'video-livre-ap
 $('#vlist').innerHTML=VID.map((v,i)=>`<button data-v="${i}"><i class="fa-solid fa-play"></i><span><small style="display:block;opacity:.75">${v.k}</small>${v.t}</span></button>`).join('');
 let vcur=0,vEl=null;
 function showV(i){vcur=i;const v=VID[i];document.querySelectorAll('#vlist button').forEach((b,j)=>b.classList.toggle('on',j===i));
-  $('#vstage').innerHTML=`<div class="vbg" style="background-image:url(images/${v.img})"></div><video src="images/${v.file}" poster="images/${v.img}" muted loop playsinline autoplay preload="metadata"></video><button class="vsound" id="vsound" aria-label="Activer le son"><i class="fa-solid fa-volume-xmark"></i><span>Activer le son</span></button><div class="vcap"><small>${v.k}</small><b>${v.t}</b></div>`;
-  vEl=$('#vstage video');
-  vEl.addEventListener('error',()=>{vEl.remove();vEl=null;$('#vsound').remove();$('#vstage').insertAdjacentHTML('beforeend','<img class="vposter" src="images/'+v.img+'" alt="">');$('#vstage .vcap b').textContent=v.t+' : bientôt disponible';});
-  $('#vsound').addEventListener('click',()=>{if(!vEl)return;vEl.muted=!vEl.muted;if(!vEl.muted){vEl.currentTime=vEl.currentTime;vEl.play().catch(()=>{})}$('#vsound').innerHTML=vEl.muted?'<i class="fa-solid fa-volume-xmark"></i><span>Activer le son</span>':'<i class="fa-solid fa-volume-high"></i><span>Couper le son</span>'});
-  vEl.play().catch(()=>{});
+  const st=$('#vstage');st.innerHTML=`<div class="vbg" style="background-image:url(images/${v.img})"></div><button class="vtap" id="vtap" aria-label="Lire la vidéo"><i class="fa-solid fa-play"></i></button><button class="vsound" id="vsound" aria-label="Activer le son"><i class="fa-solid fa-volume-xmark"></i><span>Activer le son</span></button><div class="vcap"><small>${v.k}</small><b>${v.t}</b></div>`;
+  const el=document.createElement('video');el.muted=true;el.defaultMuted=true;el.setAttribute('muted','');el.playsInline=true;el.setAttribute('playsinline','');el.setAttribute('webkit-playsinline','');el.loop=true;el.autoplay=true;el.preload='auto';el.poster='images/'+v.img;
+  const so=document.createElement('source');so.src='images/'+v.file;so.type='video/mp4';el.appendChild(so);
+  st.insertBefore(el,st.children[1]);vEl=el;
+  const tap=$('#vtap'),showTap=()=>tap.classList.toggle('show',el.paused);
+  const go=()=>el.play().then(showTap).catch(showTap);
+  el.addEventListener('playing',showTap);el.addEventListener('pause',showTap);
+  tap.addEventListener('click',go);el.addEventListener('click',()=>el.paused?go():el.pause());
+  so.addEventListener('error',()=>{el.remove();vEl=null;tap.remove();$('#vsound').remove();st.insertAdjacentHTML('beforeend','<img class="vposter" src="images/'+v.img+'" alt="">');$('#vstage .vcap b').textContent=v.t+' : bientôt disponible';});
+  $('#vsound').addEventListener('click',()=>{el.muted=!el.muted;go();$('#vsound').innerHTML=el.muted?'<i class="fa-solid fa-volume-xmark"></i><span>Activer le son</span>':'<i class="fa-solid fa-volume-high"></i><span>Couper le son</span>'});
+  go();setTimeout(showTap,1500);
 }
 $('#vlist').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)showV(+b.dataset.v)});
 showV(0);
@@ -731,6 +744,15 @@ $('#yr').textContent=new Date().getFullYear();
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* menu qui suit la section affichée */
+{const map={top:'top',offres:'top',equipe:'equipe',promotions:'promotions',domaines:'domaines',devis:'#cta',methode:'domaines',videos:'videos',realisations:'realisations',reseaux:'contact',contact:'contact'};
+const links=[...document.querySelectorAll('#links a')],cta=$('#ctah');
+const setOn=id=>{const t=map[id];links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+t));cta.classList.toggle('on',t==='#cta')};
+const secs=Object.keys(map).map(id=>document.getElementById(id)).filter(Boolean);let cur='',tick=0;
+const upd=()=>{tick=0;const y=innerHeight*.35;let id='top';for(const el of secs){if(el.getBoundingClientRect().top<=y)id=el.id}
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)id='contact';if(id!==cur){cur=id;setOn(id)}};
+addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd();}
 fixImgs();calc();
 {const b=$('#boss');const ok=()=>b.closest('.hero').classList.add('has-boss');if(b.complete&&b.naturalWidth)ok();else if(b.complete)b.remove();else{b.addEventListener('load',ok);b.addEventListener('error',()=>b.remove())}}
 }
