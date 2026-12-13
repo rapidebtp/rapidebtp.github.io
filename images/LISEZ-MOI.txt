@@ -1,0 +1,10 @@
+Déposez ici les photos et vidéos du site, avec exactement ces noms :
+
+Logo                : logo.png (déjà en place)
+Diaporama du haut   : hero-1.jpg  hero-2.jpg  hero-3.jpg
+Services            : dom-plans.jpg  dom-devis.jpg  dom-3d.jpg  dom-chantier.jpg  dom-immo.jpg  dom-formation.jpg
+Réalisations        : real-1.jpg … real-6.jpg
+Vidéos              : video-livre.mp4  video-minicite.mp4  video-chantier.mp4
+Aperçu des vidéos   : video-livre.jpg  video-minicite.jpg  video-chantier.jpg
+
+Tant qu'une photo manque, le site affiche une illustration à sa place.
