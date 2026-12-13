@@ -172,9 +172,15 @@ header{position:sticky;top:0;z-index:50;background:var(--card);box-shadow:0 2px 
 @media(max-width:940px){.dform,.dres{padding:56px 20px}}
 .q{font:800 14px Poppins,sans-serif;color:var(--ye);margin:26px 0 10px;display:flex;align-items:center;gap:10px}
 .q span{width:26px;height:26px;border-radius:50%;background:var(--ye);color:var(--sl);display:grid;place-items:center;font-size:13px}
-.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.types button{padding:0!important;overflow:hidden}
+.ti{position:relative;display:grid;place-items:center;aspect-ratio:4/3;background:linear-gradient(135deg,#2c2c2c,#3d3d3d)}
+.ti b{font:900 26px Poppins,sans-serif;color:rgb(255 255 255/.35)}
+.ti img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.types button:hover .ti img{transform:scale(1.07)}
+.tn{display:block;padding:9px 12px}
+.types button[aria-pressed=true] .ti{outline:3px solid var(--ye);outline-offset:-3px}
 .types button,.std button{background:rgb(255 255 255/.04);color:#fff;border:1.5px solid rgb(255 255 255/.25);border-radius:8px;padding:12px;cursor:pointer;text-align:left;font:600 14px Inter,sans-serif;transition:.2s;min-height:48px}
-.types svg{display:block;width:100%;height:48px;margin-bottom:6px}
 .types button[aria-pressed=true],.std button[aria-pressed=true]{background:var(--ye);color:var(--sl);border-color:var(--ye)}
 .types button:hover,.std button:hover{border-color:var(--ye)}
 .std{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
@@ -240,7 +246,12 @@ footer .logo img{height:64px;background:#fff;border-radius:10px;padding:4px}
 .vlist button.on i{background:var(--ye);color:var(--sl)}
 .vstage{position:relative;min-height:520px}
 .vstage .ph{position:absolute;inset:0}
-.vstage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+
+.vbg{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(18px) brightness(.55)}
+.vstage video,.vposter{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}
+.vsound{position:absolute;top:16px;right:16px;z-index:3;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:10px 16px;background:rgb(0 0 0/.6);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer;min-height:44px}
+.vsound:hover{background:var(--ye);color:#1c1c1c}
+.vstage{overflow:hidden;background:#000}
 .vplay{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:2;width:90px;height:90px;border-radius:50%;border:0;background:var(--ye);color:var(--sl);font-size:28px;cursor:pointer;animation:pulse 2.2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgb(246 184 0/.7)}70%{box-shadow:0 0 0 26px rgb(246 184 0/0)}100%{box-shadow:0 0 0 0 rgb(246 184 0/0)}}
 .vcap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:22px 26px;color:#fff;background:linear-gradient(transparent,rgb(0 0 0/.75))}
@@ -608,11 +619,11 @@ $('#dom').innerHTML=DOM.map((d,i)=>`<a class="dcard rv" style="transition-delay:
 
 /* simulateur */
 const TYPES=[
- {id:'pp',n:'Plain-pied',k:1,svg:'<rect x="10" y="22" width="80" height="26" fill="none" stroke="currentColor" stroke-width="3"/><path d="M4 24L50 4L96 24" fill="none" stroke="currentColor" stroke-width="3"/>'},
- {id:'r1',n:'Duplex R+1',k:1.08,svg:'<rect x="22" y="6" width="56" height="42" fill="none" stroke="currentColor" stroke-width="3"/><line x1="22" y1="27" x2="78" y2="27" stroke="currentColor" stroke-width="3"/>'},
- {id:'villa',n:'Villa moderne',k:1.15,svg:'<rect x="6" y="24" width="88" height="24" fill="none" stroke="currentColor" stroke-width="3"/><rect x="40" y="6" width="54" height="18" fill="none" stroke="currentColor" stroke-width="3"/>'},
- {id:'r2',n:'Immeuble R+2+',k:1.12,svg:'<rect x="30" y="2" width="40" height="46" fill="none" stroke="currentColor" stroke-width="3"/><path d="M30 17h40M30 32h40" stroke="currentColor" stroke-width="3"/>'},
- {id:'reno',n:'Rénovation',k:.55,svg:'<rect x="14" y="18" width="72" height="30" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 4"/><path d="M60 2l14 14-26 26-10 2 2-10z" fill="none" stroke="currentColor" stroke-width="3"/>'}
+ {id:'pp',n:'Plain-pied',k:1,img:'type-plainpied.jpg',lab:'RDC'},
+ {id:'r1',n:'Duplex R+1',k:1.08,img:'type-duplex.jpg',lab:'R+1'},
+ {id:'villa',n:'Villa moderne',k:1.15,img:'type-villa.jpg',lab:'Villa'},
+ {id:'r2',n:'Immeuble R+2+',k:1.12,img:'type-immeuble.jpg',lab:'R+2'},
+ {id:'reno',n:'Rénovation',k:.55,img:'type-renovation.jpg',lab:'Réno'}
 ];
 const k=n=>Math.round(n/1000)+' 000';
 const STD=[{id:'basique',n:'Basique',d:'Projet social'},{id:'eco',n:'Économique',d:''},{id:'standing',n:'Standing',d:''}];
@@ -620,7 +631,8 @@ STD.forEach(x=>{const p=CFG.prixM2[x.id];x.d=(x.d?x.d+' · ':'')+(p.max?`${k(p.m
 const OPTS=[{id:'plans',n:'Plans et permis'},{id:'sol',n:'Terrain difficile'},{id:'clot',n:'Clôture et portail'},{id:'pisc',n:'Piscine'},{id:'solaire',n:'Kit solaire'}];
 const PARTS=[{n:'Gros œuvre',p:.45,c:'#f5a800'},{n:'Second œuvre',p:.32,c:'#ffffff'},{n:'Finitions',p:.23,c:'#25d366'}];
 const st={type:'r1',std:'eco',s:150,opts:new Set(),plan:null};
-$('#types').innerHTML=TYPES.map(t=>`<button type="button" data-t="${t.id}"><svg viewBox="0 0 100 50">${t.svg}</svg>${t.n}</button>`).join('');
+$('#types').innerHTML=TYPES.map(t=>`<button type="button" data-t="${t.id}"><span class="ti"><b>${t.lab}</b><img src="images/${t.img}" alt="${t.n}" loading="lazy"></span><span class="tn">${t.n}</span></button>`).join('');
+document.querySelectorAll('.ti img').forEach(i=>{const rm=()=>i.remove();if(i.complete&&!i.naturalWidth)rm();else i.addEventListener('error',rm)});
 $('#std').innerHTML=STD.map(s=>`<button type="button" data-s="${s.id}"><b>${s.n}</b><small>${s.d}</small></button>`).join('');
 $('#opts').innerHTML=OPTS.map(o=>`<label><input type="checkbox" value="${o.id}">${o.n}</label>`).join('');
 function calc(){
@@ -656,16 +668,19 @@ dz.addEventListener('drop',e=>setFile(e.dataTransfer.files[0]));
 $('#prm').addEventListener('click',()=>{st.plan=null;$('#file').value='';$('#prev').style.display='none';calc()});
 
 /* vidéos */
-const VID=[{k:'Présentation vidéo',t:'Mini-cité 4 logements',img:'minicite-3d-aerienne.jpg',file:'video-minicite.mp4'},{k:'Le livre Rapide BTP',t:'Qui est Rapide BTP ?',img:'villa-3d-nuit.jpg',file:'video-livre.mp4'}];
+const VID=[{k:'Présentation vidéo',t:'Mini-cité 4 logements',img:'video-minicite-apercu.jpg',file:'video-minicite.mp4'},{k:'Le livre Rapide BTP',t:'Qui est Rapide BTP ?',img:'villa-3d-nuit.jpg',file:'video-livre.mp4'}];
 $('#vlist').innerHTML=VID.map((v,i)=>`<button data-v="${i}"><i class="fa-solid fa-play"></i><span><small style="display:block;opacity:.75">${v.k}</small>${v.t}</span></button>`).join('');
-function showV(i,play){const v=VID[i];document.querySelectorAll('#vlist button').forEach((b,j)=>b.classList.toggle('on',j===i));
-  $('#vstage').innerHTML=`${ph(v.img)}<button class="vplay" id="vplay" aria-label="Lire la vidéo"><i class="fa-solid fa-play"></i></button><div class="vcap"><small>${v.k}</small><b>${v.t}</b></div>`;fixImgs();
-  $('#vplay').addEventListener('click',()=>{const el=document.createElement('video');el.src='images/'+v.file;el.controls=true;el.playsInline=true;
-    el.addEventListener('error',()=>{el.remove();$('#vstage .vcap b').textContent='Vidéo bientôt disponible';});
-    $('#vstage').prepend(el);$('#vplay').remove();el.play().catch(()=>{})});
+let vcur=0,vEl=null;
+function showV(i){vcur=i;const v=VID[i];document.querySelectorAll('#vlist button').forEach((b,j)=>b.classList.toggle('on',j===i));
+  $('#vstage').innerHTML=`<div class="vbg" style="background-image:url(images/${v.img})"></div><video src="images/${v.file}" poster="images/${v.img}" muted loop playsinline autoplay preload="metadata"></video><button class="vsound" id="vsound" aria-label="Activer le son"><i class="fa-solid fa-volume-xmark"></i><span>Activer le son</span></button><div class="vcap"><small>${v.k}</small><b>${v.t}</b></div>`;
+  vEl=$('#vstage video');
+  vEl.addEventListener('error',()=>{vEl.remove();vEl=null;$('#vsound').remove();$('#vstage').insertAdjacentHTML('beforeend','<img class="vposter" src="images/'+v.img+'" alt="">');$('#vstage .vcap b').textContent=v.t+' : bientôt disponible';});
+  $('#vsound').addEventListener('click',()=>{if(!vEl)return;vEl.muted=!vEl.muted;if(!vEl.muted){vEl.currentTime=vEl.currentTime;vEl.play().catch(()=>{})}$('#vsound').innerHTML=vEl.muted?'<i class="fa-solid fa-volume-xmark"></i><span>Activer le son</span>':'<i class="fa-solid fa-volume-high"></i><span>Couper le son</span>'});
+  vEl.play().catch(()=>{});
 }
 $('#vlist').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)showV(+b.dataset.v)});
 showV(0);
+const vio=new IntersectionObserver(es=>es.forEach(e=>{if(!vEl)return;e.isIntersecting?vEl.play().catch(()=>{}):vEl.pause()}),{threshold:.3});vio.observe($('#vstage'));
 
 /* campagne */
 const CH='https://xnqckite.mychariow.com/minicite';
