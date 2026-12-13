@@ -103,6 +103,9 @@ header{position:sticky;top:0;z-index:50;background:var(--card);box-shadow:0 2px 
 .collage img:first-child{grid-row:span 2}
 .collage .c2{object-position:center 30%}
 .sign{display:flex;align-items:center;gap:14px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.terrain{display:grid;grid-template-columns:.8fr 1.2fr 1.2fr;gap:14px;margin-top:40px}
+.terrain img{width:100%;height:300px;object-fit:cover;border-radius:14px;display:block}
+@media(max-width:700px){.terrain{grid-template-columns:1fr 1fr}.terrain img{height:200px}.terrain img:first-child{grid-row:span 2;height:414px}}
 .sign b{display:block;font:800 20px Poppins,sans-serif}.sign span{color:var(--soft);font-size:15px}
 .vals{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
 .vals li{display:flex;gap:12px;align-items:flex-start}
@@ -388,6 +391,11 @@ footer .logo b{color:#fff}
       <div class="sign"><img src="images/logo.png" alt="" style="height:56px"><div><b>Ephraïm OTTRO</b><span>Directeur technique · Rapide BTP</span></div></div>
     </div>
   </div>
+  <div class="wrap terrain rv">
+    <img src="images/equipe-implantation.jpg" alt="Implantation d’un ouvrage sur le terrain" loading="lazy">
+    <img src="images/equipe-groupe.jpg" alt="L’équipe Rapide BTP sur un chantier" loading="lazy">
+    <img src="images/equipe-selfie.jpg" alt="L’équipe Rapide BTP en gilets de chantier" loading="lazy">
+  </div>
 </section>
 
 <section id="methode">
@@ -499,7 +507,7 @@ $('#dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 go(0);
 
 /* domaines */
-const DOM=[['minicite-3d-dessus.jpg','plan','day','Plans sur mesure','Distribution, façades, coupes, fondations, électricité, plomberie et toiture.'],['villa-3d-amenagement.jpg','frame','dawn','Devis détaillé','Devis quantitatif et estimatif, ligne par ligne, pour préparer votre budget.'],['villa-3d-aerienne.jpg','villa','dawn','Projet en 3D','Visualisez votre bâtiment avant le début du chantier.'],['villa-3d-ecorche.jpg','crane','dusk','Construction et suivi','Nous construisons pour vous ou nous suivons vos travaux.'],['minicite-3d-aerienne.jpg','house','day','Programmes immobiliers','Villas, logements locatifs et mini-cités.'],['villa-3d-arriere.jpg','dig','day','Formation BTP','Formation et accompagnement à l’entrepreneuriat dans le BTP.']];
+const DOM=[['minicite-3d-dessus.jpg','plan','day','Plans sur mesure','Distribution, façades, coupes, fondations, électricité, plomberie et toiture.'],['villa-3d-amenagement.jpg','frame','dawn','Devis détaillé','Devis quantitatif et estimatif, ligne par ligne, pour préparer votre budget.'],['villa-3d-aerienne.jpg','villa','dawn','Projet en 3D','Visualisez votre bâtiment avant le début du chantier.'],['equipe-implantation.jpg','crane','dusk','Construction et suivi','Nous construisons pour vous ou nous suivons vos travaux.'],['minicite-3d-aerienne.jpg','house','day','Programmes immobiliers','Villas, logements locatifs et mini-cités.'],['equipe-groupe.jpg','dig','day','Formation BTP','Formation et accompagnement à l’entrepreneuriat dans le BTP.']];
 $('#dom').innerHTML=DOM.map((d,i)=>`<a class="dcard rv" style="transition-delay:${i*.1}s" href="#devis">${ph(d[0],d[1],d[2])}<div class="cap"><h3>${d[3]}</h3><i class="fa-solid fa-arrow-right"></i></div><p>${d[4]}</p></a>`).join('');
 
 /* simulateur */
