@@ -51,10 +51,12 @@ header{position:sticky;top:0;z-index:50;background:var(--card);box-shadow:0 2px 
 .logo b{font:900 24px Poppins,sans-serif;text-transform:uppercase;display:block}
 .logo small{font-size:12px;color:var(--soft)}
 .links{display:flex;gap:4px;margin-left:auto}
-.links a{text-decoration:none;font:700 14px Poppins,sans-serif;text-transform:uppercase;padding:10px 12px;border-radius:6px;color:var(--ink)}
+.links a{text-decoration:none;font:700 13px Poppins,sans-serif;text-transform:uppercase;padding:10px 9px;border-radius:6px;color:var(--ink);white-space:nowrap}
+.nav .btn{white-space:nowrap}
+@media(max-width:1320px){.logo small{display:none}}
 .links a:hover{background:var(--bg)}
 .burger{display:none;margin-left:auto;width:48px;height:48px;border:0;background:var(--bg);color:var(--ink);border-radius:8px;font-size:20px;cursor:pointer}
-@media(max-width:1000px){.links{display:none;position:absolute;top:76px;left:0;right:0;background:var(--card);flex-direction:column;padding:10px 20px 20px;box-shadow:0 12px 20px rgb(0 0 0/.1)}.links.open{display:flex}.burger{display:block}.nav .cta-h span{display:none}.nav .cta-h{padding:0 16px}}
+@media(max-width:1180px){.links{display:none;position:absolute;top:76px;left:0;right:0;background:var(--card);flex-direction:column;padding:10px 20px 20px;box-shadow:0 12px 20px rgb(0 0 0/.1)}.links.open{display:flex}.burger{display:block}.nav .cta-h span{display:none}.nav .cta-h{padding:0 16px}}
 
 /* emplacements photo : la photo du dossier images/ remplace l'illustration */
 .ph{position:relative;overflow:hidden;background:var(--sl)}
@@ -87,9 +89,24 @@ header{position:sticky;top:0;z-index:50;background:var(--card);box-shadow:0 2px 
 .badge b{width:74px;height:74px;border-radius:50%;background:var(--ye);color:var(--sl);display:grid;place-items:center;font-size:26px;transition:.3s}
 .badge:hover b{scale:1.1}
 @keyframes spin{to{transform:rotate(360deg)}}
-.boss{position:absolute;right:3%;bottom:0;height:92%;max-width:42%;object-fit:contain;object-position:bottom;z-index:2;filter:drop-shadow(0 20px 40px rgb(0 0 0/.5))}
-.hero.has-boss .badge{right:auto;left:52%;bottom:8%}
-@media(max-width:1000px){.boss{display:none}}
+.boss{position:absolute;right:max(20px,calc((100vw - 1240px)/2 + 20px));top:50%;translate:0 -50%;height:76%;aspect-ratio:3/4;object-fit:cover;border-radius:18px;border:6px solid var(--ye);z-index:2;box-shadow:0 24px 60px rgb(0 0 0/.55);rotate:2deg;transition:rotate .4s}
+.boss:hover{rotate:0deg}
+.hero.has-boss .wrap>*{max-width:min(640px,58%)}
+.hero.has-boss h1{font-size:clamp(36px,5vw,68px)}
+.hero.has-boss .badge{right:auto;left:calc(100% - max(20px,calc((100vw - 1240px)/2 + 20px)) - 76vh*.75*.76 - 90px);bottom:6%}
+@media(max-width:1000px){.hero{height:auto;min-height:0;padding:64px 0 70px!important}.boss{position:relative;display:block;top:auto;right:auto;translate:none;rotate:0deg;height:auto;width:min(340px,82%);margin:34px auto 0}.hero.has-boss .wrap>*{max-width:none}.hero .wrap{height:auto}}
+/* qui sommes-nous */
+.about{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center}
+@media(max-width:900px){.about{grid-template-columns:1fr}}
+.collage{display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:1fr 1fr;gap:14px;height:min(620px,90vw)}
+.collage img{width:100%;height:100%;object-fit:cover;border-radius:14px;display:block}
+.collage img:first-child{grid-row:span 2}
+.collage .c2{object-position:center 30%}
+.sign{display:flex;align-items:center;gap:14px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.sign b{display:block;font:800 20px Poppins,sans-serif}.sign span{color:var(--soft);font-size:15px}
+.vals{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.vals li{display:flex;gap:12px;align-items:flex-start}
+.vals i{color:#1c1c1c;background:var(--ye);width:28px;height:28px;border-radius:6px;display:grid;place-items:center;flex:none;font-size:13px;margin-top:2px}
 @media(max-width:760px){.badge{display:none}.harr{display:none}.hero{height:auto;min-height:640px;padding:70px 0 90px}}
 .chev{display:inline-flex;gap:2px;margin-left:6px}
 .chev i{color:var(--ye);animation:ch 1.6s infinite}
@@ -262,7 +279,7 @@ footer .logo b{color:#fff}
   <div class="wrap nav">
     <a class="logo" href="#top"><img src="images/logo.png" alt="Rapide BTP"><span><b>Rapide BTP</b><small>Bien construire dans les délais</small></span></a>
     <nav class="links" id="links">
-      <a href="#top">Accueil</a><a href="#domaines">Services</a><a href="#offres">Offres</a><a href="#realisations">Réalisations</a><a href="#videos">Vidéos</a><a href="#contact">Contact</a>
+      <a href="#top">Accueil</a><a href="#equipe">Qui sommes-nous</a><a href="#domaines">Services</a><a href="#offres">Offres</a><a href="#realisations">Réalisations</a><a href="#videos">Vidéos</a><a href="#contact">Contact</a>
     </nav>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
     <a class="btn b-ye cta-h" href="#devis"><i class="fa-solid fa-calculator"></i><span>Demander un devis</span></a>
@@ -288,7 +305,7 @@ footer .logo b{color:#fff}
   <button class="harr" id="hp" aria-label="Image précédente"><i class="fa-solid fa-chevron-left"></i></button>
   <button class="harr" id="hn" aria-label="Image suivante"><i class="fa-solid fa-chevron-right"></i></button>
   <div class="dots" id="dots"></div>
-  <img class="boss" id="boss" src="images/ephraim.jpg" alt="Le directeur technique de Rapide BTP en tenue de chantier">
+  <img class="boss" id="boss" src="images/ephraim.jpg" alt="Ephraïm OTTRO, directeur technique de Rapide BTP">
   <a class="badge" href="#devis" aria-label="Devis gratuit en une minute">
     <svg viewBox="0 0 150 150"><defs><path id="c1" d="M75 75m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0"/></defs><text fill="#fff" font-family="Poppins" font-weight="800" font-size="13" letter-spacing="3"><textPath href="#c1">DEVIS GRATUIT • EN 1 MINUTE • DEVIS GRATUIT •</textPath></text></svg>
     <b><i class="fa-solid fa-arrow-down"></i></b>
@@ -349,6 +366,27 @@ footer .logo b{color:#fff}
       <a class="btn b-wa" id="sendwa" href="#" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i>Recevoir le devis détaillé sur WhatsApp</a>
       <p class="note">Montant indicatif, hors terrain et hors options (chiffrées par le technicien). Répartition par poste et durée données à titre indicatif. Le prix final dépend du sol, de l'accès au chantier et des matériaux. <span id="plannote"></span></p>
     </aside>
+  </div>
+</section>
+
+<section id="equipe">
+  <div class="wrap about">
+    <div class="collage rv">
+      <img src="images/ephraim-bureau.jpg" alt="Ephraïm OTTRO au bureau, en gilet Rapide BTP" loading="lazy">
+      <img class="c2" src="images/ephraim-chantier.jpg" alt="Ephraïm OTTRO sur un chantier de logements" loading="lazy">
+      <img class="c2" src="images/ephraim-portrait.jpg" alt="Ephraïm OTTRO en gilet de chantier" loading="lazy">
+    </div>
+    <div class="rv">
+      <div class="tag">Qui sommes-nous</div>
+      <h2>Un bureau d’études <span class="y">sur le terrain</span></h2>
+      <p class="lead">Rapide BTP conçoit vos bâtiments à Abidjan et vous accompagne de l’idée au chantier : plans, devis, 3D, puis construction ou suivi des travaux. Un interlocuteur unique, qui connaît votre projet de bout en bout.</p>
+      <ul class="vals">
+        <li><i class="fa-solid fa-check"></i><span>Des plans pensés pour votre terrain, vos besoins et votre budget</span></li>
+        <li><i class="fa-solid fa-check"></i><span>Un budget connu avant la première brique, ligne par ligne</span></li>
+        <li><i class="fa-solid fa-check"></i><span>Un suivi sur place : qualité, normes et délais</span></li>
+      </ul>
+      <div class="sign"><img src="images/logo.png" alt="" style="height:56px"><div><b>Ephraïm OTTRO</b><span>Directeur technique · Rapide BTP</span></div></div>
+    </div>
   </div>
 </section>
 

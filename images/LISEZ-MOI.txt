@@ -6,6 +6,8 @@ Déjà en place (rendus 3D de projets Rapide BTP, recadrés sans cotes ni nom de
   video-minicite.mp4 (présentation vidéo de la mini-cité)
   logo.png
 
+Photos d'Ephraïm OTTRO :
+  ephraim.jpg (page d'accueil), ephraim-bureau.jpg, ephraim-chantier.jpg, ephraim-portrait.jpg (section « Qui sommes-nous »)
+
 À ajouter :
-  ephraim.jpg      → votre photo en tenue de chantier (fond détouré de préférence), affichée sur la page d'accueil
   video-livre.mp4  → la vidéo « Qui est Rapide BTP ? » (le livre)
