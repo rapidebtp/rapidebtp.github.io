@@ -1,0 +1,82 @@
+/* ===== Habillage des fêtes (actif du 1er décembre au 15 janvier) ===== */
+.fete-ruban{position:relative;z-index:61;background:linear-gradient(90deg,#9e1b1b,#c62828 50%,#9e1b1b);color:#fff;font:600 14px/1.35 Inter,sans-serif}
+.fete-ruban .wrap{display:flex;align-items:center;gap:14px;min-height:44px;padding-top:6px;padding-bottom:6px}
+.fete-ruban i{color:#ffd54a}
+.fete-ruban p{margin:0;flex:1}
+.fete-ruban b{color:#ffd54a}
+.fete-ruban a.go{flex:none;background:#ffd54a;color:#5c0d0d;font:800 13px Poppins,sans-serif;text-decoration:none;padding:8px 14px;border-radius:999px;white-space:nowrap}
+.fete-ruban a.go:hover{background:#fff}
+.fete-ruban button{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:rgb(255 255 255/.15);color:#fff;font-size:18px;cursor:pointer}
+.fete-ruban.an{background:linear-gradient(90deg,#14110a,#3a2c05 50%,#14110a)}
+.fete-ruban.an a.go{background:#f5c542;color:#1a1405}
+@media(max-width:600px){.fete-ruban{font-size:12.5px}.fete-ruban .wrap{gap:8px}.fete-ruban a.go{padding:7px 10px;font-size:12px}}
+
+/* guirlande lumineuse sous l'en-tête */
+.fete-guirlande{position:absolute;left:0;right:0;bottom:-9px;height:14px;pointer-events:none;overflow:hidden}
+.fete-guirlande::before{content:"";position:absolute;left:0;right:0;top:2px;height:2px;background:rgb(0 0 0/.25)}
+.fete-guirlande span{position:absolute;top:4px;width:8px;height:10px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:fete-brille 1.6s ease-in-out infinite alternate}
+@keyframes fete-brille{from{opacity:.35;filter:none}to{opacity:1;filter:drop-shadow(0 0 5px currentColor)}}
+
+/* logo de Noël */
+.lg-noel{display:none!important}
+.fete-on.fete-noel header .lbadge .lg-c,.fete-on.fete-noel header .lbadge .lg-s{display:none!important}
+.fete-on.fete-noel header .lbadge .lg-noel{display:block!important;height:52px!important}
+:root[data-theme=dark] .fete-on.fete-noel header .lbadge .lg-noel,:root[data-theme=dark].fete-on.fete-noel header .lbadge .lg-noel{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
+@media(max-width:600px){.fete-on.fete-noel header .lbadge .lg-noel{height:44px!important}}
+
+/* pastille dans l'accueil */
+.fete-pastille{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:7px 14px;border-radius:999px;background:#c62828;color:#fff;font:800 13px Poppins,sans-serif;box-shadow:0 6px 18px rgb(198 40 40/.35)}
+.fete-pastille.an{background:linear-gradient(90deg,#f5c542,#ffde7a);color:#2b2105;box-shadow:0 6px 18px rgb(245 197 66/.35)}
+
+/* neige / confettis */
+#fete-ciel{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:59}
+
+/* section des vœux */
+.fete-voeux{position:relative;overflow:hidden;color:#fff;background:radial-gradient(1200px 500px at 85% -10%,rgb(255 255 255/.10),transparent 60%),linear-gradient(135deg,#7f1414,#b71c1c 55%,#8e1616);padding:64px 0}
+.fete-voeux.an{background:radial-gradient(1200px 500px at 85% -10%,rgb(245 197 66/.18),transparent 60%),linear-gradient(135deg,#0f0d08,#231b06 55%,#0f0d08)}
+.fete-voeux .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:center}
+@media(max-width:860px){.fete-voeux .grid{grid-template-columns:1fr}}
+.fete-voeux .tagf{display:inline-flex;align-items:center;gap:8px;font:800 13px Poppins,sans-serif;color:#ffd54a;margin-bottom:10px}
+.fete-voeux h2{color:#fff;margin:0 0 14px}
+.fete-voeux h2 span{color:#ffd54a}
+.fete-voeux .msg{font-size:17px;line-height:1.6;color:#f3e6e6;max-width:62ch}
+.fete-voeux.an .msg{color:#ece4cf}
+.fete-voeux .sig{display:flex;align-items:center;gap:12px;margin-top:18px}
+.fete-voeux .sig img{width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:center 20%;border:3px solid #ffd54a}
+.fete-voeux .sig b{display:block;font:800 16px Poppins,sans-serif}.fete-voeux .sig small{color:#f0d7d7}
+.fete-carte{background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.18);border-radius:18px;padding:22px;backdrop-filter:blur(4px)}
+.fete-carte h3{color:#ffd54a;margin:0 0 12px;font-size:18px}
+.fete-reso{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+.fete-reso li{display:flex;align-items:center;gap:10px;font-size:15px}
+.fete-reso li i{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;border:2px solid rgb(255 255 255/.5);font-size:12px}
+.fete-reso li.ok{font-weight:700;color:#ffd54a}.fete-reso li.ok i{background:#ffd54a;border-color:#ffd54a;color:#5c0d0d}
+.fete-reso li s{opacity:.75}
+.fete-compte{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 16px}
+.fete-compte div{background:rgb(0 0 0/.22);border-radius:10px;padding:10px 4px;text-align:center}
+.fete-compte b{display:block;font:900 26px Poppins,sans-serif;color:#fff}.fete-compte small{font-size:11px;color:#f0d7d7}
+.fete-cta{display:flex;flex-wrap:wrap;gap:10px}
+.fete-cta a{flex:1 1 160px;justify-content:center}
+.fete-btn-or{background:#ffd54a;color:#5c0d0d}
+.fete-btn-blanc{background:#fff;color:#7f1414}
+.fete-voeux.an .fete-btn-or{background:#f5c542;color:#1a1405}.fete-voeux.an .fete-btn-blanc{color:#1a1405}
+
+/* carte de vœux surgissante */
+.fete-pop{position:fixed;inset:0;z-index:120;display:none;place-items:center;padding:18px;background:rgb(0 0 0/.55)}
+.fete-pop.on{display:grid;animation:fete-in .35s ease-out}
+@keyframes fete-in{from{opacity:0}to{opacity:1}}
+.fete-pop .c{position:relative;width:min(420px,100%);border-radius:20px;overflow:hidden;background:#fff;color:#1b2329;box-shadow:0 30px 80px rgb(0 0 0/.45);animation:fete-up .45s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes fete-up{from{transform:translateY(30px) scale(.96)}to{transform:none}}
+.fete-pop .ftop{background:linear-gradient(135deg,#8e1616,#c62828);color:#fff;padding:26px 22px 20px;text-align:center}
+.fete-pop.an .ftop{background:linear-gradient(135deg,#14110a,#3a2c05)}
+.fete-pop .ftop img{height:72px;margin-bottom:6px}
+.fete-pop h3{font:900 24px Poppins,sans-serif;margin:0;color:#ffd54a}
+.fete-pop .ftop p{margin:6px 0 0;color:#fbe9e9;font-size:15px}
+.fete-pop .body{padding:18px 22px 22px;text-align:center}
+.fete-pop .body p{margin:0 0 14px;font-size:15px;color:#3a3f44}
+.fete-pop .body b{color:#b71c1c}
+.fete-pop.an .body b{color:#9a6100}
+.fete-pop .body .btn{width:100%;justify-content:center;margin-top:8px}
+.fete-pop .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:rgb(255 255 255/.2);color:#fff;font-size:22px;cursor:pointer}
+.fete-pop .later{background:none;border:0;color:#6b7177;font:600 14px Inter,sans-serif;margin-top:10px;cursor:pointer;min-height:40px}
+
+@media(prefers-reduced-motion:reduce){#fete-ciel{display:none}.fete-guirlande span{animation:none;opacity:1}}
