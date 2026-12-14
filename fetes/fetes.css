@@ -84,7 +84,7 @@
 /* ===== Magie de Noël : sapins, guirlandes, feu d'artifice ===== */
 #fete-feu{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:130;transition:opacity 1.2s}
 .fete-voile{position:fixed;inset:0;pointer-events:none;z-index:129;background:radial-gradient(ellipse at center,rgb(10 8 30/.55),rgb(5 4 15/.75));transition:opacity 1.2s}
-.fete-feu-msg{position:fixed;left:50%;top:38%;translate:-50% -50%;z-index:131;pointer-events:none;text-align:center;color:#fff;font:900 clamp(30px,6vw,64px)/1.05 Poppins,sans-serif;text-shadow:0 0 18px rgb(255 213 74/.9),0 4px 20px rgb(0 0 0/.6);opacity:0;animation:fete-msg 4.6s ease-out forwards}
+.fete-feu-msg{position:fixed;left:50%;top:38%;translate:-50% -50%;z-index:131;pointer-events:none;text-align:center;color:#fff;font:900 clamp(30px,6vw,64px)/1.05 Poppins,sans-serif;text-shadow:0 0 18px rgb(255 213 74/.9),0 4px 20px rgb(0 0 0/.6);opacity:0;animation:fete-msg 7.6s ease-out forwards}
 .fete-feu-msg small{display:block;font:700 clamp(15px,2.2vw,22px) Inter,sans-serif;color:#ffe9a8;margin-top:10px;text-shadow:0 2px 10px rgb(0 0 0/.7)}
 @keyframes fete-msg{0%{opacity:0;transform:scale(.8)}15%{opacity:1;transform:scale(1.04)}25%{transform:scale(1)}80%{opacity:1}100%{opacity:0}}
 
