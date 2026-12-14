@@ -493,6 +493,84 @@ footer .logo img{background:none!important;padding:0!important;border-radius:0!i
 .ecoute .go{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;margin-top:2px;text-decoration:underline}
 .ecoute .go i{width:auto;height:auto;background:none;color:inherit;font-size:11px}
 .fmap{color:inherit;text-decoration:underline}
+
+/* photo de chantier : carte plus large, même hauteur que les autres */
+.real.large{aspect-ratio:auto;flex-basis:min(560px,90vw)}
+
+/* ===== commandes : plans et devis ===== */
+.cmd{padding:44px 0}
+.cmd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.cmd-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:24px;border-radius:14px;background:var(--card);border:2px solid var(--ye);box-shadow:0 8px 26px rgb(0 0 0/.08)}
+.cmd-card>i{width:54px;height:54px;border-radius:12px;display:grid;place-items:center;font-size:24px;background:var(--ye);color:#1c1c1c}
+.cmd-card h3{margin:4px 0 0;font-size:21px}
+.cmd-card p{margin:0 0 6px;color:var(--soft);flex:1}
+.cmd-card .btn{width:100%;justify-content:center}
+.cmd-est{margin:18px 0 0;color:var(--soft)}.cmd-est a{font-weight:700;color:var(--ink)}
+.cmd-btn{position:relative;overflow:hidden}
+.cmd-btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgb(255 255 255/.65),transparent);transform:skewX(-18deg);animation:cmd-eclat 3.6s ease-in-out infinite;pointer-events:none}
+.cmd-btn i{animation:cmd-secoue 3.6s ease-in-out infinite}
+@keyframes cmd-eclat{0%,55%{left:-60%}85%,100%{left:130%}}
+@keyframes cmd-secoue{0%,78%,100%{transform:none}82%,90%{transform:rotate(-14deg) scale(1.12)}86%,94%{transform:rotate(14deg) scale(1.12)}}
+.b-plan{background:var(--ye);color:#1c1c1c}.b-dev{background:#1c1c1c;color:#fff;border:2px solid var(--ye)}.b-dev i{color:var(--ye)}.b-rdv{background:#fff;color:#1c1c1c;border:2px solid #1c1c1c}.nb{white-space:nowrap}
+/* boutons toujours visibles */
+.dock{position:fixed;z-index:60;right:96px;bottom:24px;display:flex;gap:10px}
+.dock .btn{min-height:54px;border-radius:999px;box-shadow:0 8px 24px rgb(0 0 0/.35);animation:cmd-halo 2.8s infinite}
+.dock .btn:nth-child(2){animation-delay:1.4s}.dock .btn:nth-child(3){animation-delay:2.1s}.dock .btn:nth-child(3)::after,.dock .btn:nth-child(3) i{animation-delay:2.7s}.dock .btn:nth-child(2)::after,.dock .btn:nth-child(2) i{animation-delay:1.8s}
+@keyframes cmd-halo{0%{box-shadow:0 8px 24px rgb(0 0 0/.35),0 0 0 0 rgb(245 168 0/.65)}60%,100%{box-shadow:0 8px 24px rgb(0 0 0/.35),0 0 0 16px rgb(245 168 0/0)}}
+footer{padding-bottom:112px!important}
+@media(max-width:900px){
+.cmd{padding:26px 0}.cmd-grid{grid-template-columns:1fr;gap:12px;margin-top:14px}.cmd-card{padding:16px}.cmd-card>i{width:44px;height:44px;font-size:20px}.cmd-card h3{font-size:18px}
+.dock{left:0;right:0;bottom:0;gap:7px;padding:8px 8px calc(9px + env(safe-area-inset-bottom));background:var(--card);box-shadow:0 -6px 22px rgb(0 0 0/.22)}
+.dock .btn{flex:1 1 0;flex-direction:column;justify-content:center;min-height:62px;padding:7px 2px;gap:4px;font-size:12px;line-height:1.15;border-radius:12px}
+.dock .btn i{font-size:16px}.dock .btn>span{width:min-content;text-align:center}
+.fab{bottom:calc(92px + env(safe-area-inset-bottom))!important}
+}
+/* fenêtre du formulaire */
+.modal{width:min(760px,calc(100vw - 32px));max-width:none;height:min(860px,calc(100dvh - 40px));max-height:none;padding:0;border:0;border-radius:18px;background:var(--card);color:var(--ink);overflow:hidden;overflow:clip;box-shadow:0 30px 90px rgb(0 0 0/.5)}
+.modal::backdrop{background:rgb(0 0 0/.7)}
+.modal[open]{animation:cmd-ouvre .3s ease-out}
+@keyframes cmd-ouvre{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.cf{display:flex;flex-direction:column;height:100%;margin:0}
+.cf-top{flex:none;background:#1c1c1c;color:#fff;padding:18px 70px 14px 22px;position:relative}
+.cf-top h2{font-size:22px;margin:0 0 4px;color:var(--ye)}.cf-top p{margin:0;font-size:14px;color:#d5dade}
+.cf-x{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:rgb(255 255 255/.14);color:#fff;font-size:24px;cursor:pointer}
+.cf-bar{height:6px;border-radius:3px;background:rgb(255 255 255/.18);margin-top:12px;overflow:hidden}.cf-bar span{display:block;height:100%;width:0;background:var(--ye);transition:width .35s}
+.cf-body{position:relative;flex:1;min-height:0;overflow-y:auto;padding:6px 22px 22px;overscroll-behavior:contain}
+.cf fieldset{border:0;margin:0;padding:20px 0 0;min-width:0}
+.cf legend{float:left;width:100%;font:800 16px Poppins,sans-serif;padding:0;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.cf legend+*{clear:both}
+.cf legend span{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ye);color:#1c1c1c;display:grid;place-items:center;font-size:14px}
+.cf-h{margin:0 0 10px;color:var(--soft);font-size:14px}
+.cf-opts{display:flex;flex-wrap:wrap;gap:8px}
+.cf-opts label{position:relative;cursor:pointer}
+.cf-opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.cf-opts span{display:flex;align-items:center;min-height:46px;padding:8px 16px;border:2px solid var(--line);border-radius:10px;font-weight:600;font-size:15px;transition:background .15s,border-color .15s}
+.cf-opts label:hover span{border-color:var(--ye)}
+.cf-opts input:checked+span{background:var(--ye);border-color:var(--ye);color:#1c1c1c}
+.cf-opts input:checked+span::before{content:"✓";font-weight:900;margin-right:7px}
+.cf-opts input:focus-visible+span{outline:3px solid var(--ye);outline-offset:2px}
+.cf-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cf-f{display:grid;gap:6px;font-weight:600;font-size:14px}
+.cf-f input,.cf-f textarea{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:50px}
+.cf-f input:focus,.cf-f textarea:focus{border-color:var(--ye);outline:0}
+.cf-ck{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:15px;min-height:44px;cursor:pointer}.cf-ck input{width:20px;height:20px;accent-color:var(--ye)}
+.cf-info{margin:10px 0 0;font-size:14px;font-weight:600}.cf-info.warn,.cf-err{color:light-dark(#b3261e,#ff9d94)}
+.cf-err{display:none;margin:8px 0 0;font-size:14px;font-weight:600}
+.cf fieldset.bad .cf-err{display:block}
+.cf-drop{position:relative;display:flex;align-items:center;gap:14px;padding:18px;border:2px dashed var(--ye);border-radius:12px;cursor:pointer}
+.cf-drop.on,.cf-drop:hover{background:rgb(245 168 0/.1)}
+.cf-drop i{font-size:28px;color:var(--ye)}.cf-drop small{display:block;color:var(--soft)}
+.cf-drop input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.cf-files{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;font-size:14px}
+.cf-files li{display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}
+.cf-files button{margin-left:auto;flex:none;width:40px;height:40px;border:0;background:none;color:inherit;font-size:20px;cursor:pointer}
+.cf-bot{flex:none;padding:12px 22px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.cf-bot .btn{width:100%;justify-content:center;font-size:16px}
+.cf-ok{padding:10px 0}.cf-ok>i{font-size:52px;color:var(--wa);display:block;margin:20px 0 12px}
+.cf-ok h3{font-size:22px}.cf-ok ol{padding-left:22px;display:grid;gap:8px}.cf-ok .btn{width:100%;justify-content:center;margin-top:10px}
+.cf-ok .b-bord{background:none;border:2px solid var(--line);color:var(--ink)}
+html.cmd-open{overflow:hidden}
+@media(max-width:600px){.modal{width:100vw;height:100dvh;margin:0;border-radius:0}.cf-top{padding:14px 64px 12px 16px}.cf-top h2{font-size:19px}.cf-top p{font-size:13px}.cf-body{padding:0 16px 18px}.cf-bot{padding-left:16px;padding-right:16px}.cf-opts span{padding:8px 13px;font-size:14px}}
 </style>
 <link rel="stylesheet" href="fetes/fetes.css">
 <script src="fetes/fetes.js" defer></script>
@@ -545,6 +623,19 @@ footer .logo img{background:none!important;padding:0!important;border-radius:0!i
   </a>
 </section>
 <div class="hazard"></div>
+
+<section class="cmd" id="commander">
+  <div class="wrap">
+    <div class="tag rv">Passer commande</div>
+    <h2 class="rv">De quoi avez-vous <span class="y">besoin&nbsp;?</span></h2>
+    <div class="cmd-grid">
+      <div class="cmd-card rv"><i class="fa-solid fa-compass-drafting"></i><h3>Commander mes plans</h3><p>Pièces, niveaux, standing, terrain : cochez vos besoins. Nous les étudions et vous donnons le prix de vos plans sur WhatsApp.</p><button class="btn b-plan cmd-btn" type="button" data-cmd="plan"><i class="fa-solid fa-compass-drafting"></i>Commander mes plans</button></div>
+      <div class="cmd-card rv"><i class="fa-solid fa-file-invoice-dollar"></i><h3>Commander mon devis</h3><p>Vous avez déjà un plan ? Choisissez le standing et le délai des travaux. Nous vous donnons le prix du devis et les fichiers que vous recevrez.</p><button class="btn b-dev cmd-btn" type="button" data-cmd="devis"><i class="fa-solid fa-file-invoice-dollar"></i>Commander mon devis</button></div>
+      <div class="cmd-card rv"><i class="fa-solid fa-calendar-check"></i><h3>Prendre <span class="nb">rendez-vous</span></h3><p>Parlez de votre projet avec notre directeur technique. Choisissez le jour et l’heure : nous vous confirmons le rendez-vous sur WhatsApp.</p><button class="btn b-rdv cmd-btn" type="button" data-cmd="rdv"><i class="fa-solid fa-calendar-check"></i>Prendre rendez-vous</button></div>
+    </div>
+    <p class="cmd-est">Vous voulez seulement une idée du coût de construction ? <a href="#devis">Estimez votre maison en une minute</a>.</p>
+  </div>
+</section>
 
 <section class="promo" id="offres">
   <div class="wrap">
@@ -693,7 +784,7 @@ footer .logo img{background:none!important;padding:0!important;border-radius:0!i
     <div class="arrows"><button id="pv" aria-label="Projet précédent"><i class="fa-solid fa-arrow-left"></i></button><button id="nx" aria-label="Projet suivant"><i class="fa-solid fa-arrow-right"></i></button></div>
   </div>
   <div class="track" id="track" tabindex="0" aria-label="Galerie des réalisations"></div>
-  <div class="wrap"><p class="prov">Projets conçus par Rapide BTP, présentés en perspective 3D.</p></div>
+  <div class="wrap"><p class="prov">Projets conçus par Rapide BTP : perspectives 3D et photos de chantier.</p></div>
 </section>
 
 <section id="reseaux" style="padding-top:40px">
@@ -737,6 +828,13 @@ footer .logo img{background:none!important;padding:0!important;border-radius:0!i
     <span>© <span id="yr"></span> RAPIDE BTP SARL · Bureau d’études et de conception de bâtiments · <a class="fmap" href="https://www.google.com/maps/search/?api=1&amp;query=Cocody+Riviera+Jardin%2C+Abidjan" target="_blank" rel="noopener">Cocody Riviera Jardin</a> · <a class="fmap" href="https://g.page/r/CVh6GhwoapRgEBM" target="_blank" rel="noopener">Bingerville (Google Maps)</a></span>
   </div>
 </footer>
+
+<div class="dock" role="group" aria-label="Commander">
+  <button class="btn b-plan cmd-btn" type="button" data-cmd="plan"><i class="fa-solid fa-compass-drafting"></i><span>Commander <span class="nb">mes plans</span></span></button>
+  <button class="btn b-dev cmd-btn" type="button" data-cmd="devis"><i class="fa-solid fa-file-invoice-dollar"></i><span>Commander <span class="nb">mon devis</span></span></button>
+  <button class="btn b-rdv cmd-btn" type="button" data-cmd="rdv"><i class="fa-solid fa-calendar-check"></i><span>Prendre <span class="nb">rendez-vous</span></span></button>
+</div>
+<dialog class="modal" id="cmdbox" aria-labelledby="cmdtitre"></dialog>
 
 <a class="fab wa" href="#" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
 
@@ -867,9 +965,9 @@ $('#lbx').addEventListener('click',closeLb);lb.addEventListener('click',e=>{if(e
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
 
 /* réalisations */
-const REAL=[['villa-3d-aerienne.jpg','Villa basse + 2 logements','Vue aérienne 3D'],['villa-3d-nuit.jpg','Villa basse + 2 logements','Ambiance de nuit'],['minicite-3d-dessus.jpg','Mini-cité 4 logements','Vue de dessus aménagée'],['villa-3d-ecorche.jpg','Villa 3 pièces','Aménagement intérieur'],['minicite-3d-aerienne.jpg','Mini-cité 4 logements','Vue aérienne 3D'],['villa-3d-amenagement.jpg','Villa + logements 2 pièces','Plan 3D d’aménagement'],['villa-3d-arriere.jpg','Logements de 2 pièces','Vue arrière']];
-$('#track').innerHTML=REAL.map(r=>`<article class="real">${ph(r[0],0,0,r[1]+' – '+r[2])}<div class="in"><small>${r[2]}</small><h3>${r[1]}</h3></div></article>`).join('');
-const tr=$('#track'),stp=d=>tr.scrollBy({left:d*(tr.querySelector('.real').offsetWidth+18),behavior:'smooth'});
+const REAL=[['chantier-coffrage-dalle.jpg','Coffrage et étaiement de la dalle','Photo de chantier',1],['villa-3d-aerienne.jpg','Villa basse + 2 logements','Vue aérienne 3D'],['villa-3d-nuit.jpg','Villa basse + 2 logements','Ambiance de nuit'],['minicite-3d-dessus.jpg','Mini-cité 4 logements','Vue de dessus aménagée'],['villa-3d-ecorche.jpg','Villa 3 pièces','Aménagement intérieur'],['minicite-3d-aerienne.jpg','Mini-cité 4 logements','Vue aérienne 3D'],['villa-3d-amenagement.jpg','Villa + logements 2 pièces','Plan 3D d’aménagement'],['villa-3d-arriere.jpg','Logements de 2 pièces','Vue arrière']];
+$('#track').innerHTML=REAL.map(r=>`<article class="real${r[3]?' large':''}">${ph(r[0],0,0,r[1]+' – '+r[2])}<div class="in"><small>${r[2]}</small><h3>${r[1]}</h3></div></article>`).join('');
+const tr=$('#track'),stp=d=>tr.scrollBy({left:d*(tr.querySelector('.real:not(.large)').offsetWidth+18),behavior:'smooth'});
 $('#pv').addEventListener('click',()=>stp(-1));$('#nx').addEventListener('click',()=>stp(1));
 tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight')stp(1);if(e.key==='ArrowLeft')stp(-1)});
 
@@ -895,6 +993,88 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 
+/* commandes : plans, devis et rendez-vous. Pour changer une question ou un choix, modifier les listes ci-dessous. */
+{const STANDING=['Social','Économique','Moyen standing','Haut standing','Résidentiel'];
+const NIVEAUX=['Rez-de-chaussée','R+1','R+2','R+3','R+4 et plus'];
+const LOGEMENT=['Maison basse','Duplex','Villa','Immeuble','Logements à louer','Bureau ou commerce'];
+const LIEU={t:'ligne',n:'Lieu du terrain',q:'Où se trouve le terrain ?',ph:'Ex. : Bingerville, Cocody, Bouaké…',err:'Indiquez la ville ou la commune.'};
+const FIN=[{t:'texte',n:'Précisions',q:'Autres précisions (facultatif)',ph:'Ex. : garage, cuisine ouverte, budget, date de démarrage…'},{t:'contact',n:'Nom',q:'Vos coordonnées',err:'Indiquez votre nom.'}];
+/* jours proposés : du mardi au samedi, à partir de demain (hors Noël et jour de l'An) */
+const JOURS=()=>{const l=[],d=new Date();while(l.length<10){d.setDate(d.getDate()+1);const f=d.getDate()+'/'+(d.getMonth()+1);if(d.getDay()>1&&f!=='25/12'&&f!=='1/1')l.push(d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))}return[...l,'Une autre date']};
+const CMD={
+ plan:{titre:'Commander mes plans',intro:'Cochez vos besoins. Nous vous donnons le prix sur WhatsApp.',mot:'PLAN – Bonjour Rapide BTP, je souhaite commander mes plans.',fin:'Merci de me dire combien coûtent mes plans.',champs:[
+  {t:'choix',n:'Type de logement',q:'Que voulez-vous construire ?',o:LOGEMENT},
+  {t:'choix',n:'Nombre de pièces',q:'Combien de pièces ?',h:'Salon compris. Pour plusieurs logements : le nombre de pièces par logement.',o:['2 pièces','3 pièces','4 pièces','5 pièces','6 pièces','7 pièces et plus']},
+  {t:'choix',n:'Nombre de niveaux',q:'Combien de niveaux ?',o:NIVEAUX},
+  {t:'choix',n:'Standing',q:'Quel standing ?',o:STANDING},
+  {t:'surfaces',n:'Surfaces',q:'Quelles surfaces ?',h:'La surface à construire est celle occupée au sol, sans compter les étages.',err:'Indiquez les deux surfaces, ou cochez la case.'},
+  {t:'choix',n:'Position du terrain',q:'Où est placé le terrain dans l’îlot ?',o:['À l’angle de l’îlot','Au milieu de l’îlot','Entre deux rues','Terrain isolé']},
+  {t:'multi',n:'Voisins mitoyens',q:'Y a-t-il des voisins mitoyens ?',h:'Plusieurs réponses possibles.',o:['À gauche','À droite','À l’arrière','Aucun voisin']},
+  LIEU,...FIN]},
+ devis:{titre:'Commander mon devis',intro:'Choisissez votre plan et répondez. Nous vous donnons le prix sur WhatsApp.',mot:'DEVIS – Bonjour Rapide BTP, je souhaite commander mon devis.',fin:'Merci de me dire combien coûte le devis et quels fichiers je vais recevoir.',champs:[
+  {t:'plan',n:'Plan',q:'Votre plan',err:'Ajoutez votre plan (photo, PDF ou fichier AutoCAD).'},
+  {t:'choix',n:'Type de logement',q:'Pour quel type de logement ?',o:LOGEMENT},
+  {t:'choix',n:'Nombre de niveaux',q:'Combien de niveaux ?',o:NIVEAUX},
+  {t:'choix',n:'Standing',q:'Quel standing ?',o:STANDING},
+  {t:'choix',n:'Délai d’exécution',q:'En combien de temps voulez-vous construire ?',o:['Moins de 6 mois','6 à 9 mois','9 à 12 mois','Plus de 12 mois','À conseiller']},
+  LIEU,...FIN]},
+ rdv:{titre:'Prendre rendez-vous',intro:'Avec le directeur technique de Rapide BTP.',mot:'RDV – Bonjour Rapide BTP, je souhaite un rendez-vous avec le directeur technique.',fin:'Merci de me confirmer ce rendez-vous.',bouton:'Demander mon rendez-vous',pret:'Votre demande est prête',suite:'Nous vous confirmons le jour et l’heure dans la conversation.',champs:[
+  {t:'choix',n:'Motif',q:'De quoi voulez-vous parler ?',o:['Un nouveau projet','Mes plans','Mon devis','Un chantier ou un suivi','Autre sujet']},
+  {t:'choix',n:'Lieu de l’échange',q:'Où voulez-vous échanger ?',o:['Au bureau, Cocody Riviera Jardin','Sur mon terrain','Par téléphone','En vidéo sur WhatsApp']},
+  {t:'choix',n:'Jour souhaité',q:'Quel jour vous convient ?',h:'Du mardi au samedi.',o:JOURS},
+  {t:'choix',n:'Heure souhaitée',q:'À quel moment ?',o:['9 h – 12 h','12 h – 15 h','15 h – 18 h','18 h – 21 h']},
+  {t:'texte',n:'Précisions',q:'Précisions (facultatif)',ph:'Ex. : adresse du terrain, autre date possible, votre question…'},FIN[1]]}
+};
+const box=$('#cmdbox');let cmd=null,files=[],kind='';
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const corps=(c,i)=>{
+ if(c.t==='choix'||c.t==='multi')return `<div class="cf-opts">${c.o.map(o=>`<label><input type="${c.t==='multi'?'checkbox':'radio'}" name="q${i}" value="${o}"><span>${o}</span></label>`).join('')}</div>`;
+ if(c.t==='surfaces')return `<div class="cf-two"><label class="cf-f">Terrain (m²)<input name="terrain" type="number" inputmode="decimal" min="1" step="any" placeholder="Ex. : 400"></label><label class="cf-f">À construire au sol (m²)<input name="sol" type="number" inputmode="decimal" min="1" step="any" placeholder="Ex. : 180"></label></div><label class="cf-ck"><input type="checkbox" name="nsp">Je ne connais pas encore les surfaces</label><p class="cf-info" id="cfpct" role="status"></p>`;
+ if(c.t==='plan')return `<label class="cf-drop" id="cfdrop"><i class="fa-solid fa-file-arrow-up"></i><span><b>Choisir mon plan</b><small>Photo, PDF ou AutoCAD. Plusieurs fichiers possibles.</small></span><input type="file" id="cffile" multiple accept="image/*,.pdf,.dwg,.dxf,.zip" aria-label="Choisir mon plan"></label><ul class="cf-files" id="cffiles"></ul>`;
+ if(c.t==='ligne')return `<label class="cf-f"><span class="sr">${c.q}</span><input name="q${i}" placeholder="${c.ph}" autocomplete="address-level2"></label>`;
+ if(c.t==='texte')return `<label class="cf-f"><span class="sr">${c.q}</span><textarea name="q${i}" rows="3" placeholder="${c.ph}"></textarea></label>`;
+ return `<div class="cf-two"><label class="cf-f">Votre nom<input name="nom" autocomplete="name"></label><label class="cf-f">Autre téléphone (facultatif)<input name="tel" type="tel" autocomplete="tel"></label></div>`};
+const champ=n=>box.querySelector(`[name="${n}"]`).value.trim();
+const rep=(c,i)=>{
+ if(c.t==='choix'||c.t==='multi')return [...box.querySelectorAll(`[name=q${i}]:checked`)].map(x=>x.value).join(', ');
+ if(c.t==='surfaces'){if(box.querySelector('[name=nsp]').checked)return 'à déterminer';const t=+champ('terrain'),s=+champ('sol');return t>0&&s>0?`terrain ${t} m², à construire au sol ${s} m² (${Math.round(s/t*100)} % du terrain)`:''}
+ if(c.t==='plan')return files.map(f=>f.name).join(', ');
+ if(c.t==='contact'){const n=champ('nom'),t=champ('tel');return n&&n+(t?` (${t})`:'')}
+ return champ('q'+i)};
+const oblig=()=>cmd.champs.map((c,i)=>[c,i]).filter(([c])=>c.t!=='texte');
+const maj=()=>{const o=oblig();box.querySelector('.cf-bar span').style.width=o.filter(([c,i])=>rep(c,i)).length/o.length*100+'%';
+ o.forEach(([c,i])=>{if(rep(c,i))box.querySelector(`[data-f="${i}"]`).classList.remove('bad')});
+ const p=$('#cfpct');if(p){const nsp=box.querySelector('[name=nsp]').checked,t=+champ('terrain'),s=+champ('sol'),ok=!nsp&&t>0&&s>0;box.querySelectorAll('[name=terrain],[name=sol]').forEach(x=>x.disabled=nsp);
+  p.classList.toggle('warn',ok&&s>t);p.textContent=!ok?'':s>t?'La surface au sol dépasse celle du terrain : vérifiez les deux chiffres.':`Votre construction occupera ${Math.round(s/t*100)} % du terrain.`}};
+const listeF=()=>{$('#cffiles').innerHTML=files.map((f,i)=>`<li><i class="fa-solid fa-file"></i>${esc(f.name)}<button type="button" data-ret="${i}" aria-label="Retirer ${esc(f.name)}">&times;</button></li>`).join('');maj()};
+const ajoute=l=>{files.push(...l);listeF()};
+const ouvrir=k=>{kind=k;cmd={...CMD[k],champs:CMD[k].champs.map(c=>typeof c.o==='function'?{...c,o:c.o()}:c)};files=[];
+ box.innerHTML=`<form class="cf" novalidate><div class="cf-top"><h2 id="cmdtitre">${cmd.titre}</h2><p>${cmd.intro}</p><div class="cf-bar" aria-hidden="true"><span></span></div><button class="cf-x" type="button" data-fermer aria-label="Fermer">&times;</button></div><div class="cf-body">${cmd.champs.map((c,i)=>`<fieldset data-f="${i}"><legend><span>${i+1}</span>${c.q}</legend>${c.h?`<p class="cf-h">${c.h}</p>`:''}${corps(c,i)}<p class="cf-err" role="alert">${c.err||'Choisissez une réponse.'}</p></fieldset>`).join('')}</div><div class="cf-bot"><button class="btn b-wa" type="submit"><i class="fa-brands fa-whatsapp"></i>${cmd.bouton||'Envoyer mes besoins'}</button></div></form>`;
+ const d=$('#cfdrop');if(d){$('#cffile').addEventListener('change',e=>{ajoute([...e.target.files]);e.target.value=''});
+  ['dragenter','dragover'].forEach(v=>d.addEventListener(v,e=>{e.preventDefault();d.classList.add('on')}));
+  ['dragleave','drop'].forEach(v=>d.addEventListener(v,e=>{e.preventDefault();d.classList.remove('on')}));
+  d.addEventListener('drop',e=>ajoute([...e.dataTransfer.files]))}
+ if(!box.open)box.showModal();box.classList.add('on');document.documentElement.classList.add('cmd-open');box.querySelector('.cf-body').scrollTop=0};
+const message=()=>{const l=cmd.champs.map((c,i)=>[c,rep(c,i)]).filter(x=>x[1]).map(([c,v])=>`• ${c.n} : ${v}`+(c.t==='plan'?' (je vous l’envoie dans cette conversation)':''));return `${cmd.mot}\n\n${l.join('\n')}\n\n${cmd.fin}`};
+const envoyer=u=>{const w=window.open(u,'_blank');if(w)w.opener=null;else location.href=u};
+const fini=u=>{const dv=kind==='devis',part=dv&&navigator.canShare&&navigator.canShare({files});
+ box.querySelector('.cf-top p').textContent='Dernière étape dans WhatsApp.';box.querySelector('.cf-bot').remove();
+ box.querySelector('.cf-body').innerHTML=`<div class="cf-ok"><i class="fa-brands fa-whatsapp"></i><h3 tabindex="-1">${cmd.pret||'Vos besoins sont prêts'}</h3><ol><li>Dans WhatsApp, appuyez sur <b>Envoyer</b> pour que votre message nous parvienne.</li>${dv?`<li><b>Envoyez ensuite votre plan</b> dans la même conversation${part?', avec le bouton ci-dessous (choisissez WhatsApp, puis Rapide BTP)':', avec le trombone de WhatsApp'}.</li>`:''}<li>${cmd.suite||'Nous étudions votre demande et vous donnons le prix.'} Un conseiller répond du mardi au samedi, de 9 h à 21 h.</li></ol>${part?'<button class="btn b-ye" type="button" data-part><i class="fa-solid fa-paperclip"></i>Envoyer mon plan</button>':''}<a class="btn b-wa" href="${esc(u)}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i>Rouvrir WhatsApp</a><button class="btn b-bord" type="button" data-fermer>Fermer</button></div>`;
+ box.querySelector('.cf-body').scrollTop=0;box.querySelector('h3').focus()};
+box.addEventListener('submit',e=>{e.preventDefault();
+ const m=oblig().filter(([c,i])=>!rep(c,i)).map(([,i])=>box.querySelector(`[data-f="${i}"]`));
+ m.forEach(f=>f.classList.add('bad'));
+ if(m.length){box.querySelector('.cf-body').scrollTo({top:m[0].offsetTop,behavior:'smooth'});m[0].querySelector('input')?.focus({preventScroll:true});return}
+ const u=wa(message());envoyer(u);fini(u)});
+box.addEventListener('input',e=>{const t=e.target;if(t.type==='checkbox'&&t.name!=='nsp'&&t.checked){const seul=t.value==='Aucun voisin';box.querySelectorAll(`[name=${t.name}]`).forEach(x=>{if(x!==t&&(seul||x.value==='Aucun voisin'))x.checked=false})}maj()});
+box.addEventListener('click',e=>{if(e.target.closest('[data-fermer]'))box.close();
+ const r=e.target.closest('[data-ret]');if(r){files.splice(+r.dataset.ret,1);listeF()}
+ if(e.target.closest('[data-part]'))navigator.share({files}).catch(()=>{})});
+box.addEventListener('close',()=>{box.classList.remove('on');document.documentElement.classList.remove('cmd-open')});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cmd]');if(b)ouvrir(b.dataset.cmd)});
+/* liens directs à partager : /#commander-plans, /#commander-devis et /#rendez-vous */
+const lien=()=>{const k={'#commander-plans':'plan','#commander-devis':'devis','#rendez-vous':'rdv'}[location.hash];if(k)ouvrir(k)};addEventListener('hashchange',lien);lien();}
+
 /* luminosité : auto (téléphone + heure), clair, sombre */
 {const K='rbtp-theme',root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)'),b=$('#thm');
 let m='auto';try{m=localStorage.getItem(K)||'auto'}catch(e){}
@@ -904,7 +1084,7 @@ const apply=()=>{root.setAttribute('data-theme',calc());const l=L[m];b.innerHTML
 b.addEventListener('click',()=>{m={auto:'light',light:'dark',dark:'auto'}[m];try{localStorage.setItem(K,m)}catch(e){}apply()});
 mq.addEventListener?mq.addEventListener('change',apply):mq.addListener(apply);setInterval(apply,60000);apply();}
 /* menu qui suit la section affichée */
-{const map={top:'top',offres:'top',equipe:'equipe',promotions:'promotions',domaines:'domaines',devis:'#cta',methode:'domaines',videos:'videos',realisations:'realisations',reseaux:'contact',contact:'contact'};
+{const map={top:'top',commander:'top',offres:'top',equipe:'equipe',promotions:'promotions',domaines:'domaines',devis:'#cta',methode:'domaines',videos:'videos',realisations:'realisations',reseaux:'contact',contact:'contact'};
 const links=[...document.querySelectorAll('#links a')],cta=$('#ctah');
 const setOn=id=>{const t=map[id];links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+t));cta.classList.toggle('on',t==='#cta')};
 const secs=Object.keys(map).map(id=>document.getElementById(id)).filter(Boolean);let cur='',tick=0;
