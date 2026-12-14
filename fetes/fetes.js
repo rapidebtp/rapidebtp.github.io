@@ -117,3 +117,78 @@
     cx.globalAlpha=1;requestAnimationFrame(f)}
   requestAnimationFrame(f);
 })();
+
+/* ===== Magie de Noël : sapins, festons, feu d'artifice ===== */
+(function(){
+  var root=document.documentElement;if(!root.classList.contains('fete-on'))return;
+  var noel=root.classList.contains('fete-noel');
+  var $=function(s){return document.querySelector(s)};
+  var reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* sapin décoré (SVG) */
+  function sapin(id){
+    var lum='',c=['#ff3b30','#ffd54a','#4fc3f7','#ffffff','#ff9800'];
+    var pts=[[60,52],[46,78],[76,74],[52,100],[88,104],[36,108],[64,128],[30,140],[96,138],[50,160],[80,164],[22,172],[104,170],[60,184]];
+    for(var i=0;i<pts.length;i++)lum+='<circle class="lum" cx="'+pts[i][0]+'" cy="'+pts[i][1]+'" r="4" fill="'+c[i%5]+'" style="animation-delay:'+(i%4)*.35+'s"/>';
+    return '<svg viewBox="0 0 120 230" aria-hidden="true"><defs><linearGradient id="v'+id+'" x1="0" x2="1"><stop offset="0" stop-color="#1b5e20"/><stop offset=".55" stop-color="#2e7d32"/><stop offset="1" stop-color="#14451a"/></linearGradient></defs>'
+      +'<rect x="51" y="192" width="18" height="30" rx="3" fill="#6d4c41"/>'
+      +'<path d="M60 22 L100 86 L80 86 L112 140 L88 140 L118 196 L2 196 L32 140 L8 140 L40 86 L20 86 Z" fill="url(#v'+id+')"/>'
+      +'<path d="M28 92 Q60 112 92 92 M20 146 Q60 170 100 146" stroke="#ffd54a" stroke-width="3" fill="none" stroke-dasharray="2 5" stroke-linecap="round"/>'
+      +lum
+      +'<path class="etoile" d="M60 2 l6 13 14 1-11 9 4 14-13-8-13 8 4-14-11-9 14-1z" fill="#ffd54a"/>'
+      +'<rect x="8" y="204" width="26" height="18" rx="2" fill="#c62828"/><rect x="19" y="204" width="4" height="18" fill="#ffd54a"/>'
+      +'<rect x="86" y="206" width="24" height="16" rx="2" fill="#1565c0"/><rect x="96" y="206" width="4" height="16" fill="#fff"/>'
+      +'</svg>';
+  }
+  /* feston de sapin avec boules (SVG, se répète en largeur) */
+  function feston(){
+    var b='',col=['#e53935','#ffd54a','#1e88e5','#ffd54a'];
+    for(var i=0;i<4;i++){var x=25+i*50;b+='<line x1="'+x+'" y1="'+(i%2?20:22)+'" x2="'+x+'" y2="32" stroke="#bfa040" stroke-width="1"/><circle cx="'+x+'" cy="37" r="6" fill="'+col[i]+'"/><circle cx="'+(x-2)+'" cy="35" r="1.8" fill="#fff" opacity=".7"/>';}
+    return '<svg viewBox="0 0 200 46" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="aig" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 4 L4 0 M4 8 L8 4" stroke="#43a047" stroke-width="2"/></pattern></defs>'
+      +'<path d="M0 4 Q50 30 100 4 Q150 30 200 4" stroke="#1b5e20" stroke-width="10" fill="none" stroke-linecap="round"/>'
+      +'<path d="M0 4 Q50 30 100 4 Q150 30 200 4" stroke="url(#aig)" stroke-width="10" fill="none"/>'
+      +'<path d="M0 4 Q50 30 100 4 Q150 30 200 4" stroke="#c62828" stroke-width="2" fill="none" stroke-dasharray="6 8"/>'+b+'</svg>';
+  }
+  function poseFeston(el,haut){if(!el)return;if(getComputedStyle(el).position==='static')el.style.position='relative';
+    var f=document.createElement('div');f.className='fete-feston';f.style.top=(haut||0)+'px';
+    var w=el.clientWidth||innerWidth,n=Math.max(2,Math.round(w/260)),h='';for(var i=0;i<n;i++)h+='<div style="flex:1">'+feston()+'</div>';
+    f.style.display='flex';f.innerHTML=h;el.appendChild(f);}
+
+  if(noel){
+    var hero=$('#top');
+    if(hero){poseFeston(hero,0);
+      var g=document.createElement('div');g.className='fete-sapin g';g.innerHTML=sapin('a');hero.appendChild(g);
+      var d=document.createElement('div');d.className='fete-sapin d';d.innerHTML=sapin('b');hero.appendChild(d);}
+    var v=$('#voeux');
+    if(v){poseFeston(v,0);var s=document.createElement('div');s.className='fete-sapin';s.innerHTML=sapin('c');v.appendChild(s);}
+    var tg=$('#voeux .tagf');if(tg){var mini='';for(var q=0;q<3;q++)mini+='<svg width="16" height="22" viewBox="0 0 120 230" aria-hidden="true"><path d="M60 22 L100 86 L80 86 L112 140 L88 140 L118 196 L2 196 L32 140 L8 140 L40 86 L20 86 Z" fill="#43a047"/><circle cx="60" cy="110" r="9" fill="#ff3b30"/><circle cx="40" cy="160" r="9" fill="#ffd54a"/><circle cx="84" cy="156" r="9" fill="#4fc3f7"/><path d="M60 2 l6 13 14 1-11 9 4 14-13-8-13 8 4-14-11-9 14-1z" fill="#ffd54a"/></svg>';tg.insertAdjacentHTML('beforeend','<span class="fete-tagsapins">'+mini+'</span>')}
+    poseFeston($('#promotions'),0);poseFeston($('#contact'),0);
+    var rp=$('.fete-ruban p');if(rp)rp.insertAdjacentHTML('afterbegin','<span class="fete-mini-sapins" aria-hidden="true"><svg width="14" height="18" viewBox="0 0 120 230"><path d="M60 22 L100 86 L80 86 L112 140 L88 140 L118 196 L2 196 L32 140 L8 140 L40 86 L20 86 Z" fill="#43a047"/><path d="M60 2 l6 13 14 1-11 9 4 14-13-8-13 8 4-14-11-9 14-1z" fill="#ffd54a"/></svg></span>');
+  }
+
+  /* feu d'artifice à l'ouverture (une fois par visite) */
+  if(reduit)return;
+  var vu=false;try{vu=sessionStorage.getItem('fete-feu')==='1'}catch(e){}
+  if(vu&&!/[?&]fete=/.test(location.search))return;
+  try{sessionStorage.setItem('fete-feu','1')}catch(e){}
+  var an=(new Date().getMonth()===11)?new Date().getFullYear()+1:new Date().getFullYear();
+  var voile=document.createElement('div');voile.className='fete-voile';document.body.appendChild(voile);
+  var msg=document.createElement('div');msg.className='fete-feu-msg';msg.innerHTML=(noel?'Joyeux Noël !':'Bonne année '+an+' !')+'<small>'+(noel?'Toute l’équipe Rapide BTP vous souhaite de bonnes fêtes':'Meilleurs vœux de toute l’équipe Rapide BTP')+'</small>';document.body.appendChild(msg);
+  var cv=document.createElement('canvas');cv.id='fete-feu';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);
+  var cx=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1),W,H;
+  function sz(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}sz();
+  var cols=['#ffd54a','#ff5252','#69f0ae','#40c4ff','#ffffff','#ff9100','#e040fb'];
+  var fus=[],eti=[],t0=performance.now(),DUREE=4800,lance=0;
+  function fusee(){fus.push({x:W*(.15+Math.random()*.7),y:H,vy:-(H*.0115+Math.random()*H*.004),cible:H*(.15+Math.random()*.3),c:cols[Math.floor(Math.random()*cols.length)]})}
+  function eclate(f){var n=60+Math.floor(Math.random()*30),c2=cols[Math.floor(Math.random()*cols.length)];
+    for(var i=0;i<n;i++){var a=Math.PI*2*i/n,v=2+Math.random()*3.2;eti.push({x:f.x,y:f.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,v:1,c:i%3?f.c:c2})}}
+  function f(now){var t=now-t0;cx.globalCompositeOperation='destination-out';cx.fillStyle='rgba(0,0,0,.22)';cx.fillRect(0,0,W,H);cx.globalCompositeOperation='lighter';
+    if(t<DUREE-1300&&now-lance>280){fusee();if(Math.random()<.5)fusee();lance=now}
+    for(var i=fus.length-1;i>=0;i--){var p=fus[i];p.y+=p.vy;cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,2.4,0,6.283);cx.fill();if(p.y<=p.cible){eclate(p);fus.splice(i,1)}}
+    for(var j=eti.length-1;j>=0;j--){var e=eti[j];e.vx*=.985;e.vy=e.vy*.985+.045;e.x+=e.vx;e.y+=e.vy;e.v-=.012;
+      if(e.v<=0){eti.splice(j,1);continue}cx.globalAlpha=e.v;cx.fillStyle=e.c;cx.beginPath();cx.arc(e.x,e.y,1.8,0,6.283);cx.fill()}
+    cx.globalAlpha=1;
+    if(t>DUREE){cv.style.opacity='0';voile.style.opacity='0';setTimeout(function(){cv.remove();voile.remove();msg.remove()},1300);return}
+    requestAnimationFrame(f)}
+  requestAnimationFrame(f);
+})();

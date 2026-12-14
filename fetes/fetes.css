@@ -80,3 +80,38 @@
 .fete-pop .later{background:none;border:0;color:#6b7177;font:600 14px Inter,sans-serif;margin-top:10px;cursor:pointer;min-height:40px}
 
 @media(prefers-reduced-motion:reduce){#fete-ciel{display:none}.fete-guirlande span{animation:none;opacity:1}}
+
+/* ===== Magie de Noël : sapins, guirlandes, feu d'artifice ===== */
+#fete-feu{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:130;transition:opacity 1.2s}
+.fete-voile{position:fixed;inset:0;pointer-events:none;z-index:129;background:radial-gradient(ellipse at center,rgb(10 8 30/.55),rgb(5 4 15/.75));transition:opacity 1.2s}
+.fete-feu-msg{position:fixed;left:50%;top:38%;translate:-50% -50%;z-index:131;pointer-events:none;text-align:center;color:#fff;font:900 clamp(30px,6vw,64px)/1.05 Poppins,sans-serif;text-shadow:0 0 18px rgb(255 213 74/.9),0 4px 20px rgb(0 0 0/.6);opacity:0;animation:fete-msg 4.6s ease-out forwards}
+.fete-feu-msg small{display:block;font:700 clamp(15px,2.2vw,22px) Inter,sans-serif;color:#ffe9a8;margin-top:10px;text-shadow:0 2px 10px rgb(0 0 0/.7)}
+@keyframes fete-msg{0%{opacity:0;transform:scale(.8)}15%{opacity:1;transform:scale(1.04)}25%{transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+
+.fete-feston{position:absolute;left:0;right:0;height:46px;pointer-events:none;z-index:4;overflow:visible}
+.fete-feston svg{display:block;width:100%;height:46px}
+.fete-sapin{position:absolute;bottom:0;z-index:3;pointer-events:none;filter:drop-shadow(0 10px 18px rgb(0 0 0/.45))}
+.fete-sapin svg{display:block;width:100%;height:auto}
+.fete-sapin .lum{animation:fete-luciole 1.4s ease-in-out infinite alternate}
+.fete-sapin .etoile{transform-box:fill-box;transform-origin:center;animation:fete-etoile 2.4s ease-in-out infinite}
+@keyframes fete-luciole{from{opacity:.25}to{opacity:1}}
+@keyframes fete-etoile{0%,100%{transform:scale(1) rotate(0);filter:drop-shadow(0 0 4px #ffd54a)}50%{transform:scale(1.15) rotate(8deg);filter:drop-shadow(0 0 12px #ffd54a)}}
+#top .fete-sapin.g{left:0;width:min(170px,16vw)}
+#top .fete-sapin.d{right:0;width:min(130px,12vw)}
+.fete-voeux .fete-sapin{width:150px;right:2%;opacity:.95}
+@media(max-width:1000px){#top .fete-sapin.d{display:none}#top .fete-sapin.g{width:90px;left:-6px}}
+@media(max-width:860px){.fete-voeux .fete-sapin{display:none}}
+.fete-mini-sapins{display:inline-flex;gap:4px;margin-right:6px}
+@media(prefers-reduced-motion:reduce){#fete-feu,.fete-voile,.fete-feu-msg{display:none}.fete-sapin .lum,.fete-sapin .etoile{animation:none}}
+/* placement sans chevauchement */
+#top .fete-sapin.g{display:none}
+@media(min-width:1600px){#top .fete-sapin.g{display:block;width:150px;left:12px}}
+@media(max-width:1000px){#top .fete-sapin.g{display:none}}
+.fete-voeux .fete-sapin{display:none}
+@media(min-width:1520px){.fete-voeux .fete-sapin{display:block;width:120px;right:10px}}
+.fete-on.fete-noel #top .wrap{padding-top:44px}
+.fete-on.fete-noel .fete-voeux{padding-top:84px}
+.fete-on.fete-noel #promotions,.fete-on.fete-noel #contact{padding-top:calc(var(--pt,56px) + 34px)}
+.fete-tagsapins{display:inline-flex;gap:3px;margin-left:8px;vertical-align:middle}
+@media(max-width:600px){.fete-on.fete-noel #top .wrap{padding-top:40px}.fete-feston,.fete-feston svg{height:36px}}
+@media(min-width:1001px){.fete-on.fete-noel #top{height:auto;min-height:min(80vh,680px)}.fete-on.fete-noel #top .wrap{padding-bottom:56px;min-height:min(80vh,680px)}}
