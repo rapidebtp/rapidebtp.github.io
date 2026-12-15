@@ -831,7 +831,7 @@ html.cmd-open{overflow:hidden}
 <!-- Compteur de visites GoatCounter (gratuit, sans cookies) -->
 <script data-goatcounter="https://rapidebtp.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
-fetch('https://rapidebtp.goatcounter.com/counter/TOTAL.json')
+fetch('https://rapidebtp.goatcounter.com/counter/%2F.json')
   .then(r=>r.ok?r.json():Promise.reject())
   .then(d=>{if(!d||!d.count||!+d.count.replace(/\D/g,''))return;document.getElementById('nbvis').textContent=d.count.replace(/[,\s]/g,' ');document.getElementById('visites').hidden=false;})
   .catch(()=>{});
