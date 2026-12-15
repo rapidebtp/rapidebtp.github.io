@@ -825,9 +825,17 @@ html.cmd-open{overflow:hidden}
 <footer>
   <div class="wrap">
     <a class="logo" href="#top"><span class="lbadge"><img src="images/embleme-sombre-120.png" srcset="images/embleme-sombre-120.png 1x, images/embleme-sombre-180.png 1.5x" alt="Logo Rapide BTP" width="70" height="46"></span><span class="lword"><img src="images/mot-sombre-96.png" srcset="images/mot-sombre-96.png 1x, images/mot-sombre-144.png 1.5x" alt="" width="173" height="40"></span><span class="sr">Rapide BTP – Bien construire dans les délais</span></a>
-    <span>© <span id="yr"></span> RAPIDE BTP SARL · Bureau d’études et de conception de bâtiments · <a class="fmap" href="https://www.google.com/maps/search/?api=1&amp;query=Cocody+Riviera+Jardin%2C+Abidjan" target="_blank" rel="noopener">Cocody Riviera Jardin</a> · <a class="fmap" href="https://g.page/r/CVh6GhwoapRgEBM" target="_blank" rel="noopener">Bingerville (Google Maps)</a></span>
+    <span>© <span id="yr"></span> RAPIDE BTP SARL · Bureau d’études et de conception de bâtiments · <a class="fmap" href="https://www.google.com/maps/search/?api=1&amp;query=Cocody+Riviera+Jardin%2C+Abidjan" target="_blank" rel="noopener">Cocody Riviera Jardin</a> · <a class="fmap" href="https://g.page/r/CVh6GhwoapRgEBM" target="_blank" rel="noopener">Bingerville (Google Maps)</a><span id="visites" hidden> · <i class="fa-solid fa-eye"></i> <b id="nbvis"></b> visites</span></span>
   </div>
 </footer>
+<!-- Compteur de visites GoatCounter (gratuit, sans cookies) -->
+<script data-goatcounter="https://rapidebtp.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+fetch('https://rapidebtp.goatcounter.com/counter/TOTAL.json')
+  .then(r=>r.ok?r.json():Promise.reject())
+  .then(d=>{if(!d||!d.count||!+d.count.replace(/\D/g,''))return;document.getElementById('nbvis').textContent=d.count.replace(/[,\s]/g,' ');document.getElementById('visites').hidden=false;})
+  .catch(()=>{});
+</script>
 
 <div class="dock" role="group" aria-label="Commander">
   <button class="btn b-plan cmd-btn" type="button" data-cmd="plan"><i class="fa-solid fa-compass-drafting"></i><span>Commander <span class="nb">mes plans</span></span></button>
