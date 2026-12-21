@@ -799,7 +799,7 @@ html.cmd-open{overflow:hidden}
     <div class="fcta rv">
       <p>Un projet de terrain, un doute sur un document ?<small>Envoyez-nous une photo des papiers : un expert du foncier vous répond.</small></p>
       <div class="acts">
-        <a class="btn b-wa" href="https://wa.me/2250703785525?text=Bonjour%20Rapide%20BTP%2C%20j%E2%80%99ai%20une%20question%20sur%20un%20terrain%20%28achat%2C%20documents%2C%20ACD%29." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i>Parler à un expert du foncier</a>
+        <button class="btn b-wa" type="button" data-cmd="foncier"><i class="fa-brands fa-whatsapp"></i>Parler à un expert du foncier</button>
         <a class="btn b-ye" href="#article"><i class="fa-solid fa-newspaper"></i>Lire notre tribune</a>
       </div>
     </div>
@@ -1121,6 +1121,11 @@ const CMD={
   {t:'choix',n:'Standing',q:'Quel standing ?',o:STANDING},
   {t:'choix',n:'Délai d’exécution',q:'En combien de temps voulez-vous construire ?',o:['Moins de 6 mois','6 à 9 mois','9 à 12 mois','Plus de 12 mois','À conseiller']},
   LIEU,...FIN]},
+ foncier:{titre:'Parler à un expert du foncier',intro:'Achat de terrain, documents, ACD, géomètre, lotissement : dites-nous en quelques clics.',mot:'FONCIER – Bonjour Rapide BTP, j’ai une demande sur le foncier.',fin:'Merci de me dire comment vous pouvez m’accompagner.',bouton:'Envoyer ma demande',pret:'Votre demande est prête',suite:'Envoyez aussi, dans la même conversation, une photo des documents du terrain. Un expert du foncier étudie votre dossier et vous répond.',champs:[
+  {t:'choix',n:'Besoin',q:'De quoi avez-vous besoin ?',o:['Acheter un terrain en sécurité','Faire vérifier des documents','Faire ma demande d’ACD','Un dossier technique (levé, bornage…)','Un géomètre ou un urbaniste','Un projet de lotissement','Autre demande']},
+  {t:'multi',n:'Documents du terrain',q:'Quels documents avez-vous ?',h:'Plusieurs réponses possibles.',o:['Attestation villageoise','Lettre d’attribution','Certificat foncier','ACD','Titre foncier','Aucun pour l’instant','Je ne sais pas']},
+  {t:'choix',n:'Superficie',q:'Quelle est la superficie du terrain ?',o:['Moins de 500 m²','500 à 1 000 m²','1 000 m² à 1 hectare','Plus d’un hectare','Je ne sais pas encore']},
+  LIEU,{t:'texte',n:'Précisions',q:'Précisions (facultatif)',ph:'Ex. : prix demandé, nom du lotissement, votre question…'},FIN[1]]},
  rdv:{titre:'Prendre rendez-vous',intro:'Avec le chef projet développement immobilier et BTP de Rapide BTP.',mot:'RDV – Bonjour Rapide BTP, je souhaite un rendez-vous avec le chef projet développement immobilier et BTP.',fin:'Merci de me confirmer ce rendez-vous.',bouton:'Demander mon rendez-vous',pret:'Votre demande est prête',suite:'Nous vous confirmons le jour et l’heure dans la conversation.',champs:[
   {t:'choix',n:'Motif',q:'De quoi voulez-vous parler ?',o:['Un nouveau projet','Mes plans','Mon devis','Un chantier ou un suivi','Autre sujet']},
   {t:'choix',n:'Lieu de l’échange',q:'Où voulez-vous échanger ?',o:['Au bureau, Cocody Riviera Jardin','Sur mon terrain','Par téléphone','En vidéo sur WhatsApp']},
@@ -1169,14 +1174,14 @@ box.addEventListener('submit',e=>{e.preventDefault();
  m.forEach(f=>f.classList.add('bad'));
  if(m.length){box.querySelector('.cf-body').scrollTo({top:m[0].offsetTop,behavior:'smooth'});m[0].querySelector('input')?.focus({preventScroll:true});return}
  const u=wa(message());envoyer(u);fini(u)});
-box.addEventListener('input',e=>{const t=e.target;if(t.type==='checkbox'&&t.name!=='nsp'&&t.checked){const seul=t.value==='Aucun voisin';box.querySelectorAll(`[name=${t.name}]`).forEach(x=>{if(x!==t&&(seul||x.value==='Aucun voisin'))x.checked=false})}maj()});
+box.addEventListener('input',e=>{const t=e.target;if(t.type==='checkbox'&&t.name!=='nsp'&&t.checked){const SEULS=['Aucun voisin','Aucun pour l’instant','Je ne sais pas'],seul=SEULS.includes(t.value);box.querySelectorAll(`[name=${t.name}]`).forEach(x=>{if(x!==t&&(seul||SEULS.includes(x.value)))x.checked=false})}maj()});
 box.addEventListener('click',e=>{if(e.target.closest('[data-fermer]'))box.close();
  const r=e.target.closest('[data-ret]');if(r){files.splice(+r.dataset.ret,1);listeF()}
  if(e.target.closest('[data-part]'))navigator.share({files}).catch(()=>{})});
 box.addEventListener('close',()=>{box.classList.remove('on');document.documentElement.classList.remove('cmd-open')});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cmd]');if(b)ouvrir(b.dataset.cmd)});
-/* liens directs à partager : /#commander-plans, /#commander-devis et /#rendez-vous */
-const lien=()=>{const k={'#commander-plans':'plan','#commander-devis':'devis','#rendez-vous':'rdv'}[location.hash];if(k)ouvrir(k)};addEventListener('hashchange',lien);lien();}
+/* liens directs à partager : /#commander-plans, /#commander-devis, /#rendez-vous et /#expert-foncier */
+const lien=()=>{const k={'#commander-plans':'plan','#commander-devis':'devis','#rendez-vous':'rdv','#expert-foncier':'foncier'}[location.hash];if(k)ouvrir(k)};addEventListener('hashchange',lien);lien();}
 
 /* luminosité : auto (téléphone + heure), clair, sombre */
 {const K='rbtp-theme',root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)'),b=$('#thm');
