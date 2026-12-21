@@ -41,7 +41,7 @@ document.documentElement.setAttribute('data-theme',t());})();</script>
 --sl:#1c1c1c;--sl2:#2c2c2c;--ye:#f5a800;--ye2:#ffbe2e;--wa:#25d366}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Poppins,Inter,sans-serif;line-height:1.05;margin:0 0 .5em}
 h1{font-size:clamp(40px,7vw,88px);font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
@@ -579,9 +579,13 @@ html.cmd-open{overflow:hidden}
 
 /* tribune foncier : bande article */
 .trib{padding:0;background:light-dark(#fff8e6,#1d2329);border-top:4px solid var(--ye);border-bottom:4px solid var(--ye);overflow:hidden}
-.ticker{background:var(--sl);color:#fff;overflow:hidden;white-space:nowrap;font:700 14px Poppins,sans-serif;letter-spacing:.3px}
-.ticker .run{display:inline-flex;gap:0;padding:10px 0;animation:tick 38s linear infinite}
-.ticker span{padding:0 22px;display:inline-flex;align-items:center;gap:10px}
+.ticker{background:var(--sl);color:#fff;overflow:hidden;white-space:nowrap;font:600 14px Poppins,sans-serif;letter-spacing:.2px;border-top:2px solid var(--ye)}
+.ticker .run{display:inline-flex;align-items:center;padding:8px 0;animation:tick var(--dur,90s) linear infinite;will-change:transform}
+.ticker:hover .run,.ticker:focus-within .run{animation-play-state:paused}
+.ticker a,.ticker .dup{display:inline-flex;align-items:center}
+.ticker a{padding:0 34px;gap:10px;color:#fff;text-decoration:none;position:relative}
+.ticker a::after{content:"";position:absolute;right:-3px;width:6px;height:6px;border-radius:50%;background:var(--ye)}
+.ticker a:hover{color:var(--ye)}
 .ticker i{color:var(--ye)}
 .ticker b{color:var(--ye)}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -605,7 +609,7 @@ html.cmd-open{overflow:hidden}
 :root[data-theme=dark] .b-dk{background:#fff;color:#1b2329}
 .trib .pts{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:6px;font-size:15px}
 .trib .pts li{display:flex;gap:10px;align-items:flex-start}.trib .pts i{color:var(--ye);margin-top:4px}
-@media(max-width:600px){.trib .chap{font-size:15px}.trib .acts .btn{flex:1 1 100%;justify-content:center}.ticker{font-size:13px}}
+@media(max-width:600px){.trib .chap{font-size:15px}.trib .acts .btn{flex:1 1 100%;justify-content:center}.ticker{font-size:13px}.ticker .run{padding:6px 0}}
 
 /* foncier */
 .fonc{background:light-dark(#ebe7df,#11161a)}
@@ -650,6 +654,7 @@ html.cmd-open{overflow:hidden}
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
     <a class="btn b-ye cta-h" id="ctah" href="#devis" aria-label="Demander un devis" title="Demander un devis"><i class="fa-solid fa-calculator"></i><span>Demander un devis</span></a>
   </div>
+  <div class="ticker" id="ticker" aria-label="À la une : tribune et services fonciers"><div class="run"><a href="#article"><i class="fa-solid fa-newspaper"></i><b>Nouveau</b> Tribune d’Ephraïm OTTRO dans MAG IMMO CI</a><a href="#article"><i class="fa-solid fa-scale-balanced"></i>Préfinancement foncier : la confiance ne suffit plus</a><a href="#article"><i class="fa-solid fa-book-open"></i>Lisez et téléchargez l’article gratuitement</a><a href="#foncier"><i class="fa-solid fa-map-location-dot"></i>Achat de terrain · ACD · vérification de documents · géomètres et urbanistes</a><a href="#foncier"><i class="fa-solid fa-file-circle-check"></i>Faites vérifier vos papiers de terrain avant de payer</a><span class="dup" aria-hidden="true"><a href="#article"><i class="fa-solid fa-newspaper"></i><b>Nouveau</b> Tribune d’Ephraïm OTTRO dans MAG IMMO CI</a><a href="#article"><i class="fa-solid fa-scale-balanced"></i>Préfinancement foncier : la confiance ne suffit plus</a><a href="#article"><i class="fa-solid fa-book-open"></i>Lisez et téléchargez l’article gratuitement</a><a href="#foncier"><i class="fa-solid fa-map-location-dot"></i>Achat de terrain · ACD · vérification de documents · géomètres et urbanistes</a><a href="#foncier"><i class="fa-solid fa-file-circle-check"></i>Faites vérifier vos papiers de terrain avant de payer</a></span></div></div>
 </header>
 
 <section class="hero" id="top" style="padding:0">
@@ -700,9 +705,8 @@ html.cmd-open{overflow:hidden}
 </section>
 
 <section class="trib" id="article" aria-label="Tribune sur le foncier">
-  <div class="ticker" aria-hidden="true"><div class="run"><span><i class="fa-solid fa-newspaper"></i><b>Nouveau</b> Tribune d’Ephraïm OTTRO dans MAG IMMO CI</span><span><i class="fa-solid fa-scale-balanced"></i>Préfinancement foncier : la confiance ne suffit plus</span><span><i class="fa-solid fa-book-open"></i>Lisez et téléchargez l’article gratuitement</span><span><i class="fa-solid fa-map-location-dot"></i>Achat de terrain · ACD · vérification de documents · géomètres et urbanistes</span><span><i class="fa-solid fa-newspaper"></i><b>Nouveau</b> Tribune d’Ephraïm OTTRO dans MAG IMMO CI</span><span><i class="fa-solid fa-scale-balanced"></i>Préfinancement foncier : la confiance ne suffit plus</span><span><i class="fa-solid fa-book-open"></i>Lisez et téléchargez l’article gratuitement</span><span><i class="fa-solid fa-map-location-dot"></i>Achat de terrain · ACD · vérification de documents · géomètres et urbanistes</span></div></div>
   <div class="wrap">
-    <a class="tcov rv" href="docs/tribune-prefinancement-foncier-ephraim-ottro.pdf" target="_blank" rel="noopener" aria-label="Lire l’article en ligne"><img src="images/tribune-couverture.jpg" srcset="images/tribune-couverture-420.jpg 420w, images/tribune-couverture.jpg 800w" sizes="(max-width:860px) 80vw, 380px" width="800" height="1000" alt="Couverture : Préfinancement foncier, la confiance ne suffit plus – par Ephraïm OTTRO, chef projet développement immobilier et BTP" loading="lazy"><span class="pdf">PDF · 6 pages</span></a>
+    <a class="tcov rv" href="docs/tribune-prefinancement-foncier-ephraim-ottro.pdf" target="_blank" rel="noopener" aria-label="Lire l’article en ligne"><img src="images/tribune-couverture.jpg" srcset="images/tribune-couverture-420.jpg 420w, images/tribune-couverture.jpg 800w" sizes="(max-width:860px) 80vw, 380px" width="800" height="1000" alt="Couverture : un lotissement vu du ciel – Préfinancement foncier, la confiance ne suffit plus, par Ephraïm OTTRO, chef projet développement immobilier et BTP" loading="lazy"><span class="pdf">PDF · 6 pages</span></a>
     <div class="rv">
       <span class="kick"><i class="fa-solid fa-pen-nib"></i>Tribune · MAG IMMO CI</span>
       <h2>Préfinancement foncier : <span>la confiance ne suffit plus</span></h2>
@@ -1190,6 +1194,7 @@ const secs=Object.keys(map).map(id=>document.getElementById(id)).filter(Boolean)
 const upd=()=>{tick=0;const y=innerHeight*.35;let id='top';for(const el of secs){if(el.getBoundingClientRect().top<=y)id=el.id}
  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)id='contact';if(id!==cur){cur=id;setOn(id)}};
 addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd();}
+{const t=document.querySelector('#ticker .run');if(t){const set=()=>{const w=t.scrollWidth/2;t.style.setProperty('--dur',Math.max(50,w/38)+'s')};set();document.fonts&&document.fonts.ready.then(set);addEventListener('resize',set)}}
 fixImgs();calc();
 {const b=$('#boss');const ok=()=>b.closest('.hero').classList.add('has-boss');if(b.complete&&b.naturalWidth)ok();else if(b.complete)b.remove();else{b.addEventListener('load',ok);b.addEventListener('error',()=>b.remove())}}
 }
