@@ -61,7 +61,7 @@
     s.innerHTML='<div class="wrap grid"><div>'
       +'<div class="tagf"><i class="fa-solid '+(noel?'fa-gift':'fa-champagne-glasses')+'"></i>Les vœux de Rapide BTP</div>'
       +'<h2>'+titre+'</h2><p class="msg">'+msg+'</p>'
-      +'<div class="sig"><img src="images/ephraim-portrait.jpg" alt=""><div><b>Ephraïm OTTRO</b><small>Directeur technique · Rapide BTP</small></div></div>'
+      +'<div class="sig"><img src="images/ephraim-portrait.jpg" alt=""><div><b>Ephraïm OTTRO</b><small>Chef projet développement immobilier et BTP · Rapide BTP</small></div></div>'
       +'</div><div class="fete-carte">'
       +'<h3><i class="fa-solid fa-list-check"></i> Mes résolutions '+an+'</h3>'
       +'<ul class="fete-reso"><li><i></i><s>Faire du sport</s></li><li><i></i><s>Moins de téléphone</s></li><li><i></i><s>Manger sain</s></li><li class="ok"><i class="fa-solid fa-check"></i>Construire, enfin !</li></ul>'
