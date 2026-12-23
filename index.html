@@ -1352,7 +1352,7 @@ $('#devis-gros-oeuvre').addEventListener('input',maj);$('#devis-gros-oeuvre').ad
 $('#devis-gros-oeuvre').addEventListener('click',ev=>{const b=ev.target.closest('.del');if(b){b.closest('tr').remove();maj()}});
 $('#dgo-add-p').onclick=()=>{rowP('',"","",0);maj();tb.lastElementChild.querySelector('input').focus()};
 $('#dgo-add-o').onclick=()=>{rowO('fenetre',"","",1);maj()};
-const SERVEUR='',TEST=new URLSearchParams(location.search).get('test');
+const SERVEUR='https://rapidebtp-devis.rapidebtp.workers.dev',TEST=new URLSearchParams(location.search).get('test');
 if(TEST){$('#dgo-soon').textContent='Mode test : le devis est envoyé gratuitement par e-mail, sans paiement.';}
 const envoyerServeur=async(x,nom,tel)=>{const ok=$('#dgo-ok'),er=$('#dgo-err'),bt=$('#dgo-go');ok.style.display=er.style.display='none';
  if(!SERVEUR){er.textContent='Le serveur d’envoi n’est pas encore en service.';er.style.display='block';return}
