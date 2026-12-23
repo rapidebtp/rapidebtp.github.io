@@ -1,10 +1,11 @@
 /* RAPIDE BTP – estimation rapide du gros œuvre (fourchette indicative ±5 %). Le devis détaillé est établi séparément. */
 (function (g) {
   'use strict';
-  var C = {villaR:[30575,84471,4481,1372,24149,-11348,13049,615544],villaC:[23730,63963,4142,-25,22802,-8832,10013,478149],
-           duplexR:[61780,157183,-98,490,26595,-11277,13214,2146758],duplexC:[45649,116557,390,50,20136,-8336,9801,1585750]};
-  var PRIX = {villa: 30000, duplex: 50000}, K = 1.25;
-  function estimation(type, pieces, realise, ouvertures) {
+  var C = {villaR:[32063,84339,7720,2967,27237,-10773,12593,1333428],villaC:[24979,64285,7524,2645,23482,-8192,9399,1164416],
+           duplexR:[64467,156190,-3581,-683,56043,-10997,12730,3122546],duplexC:[48297,116048,-3573,-938,47086,-7815,9673,2539410]};
+  var PRIX = {villa: 30000, duplex: 50000}, ETUDES = {villa: 500000, duplex: 1000000}, K = 1.25;
+  function estimation(type, pieces, realise, ouvertures, options) {
+    var etudes = !(options && options.etudes === false);
     var niv = [0, 0], peri = 0, np = 0;
     pieces.forEach(function (p) { var L = +p.longueur, l = +p.largeur; if (!(L > 0 && l > 0)) return; np++;
       var n = type === 'duplex' && +p.niveau === 1 ? 1 : 0; niv[n] += L * l; if (!n) peri += 2 * (L + l); });
@@ -15,9 +16,10 @@
     var so = 0, lo = 0; ov.forEach(function (o) { so += o.largeur * o.hauteur * o.nombre; lo += (+o.largeur + .4) * o.nombre; });
     var c = C[type + (realise ? 'R' : 'C')], f = [E, W, Pext, Math.sqrt(E), np, so, lo, 1], t = 0;
     for (var i = 0; i < 8; i++) t += f[i] * c[i];
+    if (etudes) t += ETUDES[type];
     var r = function (x) { return Math.round(x / 10000) * 10000; };
     return {surfacePieces: Math.round(sp * 100) / 100, surfaceConstruite: Math.round(sp * K * 100) / 100, total: t,
-            min: r(t * .95), max: r(t * 1.05), prixDevis: PRIX[type]};
+            min: r(t * .95), max: r(t * 1.05), prixDevis: PRIX[type], etudes: etudes ? ETUDES[type] : 0};
   }
   g.RapideDevis = {estimation: estimation};
 })(this);
