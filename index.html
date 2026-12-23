@@ -630,6 +630,47 @@ html.cmd-open{overflow:hidden}
 .fcta p{margin:0;font:700 19px Poppins,sans-serif;max-width:46ch}.fcta p small{display:block;font:500 14px Inter,sans-serif;color:#c3cfd7;margin-top:4px}
 .fcta .acts{display:flex;flex-wrap:wrap;gap:12px}
 @media(max-width:600px){.fcard{padding:20px}.fcta{padding:22px 18px}.fcta .acts .btn{flex:1 1 100%;justify-content:center}}
+
+/* devis gros œuvre instantané */
+.dgo{background:light-dark(#f7f4ee,#14191d)}
+.dgo .head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:end}
+@media(max-width:900px){.dgo .head{grid-template-columns:1fr}}
+.dgo .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:26px;margin-top:30px;align-items:start}
+@media(max-width:980px){.dgo .grid{grid-template-columns:1fr}}
+.dgo .card{background:var(--card);border-radius:14px;padding:24px;box-shadow:0 8px 26px rgb(0 0 0/.07)}
+.dgo h3{font-size:17px;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.dgo h3 span{width:28px;height:28px;border-radius:50%;background:var(--ye);color:#1b2329;display:grid;place-items:center;font-size:14px;flex:none}
+.dgo .step{margin-bottom:24px}
+.dgo .seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dgo .seg label{display:block;cursor:pointer}
+.dgo .seg input{position:absolute;opacity:0}
+.dgo .seg .opt{border:2px solid var(--line);border-radius:12px;padding:14px;display:block;transition:.2s;height:100%}
+.dgo .seg .opt b{display:block;font:700 15px Poppins,sans-serif}.dgo .seg .opt small{color:var(--soft);font-size:13px}
+.dgo .seg input:checked+.opt{border-color:var(--ye);background:light-dark(#fff6df,#2a2a1c)}
+.dgo .seg input:focus-visible+.opt{outline:3px solid var(--ye)}
+.dgo table{width:100%;border-collapse:collapse;font-size:14px}
+.dgo th{text-align:left;font:600 12px Inter;color:var(--soft);padding:4px 4px 6px}
+.dgo td{padding:3px 4px}
+.dgo td input,.dgo td select{width:100%;min-height:40px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg);color:var(--ink);font:500 14px Inter}
+.dgo td.n input{text-align:right}
+#dgo-ouv td:first-child{min-width:112px}#dgo-pieces td:first-child{min-width:120px}
+.dgo .del{width:34px;height:34px;border:0;border-radius:8px;background:transparent;color:var(--soft);cursor:pointer;font-size:18px}
+.dgo .del:hover{background:var(--bg);color:#c62828}
+.dgo .add{margin-top:8px;border:2px dashed var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:9px 14px;font:600 14px Inter;cursor:pointer}
+.dgo .add:hover{border-color:var(--ye)}
+.dgo .hint{font-size:13px;color:var(--soft);margin:6px 0 0}
+.dgo .res{position:sticky;top:130px;background:var(--sl);color:#fff;border-radius:16px;padding:26px}
+.dgo .res .lbl{font:600 12px Inter;letter-spacing:2px;text-transform:uppercase;color:#c3cfd7}
+.dgo .res .big{font:800 clamp(24px,3vw,32px)/1.15 Poppins,sans-serif;color:var(--ye);margin:6px 0 4px}
+.dgo .res .kv{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:7px 0;border-bottom:1px solid rgb(255 255 255/.1)}
+.dgo .res .kv b{color:#fff}
+.dgo .res ul{margin:12px 0 0;padding-left:18px;font-size:13px;color:#c3cfd7}
+.dgo .res .btn{width:100%;justify-content:center;margin-top:16px}
+.dgo .res .soon{font-size:12.5px;color:#c3cfd7;margin-top:10px;text-align:center}
+.dgo .coord{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.dgo .coord input{width:100%;min-height:42px;border:0;border-radius:8px;padding:8px 10px;font:500 14px Inter}
+.dgo .coord .full{grid-column:1/-1}
+@media(max-width:600px){.dgo .card{padding:16px}.dgo th:nth-child(1){width:34%}.dgo td input,.dgo td select{font-size:13px;padding:5px}.dgo .res{position:static}}
 </style>
 <link rel="stylesheet" href="fetes/fetes.css">
 <script src="fetes/fetes.js" defer></script>
@@ -845,6 +886,54 @@ html.cmd-open{overflow:hidden}
       <a class="btn b-wa" id="sendwa" href="#" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i>Recevoir le devis détaillé sur WhatsApp</a>
       <p class="note">Montant indicatif, hors terrain et hors options (chiffrées par le technicien). Répartition par poste et durée données à titre indicatif. Le prix final dépend du sol, de l'accès au chantier et des matériaux. <span id="plannote"></span></p>
     </aside>
+  </div>
+</section>
+
+<section class="dgo" id="devis-gros-oeuvre">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="tag rv">Nouveau · Devis instantané</div><h2 class="rv">Votre devis gros œuvre <span class="y">en 2 minutes</span></h2></div>
+      <p class="lead rv" style="margin:0">Indiquez vos pièces, vos portes et vos fenêtres : le prix s’affiche aussitôt. Recevez ensuite le devis détaillé ligne par ligne, en PDF.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="step"><h3><span>1</span>Type de maison</h3>
+          <div class="seg" id="dgo-type">
+            <label><input type="radio" name="dgotype" value="villa" checked><span class="opt"><b>Villa basse</b><small>Plain-pied, toiture bac alu</small></span></label>
+            <label><input type="radio" name="dgotype" value="duplex"><span class="opt"><b>Duplex R+1</b><small>Dalle, escalier, étage</small></span></label>
+          </div></div>
+        <div class="step"><h3><span>2</span>Vos pièces (longueur × largeur)</h3>
+          <table><thead><tr><th>Pièce</th><th>Longueur (m)</th><th>Largeur (m)</th><th class="niv">Niveau</th><th></th></tr></thead><tbody id="dgo-pieces"></tbody></table>
+          <button type="button" class="add" id="dgo-add-p"><i class="fa-solid fa-plus"></i> Ajouter une pièce</button>
+          <p class="hint">Mesures intérieures des pièces. Les murs et les couloirs sont ajoutés automatiquement.</p></div>
+        <div class="step"><h3><span>3</span>Portes et fenêtres (réservations)</h3>
+          <table><thead><tr><th>Ouverture</th><th>Largeur (m)</th><th>Hauteur (m)</th><th>Nombre</th><th></th></tr></thead><tbody id="dgo-ouv"></tbody></table>
+          <button type="button" class="add" id="dgo-add-o"><i class="fa-solid fa-plus"></i> Ajouter une ouverture</button></div>
+        <div class="step" style="margin:0"><h3><span>4</span>Qui réalise les travaux ?</h3>
+          <div class="seg" id="dgo-real">
+            <label><input type="radio" name="dgoreal" value="1" checked><span class="opt"><b>RAPIDE BTP réalise</b><small>Nous construisons, clés du gros œuvre en main</small></span></label>
+            <label><input type="radio" name="dgoreal" value="0"><span class="opt"><b>Je réalise moi-même</b><small>Avec mes ouvriers, sans entrepreneur</small></span></label>
+          </div></div>
+      </div>
+      <aside class="res" aria-live="polite">
+        <div class="lbl">Estimation du gros œuvre</div>
+        <div class="big" id="dgo-range">—</div>
+        <div style="font-size:13px;color:#c3cfd7" id="dgo-m2"></div>
+        <div style="margin-top:14px">
+          <div class="kv"><span>Surface des pièces</span><b id="dgo-sp">—</b></div>
+          <div class="kv"><span>Surface construite (murs compris)</span><b id="dgo-sc">—</b></div>
+          <div class="kv"><span>Réalisation</span><b id="dgo-r">—</b></div>
+        </div>
+        <ul><li>Gros œuvre : fondations, murs, béton armé, crépissage, enduit de lissage, charpente et tôle bac alu, tubage électrique, dallage.</li><li>Sans portes, fenêtres, peinture, carrelage ni plomberie.</li></ul>
+        <div class="coord">
+          <input id="dgo-nom" placeholder="Votre nom" autocomplete="name"><input id="dgo-tel" type="tel" placeholder="Téléphone" autocomplete="tel">
+          <input id="dgo-mail" class="full" type="email" placeholder="E-mail (pour recevoir le PDF)" autocomplete="email">
+          <input id="dgo-lieu" class="full" placeholder="Lieu du terrain (ex. : Bingerville)">
+        </div>
+        <button type="button" class="btn b-ye" id="dgo-go"><i class="fa-solid fa-file-invoice"></i><span>Recevoir mon devis détaillé – <b id="dgo-prix">30 000</b> F</span></button>
+        <p class="soon" id="dgo-soon">Paiement en ligne (Orange, MTN, Moov, Wave, carte) bientôt disponible. En attendant, votre demande part sur WhatsApp et le devis vous est envoyé après paiement.</p>
+      </aside>
+    </div>
   </div>
 </section>
 
@@ -1203,6 +1292,44 @@ addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(upd)},{passiv
 fixImgs();calc();
 {const b=$('#boss');const ok=()=>b.closest('.hero').classList.add('has-boss');if(b.complete&&b.naturalWidth)ok();else if(b.complete)b.remove();else{b.addEventListener('load',ok);b.addEventListener('error',()=>b.remove())}}
 }
+</script>
+<script src="js/estimation-devis.js" defer></script>
+<script>
+addEventListener('DOMContentLoaded',()=>{const E=window.RapideDevis;if(!E)return;
+const $=q=>document.querySelector(q),tb=$('#dgo-pieces'),to=$('#dgo-ouv');
+const NOMS=['Salon','Séjour','Chambre','Cuisine','Salle d’eau','Salle de bain','WC','Bureau','Magasin','Couloir','Terrasse couverte','Garage'];
+const esc=v=>String(v).replace(/"/g,'&quot;');
+const rowP=(n='Chambre',L='',l='',niv=0)=>{const tr=document.createElement('tr');tr.innerHTML=`<td><input list="dgo-noms" value="${esc(n)}" aria-label="Nom de la pièce"></td><td class="n"><input type="number" inputmode="decimal" min="0" step="0.05" value="${L}" aria-label="Longueur en mètres"></td><td class="n"><input type="number" inputmode="decimal" min="0" step="0.05" value="${l}" aria-label="Largeur en mètres"></td><td class="niv"><select aria-label="Niveau"><option value="0">RDC</option><option value="1"${niv?' selected':''}>Étage</option></select></td><td><button type="button" class="del" aria-label="Supprimer">×</button></td>`;tb.append(tr)};
+const rowO=(t='fenetre',L='',H='',nb=1)=>{const tr=document.createElement('tr');tr.innerHTML=`<td><select aria-label="Type d’ouverture"><option value="porte"${t==='porte'?' selected':''}>Porte</option><option value="fenetre"${t==='fenetre'?' selected':''}>Fenêtre</option></select></td><td class="n"><input type="number" inputmode="decimal" min="0" step="0.05" value="${L}" aria-label="Largeur en mètres"></td><td class="n"><input type="number" inputmode="decimal" min="0" step="0.05" value="${H}" aria-label="Hauteur en mètres"></td><td class="n"><input type="number" inputmode="numeric" min="0" step="1" value="${nb}" aria-label="Nombre"></td><td><button type="button" class="del" aria-label="Supprimer">×</button></td>`;to.append(tr)};
+document.body.insertAdjacentHTML('beforeend','<datalist id="dgo-noms">'+NOMS.map(n=>`<option value="${n}">`).join('')+'</datalist>');
+[['Salon',5,4],['Chambre 1',3.5,3.5],['Chambre 2',3.5,3.5],['Cuisine',3,3],['Salle d’eau',2.5,2]].forEach(r=>rowP(...r));
+[['porte',0.9,2.1,1],['porte',0.8,2.1,4],['fenetre',1.2,1.1,4],['fenetre',0.6,0.5,1]].forEach(r=>rowO(...r));
+const fmt=n=>Math.round(n).toLocaleString('fr-FR').replace(/\u202f/g,' ');
+const lire=()=>{const type=document.querySelector('[name=dgotype]:checked').value,realise=document.querySelector('[name=dgoreal]:checked').value==='1';
+ const pieces=[...tb.rows].map(r=>{const i=r.querySelectorAll('input,select');return{nom:i[0].value||'Pièce',longueur:+i[1].value,largeur:+i[2].value,niveau:+i[3].value}});
+ const ouvertures=[...to.rows].map(r=>{const i=r.querySelectorAll('input,select');return{type:i[0].value,largeur:+i[1].value,hauteur:+i[2].value,nombre:+i[3].value}});
+ return{type,realise,pieces,ouvertures}};
+const maj=()=>{const d=lire();document.querySelectorAll('#devis-gros-oeuvre .niv').forEach(c=>c.style.display=d.type==='duplex'?'':'none');
+ const ok=d.pieces.some(p=>p.longueur>0&&p.largeur>0);
+ if(!ok){$('#dgo-range').textContent='—';return}
+ const e=E.estimation(d.type,d.pieces,d.realise,d.ouvertures);
+ $('#dgo-range').textContent=`${fmt(e.min)} à ${fmt(e.max)} F`;
+ $('#dgo-m2').textContent=`Soit environ ${fmt(e.total/e.surfacePieces)} F par m² de pièces`;
+ $('#dgo-sp').textContent=String(e.surfacePieces).replace('.',',')+' m²';$('#dgo-sc').textContent=String(e.surfaceConstruite).replace('.',',')+' m²';
+ $('#dgo-r').textContent=d.realise?'RAPIDE BTP':'Par vous-même';$('#dgo-prix').textContent=fmt(e.prixDevis);window.__dgo={d,e}};
+$('#devis-gros-oeuvre').addEventListener('input',maj);$('#devis-gros-oeuvre').addEventListener('change',maj);
+$('#devis-gros-oeuvre').addEventListener('click',ev=>{const b=ev.target.closest('.del');if(b){b.closest('tr').remove();maj()}});
+$('#dgo-add-p').onclick=()=>{rowP('',"","",0);maj();tb.lastElementChild.querySelector('input').focus()};
+$('#dgo-add-o').onclick=()=>{rowO('fenetre',"","",1);maj()};
+$('#dgo-go').onclick=()=>{const x=window.__dgo;if(!x){alert('Indiquez au moins une pièce avec ses dimensions.');return}
+ const nom=$('#dgo-nom').value.trim(),tel=$('#dgo-tel').value.trim();if(!nom||!tel){alert('Indiquez votre nom et votre téléphone.');($('#dgo-nom').value?$('#dgo-tel'):$('#dgo-nom')).focus();return}
+ const {d,e}=x;const L=['DEVIS GROS ŒUVRE – Bonjour Rapide BTP, je souhaite recevoir mon devis détaillé ('+fmt(e.prixDevis)+' F).','',
+ '• Type : '+(d.type==='duplex'?'Duplex R+1':'Villa basse'),'• Réalisation : '+(d.realise?'par RAPIDE BTP':'par moi-même'),
+ '• Pièces : '+d.pieces.filter(p=>p.longueur>0&&p.largeur>0).map(p=>`${p.nom} ${p.longueur}×${p.largeur}${d.type==='duplex'?(p.niveau?' (étage)':' (RDC)'):''}`).join(' ; '),
+ '• Ouvertures : '+d.ouvertures.filter(o=>o.largeur>0&&o.hauteur>0&&o.nombre>0).map(o=>`${o.nombre} ${o.type} ${o.largeur}×${o.hauteur}`).join(' ; '),
+ '• Estimation affichée : '+fmt(e.min)+' à '+fmt(e.max)+' F','• Nom : '+nom,'• Téléphone : '+tel,'• E-mail : '+$('#dgo-mail').value.trim(),'• Lieu : '+$('#dgo-lieu').value.trim()];
+ const u='https://wa.me/2250703785525?text='+encodeURIComponent(L.join('\n'));const w=window.open(u,'_blank');if(w)w.opener=null;else location.href=u};
+maj()});
 </script>
 </body>
 </html>
