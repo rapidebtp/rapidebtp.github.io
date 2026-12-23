@@ -928,8 +928,9 @@ html.cmd-open{overflow:hidden}
           <div class="kv"><span>Surface des pièces</span><b id="dgo-sp">—</b></div>
           <div class="kv"><span>Surface construite (murs compris)</span><b id="dgo-sc">—</b></div>
           <div class="kv"><span>Réalisation</span><b id="dgo-r">—</b></div>
+          <div class="kv"><span>Délai d’exécution</span><b id="dgo-del">45 jours</b></div>
         </div>
-        <ul><li>Études et permis (si choisis), baraques de chantier, gardiennage, implantation, décapage.</li><li>Gros œuvre : fondations, murs, béton armé, crépissage, enduit de lissage, charpente et tôle bac alu, tubage électrique, dallage.</li><li>Sans portes, fenêtres, peinture, carrelage ni plomberie. L’eau et l’électricité de chantier sont à votre charge.</li></ul>
+        <ul><li>Études et permis (si choisis), baraques de chantier, gardiennage, implantation, décapage.</li><li>Gros œuvre : fondations, murs, béton armé, crépissage, enduit de lissage, charpente et tôle bac alu, tubage électrique, dallage.</li><li>Sans portes, fenêtres, peinture, carrelage ni plomberie. L’eau et l’électricité de chantier sont à votre charge.</li><li>Devis valable 3 mois, puis revalorisé selon le coût des matériaux.</li></ul>
         <div class="coord">
           <input id="dgo-nom" placeholder="Votre nom" autocomplete="name"><input id="dgo-tel" type="tel" placeholder="Téléphone" autocomplete="tel">
           <input id="dgo-mail" class="full" type="email" placeholder="E-mail (pour recevoir le PDF)" autocomplete="email">
@@ -1321,7 +1322,7 @@ const maj=()=>{const d=lire();document.querySelectorAll('#devis-gros-oeuvre .niv
  $('#dgo-range').textContent=`${fmt(e.min)} à ${fmt(e.max)} F`;
  $('#dgo-m2').textContent=`Soit environ ${fmt(e.total/e.surfacePieces)} F par m² de pièces`;
  $('#dgo-sp').textContent=String(e.surfacePieces).replace('.',',')+' m²';$('#dgo-sc').textContent=String(e.surfaceConstruite).replace('.',',')+' m²';
- $('#dgo-r').textContent=d.realise?'RAPIDE BTP':'Par vous-même';$('#dgo-prix').textContent=fmt(e.prixDevis);window.__dgo={d,e}};
+ $('#dgo-r').textContent=d.realise?'RAPIDE BTP':'Par vous-même';$('#dgo-del').textContent=d.type==='duplex'?'3 mois':'45 jours';$('#dgo-prix').textContent=fmt(e.prixDevis);window.__dgo={d,e}};
 $('#devis-gros-oeuvre').addEventListener('input',maj);$('#devis-gros-oeuvre').addEventListener('change',maj);
 $('#devis-gros-oeuvre').addEventListener('click',ev=>{const b=ev.target.closest('.del');if(b){b.closest('tr').remove();maj()}});
 $('#dgo-add-p').onclick=()=>{rowP('',"","",0);maj();tb.lastElementChild.querySelector('input').focus()};

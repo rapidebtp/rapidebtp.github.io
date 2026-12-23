@@ -1,8 +1,8 @@
 /* RAPIDE BTP – estimation rapide du gros œuvre (fourchette indicative ±5 %). Le devis détaillé est établi séparément. */
 (function (g) {
   'use strict';
-  var C = {villaR:[32063,84339,7720,2967,27237,-10773,12593,1333428],villaC:[24979,64285,7524,2645,23482,-8192,9399,1164416],
-           duplexR:[64467,156190,-3581,-683,56043,-10997,12730,3122546],duplexC:[48297,116048,-3573,-938,47086,-7815,9673,2539410]};
+  var C = {villaR:[30937,83656,5037,1723,27177,-11921,13596,1323869],villaC:[23736,64816,3430,1801,19278,-8801,10110,1163594],
+           duplexR:[62036,156964,262,-877,27865,-10991,12770,2989577],duplexC:[45795,116644,556,42,19899,-7991,9545,2397975]};
   var PRIX = {villa: 30000, duplex: 50000}, ETUDES = {villa: 500000, duplex: 1000000}, K = 1.25;
   function estimation(type, pieces, realise, ouvertures, options) {
     var etudes = !(options && options.etudes === false);
