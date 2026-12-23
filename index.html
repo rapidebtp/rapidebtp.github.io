@@ -671,6 +671,21 @@ html.cmd-open{overflow:hidden}
 .dgo .coord input{width:100%;min-height:42px;border:0;border-radius:8px;padding:8px 10px;font:500 14px Inter}
 .dgo .coord .full{grid-column:1/-1}
 @media(max-width:600px){.dgo .card{padding:16px}.dgo th:nth-child(1){width:34%}.dgo td input,.dgo td select{font-size:13px;padding:5px}.dgo .res{position:static}}
+
+.dgo-band{padding:34px 0;background:var(--ye);color:#1b2329}
+.dgo-band .wrap{display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap}
+.dgo-band-txt{flex:1 1 560px}
+.dgo-new{display:inline-block;background:#1b2329;color:var(--ye);font:800 13px Poppins,sans-serif;letter-spacing:2px;padding:6px 12px;border-radius:999px}
+.dgo-band h2{font:900 clamp(28px,4vw,46px)/1.05 Poppins,sans-serif;text-transform:uppercase;margin:12px 0 8px;letter-spacing:-.5px}
+.dgo-band h2 span{color:#fff;text-shadow:0 2px 0 rgb(0 0 0/.15)}
+.dgo-band p{margin:0;font:500 18px/1.5 Inter,sans-serif;max-width:64ch}
+.dgo-band-btn{min-height:60px;font-size:18px;padding:0 30px;box-shadow:0 12px 28px rgb(0 0 0/.25)}
+@media(max-width:600px){.dgo-band{padding:26px 0}.dgo-band p{font-size:16px}.dgo-band-btn{width:100%;justify-content:center}}
+.dgo .wa-opt{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:14px;color:#fff;cursor:pointer}
+.dgo .wa-opt input{width:20px;height:20px;margin-top:2px;accent-color:var(--ye);flex:none}
+.dgo .adj{font-size:13px;color:#c3cfd7;margin-top:10px}
+.dgo .okmsg{margin-top:12px;background:#1f6f3a;color:#fff;border-radius:10px;padding:12px 14px;font-size:14px;display:none}
+.dgo .errmsg{margin-top:12px;background:#8a1f1f;color:#fff;border-radius:10px;padding:12px 14px;font-size:14px;display:none}
 </style>
 <link rel="stylesheet" href="fetes/fetes.css">
 <script src="fetes/fetes.js" defer></script>
@@ -693,9 +708,9 @@ html.cmd-open{overflow:hidden}
     </nav>
     <button class="thm" id="thm" type="button" aria-label="Luminosité : automatique" title="Luminosité : automatique (téléphone et heure)"><i class="fa-solid fa-circle-half-stroke"></i><span>Auto</span></button>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
-    <a class="btn b-ye cta-h" id="ctah" href="#devis" aria-label="Demander un devis" title="Demander un devis"><i class="fa-solid fa-calculator"></i><span>Demander un devis</span></a>
+    <a class="btn b-ye cta-h" id="ctah" href="#devis-gros-oeuvre" aria-label="Devis gros œuvre en 2 minutes" title="Devis gros œuvre en 2 minutes"><i class="fa-solid fa-calculator"></i><span>Mon devis en 2 min</span></a>
   </div>
-  <div class="ticker" id="ticker" aria-label="À la une : tribune et services fonciers"><div class="run"><a href="#article"><i class="fa-solid fa-newspaper"></i><b>Nouveau</b> Tribune d’Ephraïm OTTRO dans MAG IMMO CI</a><a href="#article"><i class="fa-solid fa-scale-balanced"></i>Préfinancement foncier : la confiance ne suffit plus</a><a href="#article"><i class="fa-solid fa-book-open"></i>Lisez et téléchargez l’article gratuitement</a><a href="#foncier"><i class="fa-solid fa-map-location-dot"></i>Achat de terrain · ACD · vérification de documents · géomètres et urbanistes</a><a href="#foncier"><i class="fa-solid fa-file-circle-check"></i>Faites vérifier vos papiers de terrain avant de payer</a><span class="dup" aria-hidden="true"><a href="#article"><i class="fa-solid fa-newspaper"></i><b>Nouveau</b> Tribune d’Ephraïm OTTRO dans MAG IMMO CI</a><a href="#article"><i class="fa-solid fa-scale-balanced"></i>Préfinancement foncier : la confiance ne suffit plus</a><a href="#article"><i class="fa-solid fa-book-open"></i>Lisez et téléchargez l’article gratuitement</a><a href="#foncier"><i class="fa-solid fa-map-location-dot"></i>Achat de terrain · ACD · vérification de documents · géomètres et urbanistes</a><a href="#foncier"><i class="fa-solid fa-file-circle-check"></i>Faites vérifier vos papiers de terrain avant de payer</a></span></div></div>
+  <div class="ticker" id="ticker" aria-label="À la une : tribune et services fonciers"><div class="run"><a href="#devis-gros-oeuvre"><i class="fa-solid fa-calculator"></i><b>Nouveau</b> Votre devis gros œuvre en 2 minutes, envoyé par e-mail</a><a href="#article"><i class="fa-solid fa-newspaper"></i><b>Nouveau</b> Tribune d’Ephraïm OTTRO dans MAG IMMO CI</a><a href="#article"><i class="fa-solid fa-scale-balanced"></i>Préfinancement foncier : la confiance ne suffit plus</a><a href="#article"><i class="fa-solid fa-book-open"></i>Lisez et téléchargez l’article gratuitement</a><a href="#foncier"><i class="fa-solid fa-map-location-dot"></i>Achat de terrain · ACD · vérification de documents · géomètres et urbanistes</a><a href="#foncier"><i class="fa-solid fa-file-circle-check"></i>Faites vérifier vos papiers de terrain avant de payer</a><span class="dup" aria-hidden="true"><a href="#devis-gros-oeuvre"><i class="fa-solid fa-calculator"></i><b>Nouveau</b> Votre devis gros œuvre en 2 minutes, envoyé par e-mail</a><a href="#article"><i class="fa-solid fa-newspaper"></i><b>Nouveau</b> Tribune d’Ephraïm OTTRO dans MAG IMMO CI</a><a href="#article"><i class="fa-solid fa-scale-balanced"></i>Préfinancement foncier : la confiance ne suffit plus</a><a href="#article"><i class="fa-solid fa-book-open"></i>Lisez et téléchargez l’article gratuitement</a><a href="#foncier"><i class="fa-solid fa-map-location-dot"></i>Achat de terrain · ACD · vérification de documents · géomètres et urbanistes</a><a href="#foncier"><i class="fa-solid fa-file-circle-check"></i>Faites vérifier vos papiers de terrain avant de payer</a></span></div></div>
 </header>
 
 <section class="hero" id="top" style="padding:0">
@@ -724,6 +739,13 @@ html.cmd-open{overflow:hidden}
   </a>
 </section>
 <div class="hazard"></div>
+
+<section class="dgo-band" aria-label="Devis gros œuvre instantané">
+  <div class="wrap">
+    <div class="dgo-band-txt"><span class="dgo-new">NOUVEAU</span><h2>Votre devis gros œuvre <span>en 2 minutes</span></h2><p>Villa basse ou duplex R+1 : indiquez vos pièces, vos portes et vos fenêtres. Le prix s’affiche tout de suite, et le devis détaillé arrive par e-mail.</p></div>
+    <a class="btn b-dk dgo-band-btn" href="#devis-gros-oeuvre"><i class="fa-solid fa-calculator"></i>Calculer mon devis</a>
+  </div>
+</section>
 
 <section class="cmd" id="commander">
   <div class="wrap">
@@ -932,11 +954,14 @@ html.cmd-open{overflow:hidden}
         </div>
         <ul><li>Études et permis (si choisis), baraques de chantier, gardiennage, implantation, décapage.</li><li>Gros œuvre : fondations, murs, béton armé, crépissage, enduit de lissage, charpente et tôle bac alu, tubage électrique, dallage.</li><li>Sans portes, fenêtres, peinture, carrelage ni plomberie. L’eau et l’électricité de chantier sont à votre charge.</li><li>Devis valable 3 mois, puis revalorisé selon le coût des matériaux.</li></ul>
         <div class="coord">
-          <input id="dgo-nom" placeholder="Votre nom" autocomplete="name"><input id="dgo-tel" type="tel" placeholder="Téléphone" autocomplete="tel">
-          <input id="dgo-mail" class="full" type="email" placeholder="E-mail (pour recevoir le PDF)" autocomplete="email">
+          <input id="dgo-nom" placeholder="Votre nom" autocomplete="name"><input id="dgo-tel" type="tel" placeholder="Téléphone / WhatsApp" autocomplete="tel">
+          <input id="dgo-mail" class="full" type="email" placeholder="E-mail (le devis PDF y sera envoyé)" autocomplete="email" required>
           <input id="dgo-lieu" class="full" placeholder="Lieu du terrain (ex. : Bingerville)">
         </div>
+        <label class="wa-opt"><input type="checkbox" id="dgo-wa"><span>Recevoir aussi le devis sur WhatsApp <b>(+200 F)</b></span></label>
         <button type="button" class="btn b-ye" id="dgo-go"><i class="fa-solid fa-file-invoice"></i><span>Recevoir mon devis détaillé – <b id="dgo-prix">30 000</b> F</span></button>
+        <p class="adj">Le devis reste ajustable ensuite, sur demande (plans, terrain, choix techniques).</p>
+        <div class="okmsg" id="dgo-ok" role="status"></div><div class="errmsg" id="dgo-err" role="alert"></div>
         <p class="soon" id="dgo-soon">Paiement en ligne (Orange, MTN, Moov, Wave, carte) bientôt disponible. En attendant, votre demande part sur WhatsApp et le devis vous est envoyé après paiement.</p>
       </aside>
     </div>
@@ -1322,18 +1347,30 @@ const maj=()=>{const d=lire();document.querySelectorAll('#devis-gros-oeuvre .niv
  $('#dgo-range').textContent=`${fmt(e.min)} à ${fmt(e.max)} F`;
  $('#dgo-m2').textContent=`Soit environ ${fmt(e.total/e.surfacePieces)} F par m² de pièces`;
  $('#dgo-sp').textContent=String(e.surfacePieces).replace('.',',')+' m²';$('#dgo-sc').textContent=String(e.surfaceConstruite).replace('.',',')+' m²';
- $('#dgo-r').textContent=d.realise?'RAPIDE BTP':'Par vous-même';$('#dgo-del').textContent=d.type==='duplex'?'3 mois':'45 jours';$('#dgo-prix').textContent=fmt(e.prixDevis);window.__dgo={d,e}};
+ $('#dgo-r').textContent=d.realise?'RAPIDE BTP':'Par vous-même';e.prixDevis+=$('#dgo-wa').checked?200:0;$('#dgo-del').textContent=d.type==='duplex'?'3 mois':'45 jours';$('#dgo-prix').textContent=fmt(e.prixDevis);window.__dgo={d,e}};
 $('#devis-gros-oeuvre').addEventListener('input',maj);$('#devis-gros-oeuvre').addEventListener('change',maj);
 $('#devis-gros-oeuvre').addEventListener('click',ev=>{const b=ev.target.closest('.del');if(b){b.closest('tr').remove();maj()}});
 $('#dgo-add-p').onclick=()=>{rowP('',"","",0);maj();tb.lastElementChild.querySelector('input').focus()};
 $('#dgo-add-o').onclick=()=>{rowO('fenetre',"","",1);maj()};
+const SERVEUR='',TEST=new URLSearchParams(location.search).get('test');
+if(TEST){$('#dgo-soon').textContent='Mode test : le devis est envoyé gratuitement par e-mail, sans paiement.';}
+const envoyerServeur=async(x,nom,tel)=>{const ok=$('#dgo-ok'),er=$('#dgo-err'),bt=$('#dgo-go');ok.style.display=er.style.display='none';
+ if(!SERVEUR){er.textContent='Le serveur d’envoi n’est pas encore en service.';er.style.display='block';return}
+ bt.disabled=true;bt.querySelector('span').textContent='Préparation du devis…';
+ try{const r=await fetch(SERVEUR+'/devis',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:x.d.type,realise:x.d.realise,etudes:x.d.etudes,pieces:x.d.pieces,ouvertures:x.d.ouvertures,test:TEST,
+   client:{nom,telephone:tel,email:$('#dgo-mail').value.trim(),lieu:$('#dgo-lieu').value.trim(),whatsapp:$('#dgo-wa').checked}})});const j=await r.json();
+  if(r.ok&&j.ok){ok.innerHTML=`Votre devis n° <b>${j.ref}</b> vient d’être envoyé à <b>${j.email}</b>. Pensez à regarder dans les courriers indésirables.`;ok.style.display='block'}
+  else{er.textContent=j.erreur||'Une erreur est survenue.';er.style.display='block'}}
+ catch(e){er.textContent='Connexion impossible. Réessayez dans un instant.';er.style.display='block'}
+ bt.disabled=false;maj()};
 $('#dgo-go').onclick=()=>{const x=window.__dgo;if(!x){alert('Indiquez au moins une pièce avec ses dimensions.');return}
- const nom=$('#dgo-nom').value.trim(),tel=$('#dgo-tel').value.trim();if(!nom||!tel){alert('Indiquez votre nom et votre téléphone.');($('#dgo-nom').value?$('#dgo-tel'):$('#dgo-nom')).focus();return}
+ const nom=$('#dgo-nom').value.trim(),tel=$('#dgo-tel').value.trim(),mail=$('#dgo-mail').value.trim();if(!nom){alert('Indiquez votre nom.');$('#dgo-nom').focus();return}if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(mail)){alert('Indiquez votre adresse e-mail : le devis y sera envoyé.');$('#dgo-mail').focus();return}if($('#dgo-wa').checked&&!tel){alert('Indiquez votre numéro WhatsApp.');$('#dgo-tel').focus();return}
+ if(TEST){envoyerServeur(x,nom,tel);return}
  const {d,e}=x;const L=['DEVIS GROS ŒUVRE – Bonjour Rapide BTP, je souhaite recevoir mon devis détaillé ('+fmt(e.prixDevis)+' F).','',
  '• Type : '+(d.type==='duplex'?'Duplex R+1':'Villa basse'),'• Réalisation : '+(d.realise?'par RAPIDE BTP':'par moi-même'),'• Études et permis : '+(d.etudes?'par RAPIDE BTP':'par moi-même'),
  '• Pièces : '+d.pieces.filter(p=>p.longueur>0&&p.largeur>0).map(p=>`${p.nom} ${p.longueur}×${p.largeur}${d.type==='duplex'?(p.niveau?' (étage)':' (RDC)'):''}`).join(' ; '),
  '• Ouvertures : '+d.ouvertures.filter(o=>o.largeur>0&&o.hauteur>0&&o.nombre>0).map(o=>`${o.nombre} ${o.type} ${o.largeur}×${o.hauteur}`).join(' ; '),
- '• Estimation affichée : '+fmt(e.min)+' à '+fmt(e.max)+' F','• Nom : '+nom,'• Téléphone : '+tel,'• E-mail : '+$('#dgo-mail').value.trim(),'• Lieu : '+$('#dgo-lieu').value.trim()];
+ '• Estimation affichée : '+fmt(e.min)+' à '+fmt(e.max)+' F','• Nom : '+nom,'• Téléphone : '+tel,'• E-mail : '+mail,'• Devis aussi par WhatsApp : '+($('#dgo-wa').checked?'oui (+200 F)':'non'),'• Lieu : '+$('#dgo-lieu').value.trim()];
  const u='https://wa.me/2250703785525?text='+encodeURIComponent(L.join('\n'));const w=window.open(u,'_blank');if(w)w.opener=null;else location.href=u};
 maj()});
 </script>
