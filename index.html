@@ -686,9 +686,14 @@ html.cmd-open{overflow:hidden}
 .dgo .adj{font-size:13px;color:#c3cfd7;margin-top:10px}
 .dgo .okmsg{margin-top:12px;background:#1f6f3a;color:#fff;border-radius:10px;padding:12px 14px;font-size:14px;display:none}
 .dgo .errmsg{margin-top:12px;background:#8a1f1f;color:#fff;border-radius:10px;padding:12px 14px;font-size:14px;display:none}
+
+html:not(.dgo-on) .dgo-band,html:not(.dgo-on) #devis-gros-oeuvre,html:not(.dgo-on) .ticker a[href="#devis-gros-oeuvre"]{display:none!important}
 </style>
 <link rel="stylesheet" href="fetes/fetes.css">
 <script src="fetes/fetes.js" defer></script>
+<script>/* DEVIS GROS ŒUVRE INSTANTANÉ : mettre true pour le réactiver (paiement CinetPay prêt). Le lien de test ?test=… l'affiche toujours. */
+window.DEVIS_INSTANTANE=false;
+if(window.DEVIS_INSTANTANE||/[?&]test=/.test(location.search))document.documentElement.classList.add('dgo-on');</script>
 </head>
 <body>
 
@@ -708,7 +713,7 @@ html.cmd-open{overflow:hidden}
     </nav>
     <button class="thm" id="thm" type="button" aria-label="Luminosité : automatique" title="Luminosité : automatique (téléphone et heure)"><i class="fa-solid fa-circle-half-stroke"></i><span>Auto</span></button>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
-    <a class="btn b-ye cta-h" id="ctah" href="#devis-gros-oeuvre" aria-label="Devis gros œuvre en 2 minutes" title="Devis gros œuvre en 2 minutes"><i class="fa-solid fa-calculator"></i><span>Mon devis en 2 min</span></a>
+    <a class="btn b-ye cta-h" id="ctah" href="#devis" aria-label="Demander un devis" title="Demander un devis"><i class="fa-solid fa-calculator"></i><span>Demander un devis</span></a>
   </div>
   <div class="ticker" id="ticker" aria-label="À la une : tribune et services fonciers"><div class="run"><a href="#devis-gros-oeuvre"><i class="fa-solid fa-calculator"></i><b>Nouveau</b> Votre devis gros œuvre en 2 minutes, envoyé par e-mail</a><a href="#article"><i class="fa-solid fa-newspaper"></i><b>Nouveau</b> Tribune d’Ephraïm OTTRO dans MAG IMMO CI</a><a href="#article"><i class="fa-solid fa-scale-balanced"></i>Préfinancement foncier : la confiance ne suffit plus</a><a href="#article"><i class="fa-solid fa-book-open"></i>Lisez et téléchargez l’article gratuitement</a><a href="#foncier"><i class="fa-solid fa-map-location-dot"></i>Achat de terrain · ACD · vérification de documents · géomètres et urbanistes</a><a href="#foncier"><i class="fa-solid fa-file-circle-check"></i>Faites vérifier vos papiers de terrain avant de payer</a><span class="dup" aria-hidden="true"><a href="#devis-gros-oeuvre"><i class="fa-solid fa-calculator"></i><b>Nouveau</b> Votre devis gros œuvre en 2 minutes, envoyé par e-mail</a><a href="#article"><i class="fa-solid fa-newspaper"></i><b>Nouveau</b> Tribune d’Ephraïm OTTRO dans MAG IMMO CI</a><a href="#article"><i class="fa-solid fa-scale-balanced"></i>Préfinancement foncier : la confiance ne suffit plus</a><a href="#article"><i class="fa-solid fa-book-open"></i>Lisez et téléchargez l’article gratuitement</a><a href="#foncier"><i class="fa-solid fa-map-location-dot"></i>Achat de terrain · ACD · vérification de documents · géomètres et urbanistes</a><a href="#foncier"><i class="fa-solid fa-file-circle-check"></i>Faites vérifier vos papiers de terrain avant de payer</a></span></div></div>
 </header>
@@ -1326,7 +1331,7 @@ fixImgs();calc();
 </script>
 <script src="js/estimation-devis.js" defer></script>
 <script>
-addEventListener('DOMContentLoaded',()=>{const E=window.RapideDevis;if(!E)return;
+addEventListener('DOMContentLoaded',()=>{if(document.documentElement.classList.contains('dgo-on')){const c=document.getElementById('ctah');if(c){c.href='#devis-gros-oeuvre';c.title=c.ariaLabel='Devis gros œuvre en 2 minutes';c.querySelector('span').textContent='Mon devis en 2 min'}}const E=window.RapideDevis;if(!E)return;
 const $=q=>document.querySelector(q),tb=$('#dgo-pieces'),to=$('#dgo-ouv');
 const NOMS=['Salon','Séjour','Chambre','Cuisine','Salle d’eau','Salle de bain','WC','Bureau','Magasin','Couloir','Terrasse couverte','Garage'];
 const esc=v=>String(v).replace(/"/g,'&quot;');
