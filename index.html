@@ -687,7 +687,7 @@ html.cmd-open{overflow:hidden}
 .dgo .okmsg{margin-top:12px;background:#1f6f3a;color:#fff;border-radius:10px;padding:12px 14px;font-size:14px;display:none}
 .dgo .errmsg{margin-top:12px;background:#8a1f1f;color:#fff;border-radius:10px;padding:12px 14px;font-size:14px;display:none}
 
-html:not(.dgo-on) .dgo-band,html:not(.dgo-on) #devis-gros-oeuvre,html:not(.dgo-on) .ticker a[href="#devis-gros-oeuvre"]{display:none!important}
+html:not(.dgo-on) .dgo-live-band,html.dgo-on .dgo-soon-band,html.dgo-on .ticker a[href="#devis-bientot"],html:not(.dgo-on) #devis-gros-oeuvre,html:not(.dgo-on) .ticker a[href="#devis-gros-oeuvre"]{display:none!important}
 </style>
 <link rel="stylesheet" href="fetes/fetes.css">
 <script src="fetes/fetes.js" defer></script>
@@ -715,7 +715,7 @@ if(window.DEVIS_INSTANTANE||/[?&]test=/.test(location.search))document.documentE
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
     <a class="btn b-ye cta-h" id="ctah" href="#devis" aria-label="Demander un devis" title="Demander un devis"><i class="fa-solid fa-calculator"></i><span>Demander un devis</span></a>
   </div>
-  <div class="ticker" id="ticker" aria-label="À la une : tribune et services fonciers"><div class="run"><a href="#devis-gros-oeuvre"><i class="fa-solid fa-calculator"></i><b>Nouveau</b> Votre devis gros œuvre en 2 minutes, envoyé par e-mail</a><a href="#article"><i class="fa-solid fa-newspaper"></i><b>Nouveau</b> Tribune d’Ephraïm OTTRO dans MAG IMMO CI</a><a href="#article"><i class="fa-solid fa-scale-balanced"></i>Préfinancement foncier : la confiance ne suffit plus</a><a href="#article"><i class="fa-solid fa-book-open"></i>Lisez et téléchargez l’article gratuitement</a><a href="#foncier"><i class="fa-solid fa-map-location-dot"></i>Achat de terrain · ACD · vérification de documents · géomètres et urbanistes</a><a href="#foncier"><i class="fa-solid fa-file-circle-check"></i>Faites vérifier vos papiers de terrain avant de payer</a><span class="dup" aria-hidden="true"><a href="#devis-gros-oeuvre"><i class="fa-solid fa-calculator"></i><b>Nouveau</b> Votre devis gros œuvre en 2 minutes, envoyé par e-mail</a><a href="#article"><i class="fa-solid fa-newspaper"></i><b>Nouveau</b> Tribune d’Ephraïm OTTRO dans MAG IMMO CI</a><a href="#article"><i class="fa-solid fa-scale-balanced"></i>Préfinancement foncier : la confiance ne suffit plus</a><a href="#article"><i class="fa-solid fa-book-open"></i>Lisez et téléchargez l’article gratuitement</a><a href="#foncier"><i class="fa-solid fa-map-location-dot"></i>Achat de terrain · ACD · vérification de documents · géomètres et urbanistes</a><a href="#foncier"><i class="fa-solid fa-file-circle-check"></i>Faites vérifier vos papiers de terrain avant de payer</a></span></div></div>
+  <div class="ticker" id="ticker" aria-label="À la une : tribune et services fonciers"><div class="run"><a href="#devis-bientot"><i class="fa-solid fa-calculator"></i><b>Bientôt</b> Votre devis gros œuvre en 2 minutes, envoyé par e-mail</a><a href="#devis-gros-oeuvre"><i class="fa-solid fa-calculator"></i><b>Nouveau</b> Votre devis gros œuvre en 2 minutes, envoyé par e-mail</a><a href="#article"><i class="fa-solid fa-newspaper"></i><b>Nouveau</b> Tribune d’Ephraïm OTTRO dans MAG IMMO CI</a><a href="#article"><i class="fa-solid fa-scale-balanced"></i>Préfinancement foncier : la confiance ne suffit plus</a><a href="#article"><i class="fa-solid fa-book-open"></i>Lisez et téléchargez l’article gratuitement</a><a href="#foncier"><i class="fa-solid fa-map-location-dot"></i>Achat de terrain · ACD · vérification de documents · géomètres et urbanistes</a><a href="#foncier"><i class="fa-solid fa-file-circle-check"></i>Faites vérifier vos papiers de terrain avant de payer</a><span class="dup" aria-hidden="true"><a href="#devis-bientot"><i class="fa-solid fa-calculator"></i><b>Bientôt</b> Votre devis gros œuvre en 2 minutes, envoyé par e-mail</a><a href="#devis-gros-oeuvre"><i class="fa-solid fa-calculator"></i><b>Nouveau</b> Votre devis gros œuvre en 2 minutes, envoyé par e-mail</a><a href="#article"><i class="fa-solid fa-newspaper"></i><b>Nouveau</b> Tribune d’Ephraïm OTTRO dans MAG IMMO CI</a><a href="#article"><i class="fa-solid fa-scale-balanced"></i>Préfinancement foncier : la confiance ne suffit plus</a><a href="#article"><i class="fa-solid fa-book-open"></i>Lisez et téléchargez l’article gratuitement</a><a href="#foncier"><i class="fa-solid fa-map-location-dot"></i>Achat de terrain · ACD · vérification de documents · géomètres et urbanistes</a><a href="#foncier"><i class="fa-solid fa-file-circle-check"></i>Faites vérifier vos papiers de terrain avant de payer</a></span></div></div>
 </header>
 
 <section class="hero" id="top" style="padding:0">
@@ -745,7 +745,14 @@ if(window.DEVIS_INSTANTANE||/[?&]test=/.test(location.search))document.documentE
 </section>
 <div class="hazard"></div>
 
-<section class="dgo-band" aria-label="Devis gros œuvre instantané">
+<section class="dgo-band dgo-soon-band" id="devis-bientot" aria-label="Bientôt : devis gros œuvre en ligne">
+  <div class="wrap">
+    <div class="dgo-band-txt"><span class="dgo-new">BIENTÔT DISPONIBLE</span><h2>Votre devis gros œuvre <span>en 2 minutes</span></h2><p>Très bientôt sur ce site : indiquez les pièces de votre villa basse ou de votre duplex R+1, et recevez immédiatement votre devis détaillé par e-mail. En attendant, notre équipe vous répond sur WhatsApp.</p></div>
+    <a class="btn b-dk dgo-band-btn" href="https://wa.me/2250703785525?text=Bonjour%20RAPIDE%20BTP%2C%20je%20souhaite%20un%20devis%20gros%20%C5%93uvre." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i>Demander mon devis</a>
+  </div>
+</section>
+
+<section class="dgo-band dgo-live-band" aria-label="Devis gros œuvre instantané">
   <div class="wrap">
     <div class="dgo-band-txt"><span class="dgo-new">NOUVEAU</span><h2>Votre devis gros œuvre <span>en 2 minutes</span></h2><p>Villa basse ou duplex R+1 : indiquez vos pièces, vos portes et vos fenêtres. Le prix s’affiche tout de suite, et le devis détaillé arrive par e-mail.</p></div>
     <a class="btn b-dk dgo-band-btn" href="#devis-gros-oeuvre"><i class="fa-solid fa-calculator"></i>Calculer mon devis</a>
