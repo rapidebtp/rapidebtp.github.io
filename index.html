@@ -1183,7 +1183,7 @@ dz.addEventListener('drop',e=>setFile(e.dataTransfer.files[0]));
 $('#prm').addEventListener('click',()=>{st.plan=null;$('#file').value='';$('#prev').style.display='none';calc()});
 
 /* vidéos */
-const VID=[{k:'Le livre Rapide BTP',t:'Qui est Rapide BTP ?',img:'video-livre-apercu.jpg',file:'video-livre.mp4'},{k:'Présentation vidéo',t:'Mini-cité 4 logements',img:'video-minicite-apercu.jpg',file:'video-minicite.mp4'},{k:'Visite de chantier',t:'Sur nos chantiers',img:'video-chantier-apercu.jpg',file:'video-chantier.mp4'}];
+const VID=[...(document.documentElement.classList.contains('folie')?[{k:'Nos vœux',t:'Joyeux Noël à tous !',img:'embleme-noel-180.png',file:'video-noel.mp4'}]:[]),{k:'Le livre Rapide BTP',t:'Qui est Rapide BTP ?',img:'video-livre-apercu.jpg',file:'video-livre.mp4'},{k:'Présentation vidéo',t:'Mini-cité 4 logements',img:'video-minicite-apercu.jpg',file:'video-minicite.mp4'},{k:'Visite de chantier',t:'Sur nos chantiers',img:'video-chantier-apercu.jpg',file:'video-chantier.mp4'}];
 $('#vlist').innerHTML=VID.map((v,i)=>`<button data-v="${i}"><i class="fa-solid fa-play"></i><span><small style="display:block;opacity:.75">${v.k}</small>${v.t}</span></button>`).join('');
 let vcur=0,vEl=null,vVisible=false;
 function showV(i){vcur=i;const v=VID[i];document.querySelectorAll('#vlist button').forEach((b,j)=>b.classList.toggle('on',j===i));
