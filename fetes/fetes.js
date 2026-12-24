@@ -67,7 +67,7 @@
       +'<ul class="fete-reso"><li><i></i><s>Faire du sport</s></li><li><i></i><s>Moins de téléphone</s></li><li><i></i><s>Manger sain</s></li><li class="ok"><i class="fa-solid fa-check"></i>Construire, enfin !</li></ul>'
       +'<div class="fete-compte" id="fete-compte" aria-live="polite"></div>'
       +'<div class="fete-cta"><a class="btn fete-btn-or" href="'+WA+encodeURIComponent('PLAN – Bonjour Rapide BTP, je veux construire en '+an+'. Je profite de l’offre plans + devis dès 30 000 F CFA.')+'" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i>Plans + devis dès 30\u00a0000\u00a0F</a>'
-      +'<a class="btn fete-btn-blanc" href="'+CH+'" target="_blank" rel="noopener"><i class="fa-solid fa-city"></i>Mini-cité à 50 000 F</a></div>'
+      +'<a class="btn fete-btn-blanc" href="'+CH+'" target="_blank" rel="noopener"><i class="fa-solid fa-city"></i>'+(Date.now()<Date.UTC(2027,0,2)?'Mini-cité à 10 000 F':'Plans mini-cité')+'</a></div>'
       +'</div></div>';
     apres.parentNode.insertBefore(s,apres.nextSibling);
     var cp=$('#fete-compte'),cible=new Date(an,0,1,0,0,0);
