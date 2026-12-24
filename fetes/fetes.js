@@ -141,12 +141,13 @@
       +'</svg>';
   }
   /* feston de sapin avec boules (SVG, se répète en largeur) */
+  var nFeston=0;
   function feston(){
-    var b='',col=['#e53935','#ffd54a','#1e88e5','#ffd54a'];
+    var id='aig'+(++nFeston),b='',col=['#e53935','#ffd54a','#1e88e5','#ffd54a'];
     for(var i=0;i<4;i++){var x=25+i*50;b+='<line x1="'+x+'" y1="'+(i%2?20:22)+'" x2="'+x+'" y2="32" stroke="#bfa040" stroke-width="1"/><circle cx="'+x+'" cy="37" r="6" fill="'+col[i]+'"/><circle cx="'+(x-2)+'" cy="35" r="1.8" fill="#fff" opacity=".7"/>';}
-    return '<svg viewBox="0 0 200 46" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="aig" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 4 L4 0 M4 8 L8 4" stroke="#43a047" stroke-width="2"/></pattern></defs>'
+    return '<svg viewBox="0 0 200 46" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="'+id+'" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 4 L4 0 M4 8 L8 4" stroke="#43a047" stroke-width="2"/></pattern></defs>'
       +'<path d="M0 4 Q50 30 100 4 Q150 30 200 4" stroke="#1b5e20" stroke-width="10" fill="none" stroke-linecap="round"/>'
-      +'<path d="M0 4 Q50 30 100 4 Q150 30 200 4" stroke="url(#aig)" stroke-width="10" fill="none"/>'
+      +'<path d="M0 4 Q50 30 100 4 Q150 30 200 4" stroke="url(#'+id+')" stroke-width="10" fill="none"/>'
       +'<path d="M0 4 Q50 30 100 4 Q150 30 200 4" stroke="#c62828" stroke-width="2" fill="none" stroke-dasharray="6 8"/>'+b+'</svg>';
   }
   function poseFeston(el,haut){if(!el)return;if(getComputedStyle(el).position==='static')el.style.position='relative';
