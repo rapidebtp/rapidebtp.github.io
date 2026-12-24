@@ -35,6 +35,7 @@ document.documentElement.setAttribute('data-theme',t());})();</script>
 <link rel="stylesheet" href="vendor/fa/css/fa.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="vendor/fa/css/fa.min.css"></noscript>
 <style>
 :where(img[width][height]){height:auto}
+.lword img{object-fit:contain}
 :root{color-scheme:light dark;
 --bg:light-dark(#f3f1ec,#15191d);--ink:light-dark(#1b2329,#eef0f1);--soft:light-dark(#5d6870,#a7b1b8);
 --card:light-dark(#ffffff,#1f262c);--line:light-dark(#dcd8d0,#2c353c);
@@ -750,7 +751,7 @@ if(Date.now()<Date.UTC(2027,0,2))document.documentElement.classList.add('folie')
   <button type="button" class="harr" id="hn" aria-label="Image suivante"><i class="fa-solid fa-chevron-right"></i></button>
   <div class="dots" id="dots"></div>
   <img class="boss" id="boss" src="images/ephraim.jpg" alt="Ephraïm OTTRO, chef projet développement immobilier et BTP chez Rapide BTP">
-  <a class="badge" href="#devis" aria-label="Devis gratuit en une minute">
+  <a class="badge" href="#devis" aria-label="Devis gratuit en 1 minute">
     <svg viewBox="0 0 150 150"><defs><path id="c1" d="M75 75m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0"/></defs><text fill="#fff" font-family="Poppins" font-weight="800" font-size="13" letter-spacing="3"><textPath href="#c1">DEVIS GRATUIT • EN 1 MINUTE • DEVIS GRATUIT •</textPath></text></svg>
     <b><i class="fa-solid fa-arrow-down"></i></b>
   </a>
